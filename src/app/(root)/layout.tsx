@@ -1,5 +1,6 @@
 import '../globals.css';
-export const metadata = { title: 'hol?', robots: { index: false } };
+import { site } from '@/lib/site';
+export const metadata = { title: site.name, robots: { index: false } };
 export default function L({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">

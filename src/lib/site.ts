@@ -12,7 +12,7 @@ if (siteUrl && !/^https:\/\/[^/]+/.test(siteUrl)) {
 }
 
 export const site = {
-  name: 'hol?', // working title
+  name: 'Budaspots',
   url: siteUrl ?? 'https://example.com',
   contactEmail: '', // while empty, the "Is this your place?" section is hidden
   indexing,

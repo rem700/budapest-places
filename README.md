@@ -1,8 +1,8 @@
-# Budapest Places
+# Budaspots
 
 A catalogue of photo studios and specialty coffee shops in Budapest that answers the questions people usually have to call about: the price with VAT, the minimum booking, whose beans they brew, whether you can bring a dog.
 
-> **Status: in development, not launched yet.** The site name (`hol?`) is a placeholder, and some details are still being confirmed with the owners. Unknown facts are shown as "to be confirmed".
+> **Status: in development, not launched yet.** Some details are still being confirmed with the owners. Unknown facts are shown as "to be confirmed".
 
 ![Home page](docs/home.png)
 
@@ -42,7 +42,7 @@ The build stops if the place data has a mistake, such as an unknown district or 
 | `BASE_PATH=/folder`  | Needed when the site is served from a subfolder                        |
 
 ```bash
-SITE_URL=https://example.com ALLOW_INDEXING=yes npm run build
+SITE_URL=https://budaspots.com ALLOW_INDEXING=yes npm run build
 ```
 
 ## Publishing
@@ -96,7 +96,7 @@ Pages prepare the rows on the server and pass them to the interactive parts, so 
 
 ## Before launch
 
-- [ ] Final name and domain
+- [x] Final name and domain: Budaspots, budaspots.com
 - [ ] Contact email for owners
 - [ ] Hungarian texts checked by a native speaker
 - [ ] Data confirmed with studios and coffee shops
