@@ -1,9 +1,9 @@
 import Link from 'next/link';
-import { Header } from '@/components/Shell';
+import { Header } from '@/components/Header';
 import { Buttons, Source, Top } from '@/components/Detail';
 import { cafes } from '@/data/cafes';
 import { dict, langs, type Lang } from '@/lib/i18n';
-import { brewText } from '@/lib/format';
+import { brewText } from '@/lib/places';
 import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbJsonLd, placeJsonLd } from '@/lib/jsonld';
 import { meta } from '@/lib/meta';
@@ -64,7 +64,7 @@ export default async function Page({ params }: P) {
                 <dd>{yn(c.wifi)}</dd>
               </div>
               <div>
-                <dt style={{ textTransform: 'capitalize' }}>{d.laptop}</dt>
+                <dt className="capital">{d.laptop}</dt>
                 <dd>{c.laptop?.[lang] ?? d.unknown}</dd>
               </div>
               <div>
@@ -72,7 +72,7 @@ export default async function Page({ params }: P) {
                 <dd>{yn(c.dogs)}</dd>
               </div>
               <div>
-                <dt style={{ textTransform: 'capitalize' }}>{d.terrace}</dt>
+                <dt className="capital">{d.terrace}</dt>
                 <dd>{yn(c.terrace)}</dd>
               </div>
             </dl>

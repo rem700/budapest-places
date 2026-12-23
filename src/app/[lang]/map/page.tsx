@@ -1,7 +1,9 @@
-import { Header } from '@/components/Shell';
-import { NearMap } from '@/components/NearMap';
-import { dict, type Lang } from '@/lib/i18n';
+import { Header } from '@/components/Header';
+import { NearMap } from '@/components/map/NearMap';
+import { mapTexts } from '@/components/map/texts';
+import { dict, type Lang, pick } from '@/lib/i18n';
 import { meta } from '@/lib/meta';
+import { mapPlaces } from '@/lib/places';
 type P = { params: Promise<{ lang: Lang }> };
 export async function generateMetadata({ params }: P) {
   const { lang } = await params;
@@ -14,7 +16,7 @@ export default async function Page({ params }: P) {
     <>
       <Header lang={lang} path="map/" active="map" />
       <main id="main" className="wrap">
-        <NearMap lang={lang} />
+        <NearMap places={mapPlaces(dict[lang], lang)} texts={pick(dict[lang], ...mapTexts)} lang={lang} />
       </main>
     </>
   );

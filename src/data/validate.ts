@@ -1,4 +1,4 @@
-import { districtNames } from '@/lib/format';
+import { districtNames } from '@/lib/districts';
 import { langs } from '@/lib/i18n';
 import type { Cafe, Studio, Text } from './types';
 

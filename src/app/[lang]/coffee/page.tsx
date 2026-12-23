@@ -1,7 +1,8 @@
-import { Header } from '@/components/Shell';
-import { CafeList } from '@/components/CafeList';
-import { dict, type Lang } from '@/lib/i18n';
+import { Header } from '@/components/Header';
+import { CafeCatalog } from '@/components/catalog/CafeCatalog';
+import { dict, type Lang, pick } from '@/lib/i18n';
 import { meta } from '@/lib/meta';
+import { filterLabels, cafeFilters, cafeRows } from '@/lib/places';
 type P = { params: Promise<{ lang: Lang }> };
 export async function generateMetadata({ params }: P) {
   const { lang } = await params;
@@ -24,7 +25,11 @@ export default async function Page({ params }: P) {
           </div>
         </div>
         <div className="wrap pad">
-          <CafeList lang={lang} />
+          <CafeCatalog
+            rows={cafeRows(d, lang)}
+            filters={filterLabels(cafeFilters, d)}
+            texts={pick(d, 'found', 'of', 'empty', 'reset', 'beans', 'brew', 'extra')}
+          />
         </div>
       </main>
     </>

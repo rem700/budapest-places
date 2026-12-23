@@ -44,19 +44,3 @@ export function Header({
     </header>
   );
 }
-export function Plate({ top, name, note, href }: { top: string; name: string; note?: string; href?: string }) {
-  const inner = (
-    <>
-      <small>{top}</small>
-      <b>{name}</b>
-      {note && <i>{note}</i>}
-    </>
-  );
-  return href ? (
-    <Link className="plate" href={href}>
-      {inner}
-    </Link>
-  ) : (
-    <div className="plate">{inner}</div>
-  );
-}

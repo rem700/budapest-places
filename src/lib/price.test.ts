@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import type { Studio } from '@/data/types';
-import { finalPrice, ft, gross, hourly, priceLabel } from './format';
+import { finalPrice, ft, gross, hourly, priceLabel } from './price';
 import { dict } from './i18n';
 
-const studio = (price: Studio['price'], minHours: number | null = null) => ({ price, minHours }) as Studio;
+const studio = (price: Studio['price'], minHours: number | null = null) =>
+  ({ price, minHours }) satisfies Pick<Studio, 'price' | 'minHours'>;
 
 describe('prices', () => {
   it('adds 27% VAT and rounds to whole forints', () => {

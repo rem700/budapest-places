@@ -685,3 +685,17 @@ tbody th {
   margin-bottom: 14px;
   font-size: 20px;
 }
+
+.btn.wide {
+  width: 100%;
+  margin-top: 12px;
+}
+.nearlist > .unplaced {
+  margin-top: 14px;
+}
+.band-g .btn:not(.white) {
+  border-color: #fff;
+}
+.capital {
+  text-transform: capitalize;
+}

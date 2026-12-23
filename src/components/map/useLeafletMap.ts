@@ -1,0 +1,88 @@
+import 'leaflet/dist/leaflet.css';
+import type * as Leaflet from 'leaflet';
+import { type RefObject, useEffect, useEffectEvent, useRef, useState } from 'react';
+import type { Point } from '@/lib/geo';
+
+export type Marker = {
+  key: string;
+  kind: 'studio' | 'cafe';
+  name: string;
+  at: Point;
+  label: string;
+  selected: boolean;
+};
+type Options = {
+  start: Point;
+  me: Point;
+  markers: Marker[];
+  onMarker: (key: string) => void;
+  onPoint: (at: Point) => void;
+};
+type Loaded = { L: typeof Leaflet; map: Leaflet.Map; layer: Leaflet.LayerGroup };
+
+const NEAR_ZOOM = 14;
+const pin = ({ kind, label, selected }: Marker) =>
+  `<span class="pin ${kind} ${label ? '' : 'dot'} ${selected ? 'on' : ''}">${label}</span>`;
+
+/** Keeps a Leaflet map in step with React state. Leaflet is loaded only on the map page. */
+export function useLeafletMap(
+  box: RefObject<HTMLDivElement | null>,
+  { start, me, markers, onMarker, onPoint }: Options,
+) {
+  const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const mapRef = useRef<Leaflet.Map | null>(null);
+  const pointClicked = useEffectEvent(onPoint);
+  const markerClicked = useEffectEvent(onMarker);
+  const firstView = useEffectEvent(() => start);
+
+  useEffect(() => {
+    let cancelled = false;
+    let map: Leaflet.Map | undefined;
+    void import('leaflet').then(({ default: L }) => {
+      if (cancelled || !box.current) return;
+      map = L.map(box.current).setView(firstView(), NEAR_ZOOM);
+      map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      }).addTo(map);
+      map.on('click', (e) => pointClicked([e.latlng.lat, e.latlng.lng]));
+      mapRef.current = map;
+      setLoaded({ L, map, layer: L.layerGroup().addTo(map) });
+    });
+    return () => {
+      cancelled = true;
+      map?.remove();
+      mapRef.current = null;
+    };
+  }, [box]);
+
+  useEffect(() => {
+    if (!loaded) return;
+    const { L, layer } = loaded;
+    layer.clearLayers();
+    markers.forEach((m, i) => {
+      const size = m.label ? 32 : 18;
+      L.marker(m.at, {
+        icon: L.divIcon({ className: '', iconSize: [size, size], html: pin(m) }),
+        title: m.name,
+        alt: m.name,
+        keyboard: false, // the list next to the map does the same and works from the keyboard
+        zIndexOffset: m.selected ? 2000 : 1000 - i * 10,
+      })
+        .on('click', () => markerClicked(m.key))
+        .addTo(layer);
+    });
+    L.marker(me, {
+      icon: L.divIcon({ className: '', iconSize: [22, 22], html: '<span class="me" style="display:block"></span>' }),
+      interactive: false,
+      keyboard: false,
+      zIndexOffset: 1500,
+    }).addTo(layer);
+  }, [loaded, markers, me]);
+
+  return {
+    showNear: (at: Point) => mapRef.current?.setView(at, Math.max(mapRef.current.getZoom(), NEAR_ZOOM)),
+    panTo: (at: Point) => mapRef.current?.panTo(at),
+  };
+}

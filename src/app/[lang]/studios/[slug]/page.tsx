@@ -1,9 +1,9 @@
 import Link from 'next/link';
-import { Header } from '@/components/Shell';
+import { Header } from '@/components/Header';
 import { Buttons, Source, Top } from '@/components/Detail';
 import { studios } from '@/data/studios';
 import { dict, langs, type Lang } from '@/lib/i18n';
-import { ft, gross, priceLabel } from '@/lib/format';
+import { ft, gross, priceLabel } from '@/lib/price';
 import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbJsonLd, placeJsonLd } from '@/lib/jsonld';
 import { meta } from '@/lib/meta';

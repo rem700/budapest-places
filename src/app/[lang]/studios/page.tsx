@@ -1,7 +1,8 @@
-import { Header } from '@/components/Shell';
-import { StudioList } from '@/components/StudioList';
-import { dict, type Lang } from '@/lib/i18n';
+import { Header } from '@/components/Header';
+import { StudioCatalog } from '@/components/catalog/StudioCatalog';
+import { dict, type Lang, pick } from '@/lib/i18n';
 import { meta } from '@/lib/meta';
+import { filterLabels, studioFilters, studioRows } from '@/lib/places';
 type P = { params: Promise<{ lang: Lang }> };
 export async function generateMetadata({ params }: P) {
   const { lang } = await params;
@@ -24,7 +25,11 @@ export default async function Page({ params }: P) {
           </div>
         </div>
         <div className="wrap pad">
-          <StudioList lang={lang} />
+          <StudioCatalog
+            rows={studioRows(d, lang)}
+            filters={filterLabels(studioFilters, d)}
+            texts={pick(d, 'found', 'of', 'empty', 'reset', 'sort', 'cheap', 'dear')}
+          />
         </div>
       </main>
     </>

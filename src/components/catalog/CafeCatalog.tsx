@@ -1,0 +1,39 @@
+'use client';
+import Link from 'next/link';
+import type { Dict } from '@/lib/i18n';
+import type { CafeRow } from '@/lib/places';
+import { Catalog, type CatalogProps, type CatalogTexts } from './Catalog';
+
+type Texts = CatalogTexts & Pick<Dict, 'beans' | 'brew' | 'extra'>;
+
+export function CafeCatalog({ texts, ...props }: CatalogProps<CafeRow> & { texts: Texts }) {
+  return (
+    <div className="green">
+      <Catalog
+        {...props}
+        texts={texts}
+        listClass="cards"
+        renderRow={(c) => (
+          <li key={c.href} className="card">
+            <p className="sm">
+              <strong>{c.address}</strong>
+            </p>
+            <h2>
+              <Link href={c.href}>{c.name}</Link>
+            </h2>
+            <dl className="facts">
+              <dt>{texts.beans}</dt>
+              <dd>
+                <strong>{c.beans}</strong>
+              </dd>
+              <dt>{texts.brew}</dt>
+              <dd>{c.brew}</dd>
+              <dt>{texts.extra}</dt>
+              <dd>{c.extra}</dd>
+            </dl>
+          </li>
+        )}
+      />
+    </div>
+  );
+}
