@@ -4,6 +4,8 @@ import { Buttons, Source, Top } from '@/components/Detail';
 import { studios } from '@/data/studios';
 import { dict, langs, type Lang } from '@/lib/i18n';
 import { ft, gross, priceLabel } from '@/lib/format';
+import { JsonLd } from '@/components/JsonLd';
+import { breadcrumbJsonLd, placeJsonLd } from '@/lib/jsonld';
 import { meta } from '@/lib/meta';
 type P = { params: Promise<{ lang: Lang; slug: string }> };
 export const dynamicParams = false;
@@ -14,6 +16,8 @@ export default async function Page({ params }: P) {
   const { lang, slug } = await params; const d = dict[lang]; const s = get(slug); const p = priceLabel(s, d, lang);
   const yn = (v: boolean | null) => (v === null ? d.unknown : v ? d.yes : d.no);
   return (<><Header lang={lang} path={`studios/${slug}/`} active="studios" /><main id="main" className="wrap pad">
+    <JsonLd data={placeJsonLd(s, 'studios', lang)} />
+    <JsonLd data={breadcrumbJsonLd(lang, [{ name: d.studios, path: 'studios/' }, { name: s.name, path: `studios/${slug}/` }])} />
     <Link href={`/${lang}/studios/`}>{d.back}</Link><Top p={s} d={d} />
     <div className="detail"><div>
       <section><p className="lead">{s.short[lang]}</p></section>

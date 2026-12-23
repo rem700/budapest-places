@@ -1,10 +1,14 @@
 import type { NextConfig } from 'next';
 
-// Готовые HTML-файлы попадают в папку out/. Для подпапки на хостинге: BASE_PATH=/test npm run build
+// Plain HTML goes to out/. For a subfolder on the hosting: BASE_PATH=/test npm run build
+const basePath = process.env.BASE_PATH || '';
+
 const config: NextConfig = {
   output: 'export',
   trailingSlash: true,
-  basePath: process.env.BASE_PATH || '',
+  basePath,
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
+  experimental: { globalNotFound: true },
   images: { unoptimized: true },
 };
 export default config;

@@ -26,6 +26,7 @@ const ru = {
   geoFail: 'Не получилось узнать, где вы. Нажмите на карту или выберите станцию.', geoFar: 'Вы сейчас не в Будапеште. Нажмите на карту или выберите станцию.',
   showAll: 'Показать все', none: 'Включите фотостудии или кофейни, чтобы увидеть места.', noAddress: 'Нет на карте, адрес уточняется:', m: 'м', km: 'км',
   back: 'Назад к списку', places: 'Ближайшие места', geoNote: 'Ваше местоположение не покидает браузер, мы его не сохраняем.',
+  notFound: 'Такой страницы нет.', toHome: 'На главную',
 };
 type Dict = Record<keyof typeof ru, string>;
 const en: Dict = {
@@ -53,6 +54,7 @@ const en: Dict = {
   geoFail: 'We could not find your location. Click the map or choose a station.', geoFar: 'You are not in Budapest right now. Click the map or choose a station.',
   showAll: 'Show all', none: 'Turn on studios or coffee to see places.', noAddress: 'Not on the map, address to be confirmed:', m: 'm', km: 'km',
   back: 'Back to the list', places: 'Nearest places', geoNote: 'Your location stays in your browser. We do not store it.',
+  notFound: 'This page does not exist.', toHome: 'Go to the home page',
 };
 const hu: Dict = {
   title: 'Budapesti fotóstúdiók és specialty kávézók', langName: 'Magyar', sections: 'Menü', language: 'Nyelv', skip: 'Ugrás a tartalomra',
@@ -79,6 +81,7 @@ const hu: Dict = {
   geoFail: 'Nem sikerült meghatározni, hol vagy. Kattints a térképre, vagy válassz megállót.', geoFar: 'Most nem Budapesten vagy. Kattints a térképre, vagy válassz megállót.',
   showAll: 'Mind mutatása', none: 'Kapcsold be a stúdiókat vagy a kávézókat.', noAddress: 'Nincs a térképen, a cím pontosítás alatt:', m: 'm', km: 'km',
   back: 'Vissza a listához', places: 'Legközelebbi helyek', geoNote: 'A helyzeted a böngésződben marad, nem tároljuk.',
+  notFound: 'Ez az oldal nem létezik.', toHome: 'Vissza a főoldalra',
 };
 export const dict: Record<Lang, Dict> = { hu, en, ru };
 export type D = Dict;

@@ -1,26 +1,31 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, useMemo } from 'react';
 import { studios } from '@/data/studios';
 import type { Studio } from '@/data/types';
 import { dict, type Lang } from '@/lib/i18n';
 import { hourly, ker, priceLabel } from '@/lib/format';
 import { Plate } from './Shell';
+import { type Filters, noFilters, useCatalogFilters } from './useCatalogFilters';
 
 export const studioTests: Record<string, (s: Studio) => boolean> = {
   light: (s) => s.daylight === true, pets: (s) => s.pets === true, hour: (s) => s.minHours === 1,
   cheap: (s) => (hourly(s) ?? Infinity) <= 13000,
 };
+const keys = Object.keys(studioTests);
+const districts = [...new Set(studios.flatMap((x) => x.district ?? []))];
+
+// The full list is prerendered as the fallback, filters from the address are applied in the browser
 export function StudioList({ lang }: { lang: Lang }) {
+  return <Suspense fallback={<View lang={lang} filters={noFilters} setFilters={() => {}} />}><Filtered lang={lang} /></Suspense>;
+}
+function Filtered({ lang }: { lang: Lang }) {
+  const [filters, setFilters] = useCatalogFilters(keys, districts);
+  return <View lang={lang} filters={filters} setFilters={setFilters} />;
+}
+function View({ lang, filters, setFilters }: { lang: Lang; filters: Filters; setFilters: (f: Filters) => void }) {
   const d = dict[lang];
-  const [on, setOn] = useState<string[]>([]);
-  const [district, setDistrict] = useState('');
-  const [desc, setDesc] = useState(false);
-  useEffect(() => {
-    const q = new URLSearchParams(location.search);
-    setOn((q.get('f') ?? '').split(',').filter((k) => k in studioTests));
-    setDistrict(q.get('d') ?? '');
-  }, []);
+  const { on, district, desc } = filters;
   const rows = useMemo(() => studios
     .filter((s) => on.every((k) => studioTests[k](s)) && (!district || s.district === district))
     .sort((a, b) => {
@@ -32,12 +37,12 @@ export function StudioList({ lang }: { lang: Lang }) {
   return (
     <>
       <div className="filters">
-        {district && <button className="chip" aria-pressed onClick={() => setDistrict('')}>{district}. ker. ×</button>}
+        {district && <button className="chip" aria-pressed onClick={() => setFilters({ ...filters, district: '' })}>{district}. ker. ×</button>}
         {Object.entries(labels).map(([k, t]) => (
-          <button key={k} className="chip" aria-pressed={on.includes(k)} onClick={() => setOn(on.includes(k) ? on.filter((x) => x !== k) : [...on, k])}>{t}</button>
+          <button key={k} className="chip" aria-pressed={on.includes(k)} onClick={() => setFilters({ ...filters, on: on.includes(k) ? on.filter((x) => x !== k) : [...on, k] })}>{t}</button>
         ))}
         <label className="sel">{d.sort}
-          <select value={desc ? 'd' : 'c'} onChange={(e) => setDesc(e.target.value === 'd')}>
+          <select value={desc ? 'd' : 'c'} onChange={(e) => setFilters({ ...filters, desc: e.target.value === 'd' })}>
             <option value="c">{d.cheap}</option><option value="d">{d.dear}</option>
           </select>
         </label>
@@ -55,7 +60,7 @@ export function StudioList({ lang }: { lang: Lang }) {
           );
         })}
       </ul>
-      {rows.length === 0 && <div className="emptybox"><p>{d.empty}</p><button className="btn dark" onClick={() => { setOn([]); setDistrict(''); }}>{d.reset}</button></div>}
+      {rows.length === 0 && <div className="emptybox"><p>{d.empty}</p><button className="btn dark" onClick={() => setFilters({ ...noFilters, desc: filters.desc })}>{d.reset}</button></div>}
     </>
   );
 }
