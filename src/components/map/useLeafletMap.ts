@@ -13,7 +13,7 @@ export type Marker = {
 };
 type Options = {
   start: Point;
-  me: Point;
+  me?: Point;
   markers: Marker[];
   onMarker: (key: string) => void;
   onPoint: (at: Point) => void;
@@ -73,6 +73,7 @@ export function useLeafletMap(
         .on('click', () => markerClicked(m.key))
         .addTo(layer);
     });
+    if (!me) return;
     L.marker(me, {
       icon: L.divIcon({ className: '', iconSize: [22, 22], html: '<span class="me" style="display:block"></span>' }),
       interactive: false,

@@ -1,0 +1,547 @@
+[
+  {
+    "slug": "photo-king",
+    "name": "Photo King",
+    "district": "XIII",
+    "address": "Radnóti Miklós u. 4-6",
+    "lat": 47.51389,
+    "lng": 19.05676,
+    "website": "https://photoking.hu/studio",
+    "sources": [
+      {
+        "label": "photoking.hu",
+        "url": "https://photoking.hu/studio"
+      }
+    ],
+    "checked": "2026-12-22",
+    "visited": false,
+    "price": {
+      "amount": 6000,
+      "vat": "net",
+      "per": "hour"
+    },
+    "minHours": 2,
+    "daylight": null,
+    "pets": null,
+    "short": {
+      "hu": "Hétvégén 10 160 Ft. 6 főig nincs felár.",
+      "en": "10,160 Ft at weekends. No surcharge for up to 6 people.",
+      "ru": "В выходные 10 160 Ft. До 6 человек без доплаты."
+    }
+  },
+  {
+    "slug": "pixel-room",
+    "name": "Pixel Room",
+    "district": "X",
+    "address": "Maglódi út 25",
+    "lat": 47.4852,
+    "lng": 19.1546,
+    "website": "https://pixelroom.hu/",
+    "sources": [
+      {
+        "label": "pixelroom.hu",
+        "url": "https://pixelroom.hu/"
+      }
+    ],
+    "checked": "2026-12-22",
+    "visited": false,
+    "price": {
+      "amount": 7500,
+      "vat": "unknown",
+      "per": "hour"
+    },
+    "minHours": 2,
+    "daylight": true,
+    "pets": null,
+    "short": {
+      "hu": "40 m²-es nagyterem, nagy ablakok, fehér holker, 12 papírháttér.",
+      "en": "40 m² main room, large windows, white cove, 12 paper backdrops.",
+      "ru": "Зал 40 м², большие окна, белая циклорама, 12 фонов."
+    },
+    "details": {
+      "hu": "Az ár hétköznap 9 és 16 óra között érvényes. Este, hétvégén és ünnepnapokon 8 500 Ft. 72 órával előtte ingyen lemondható.",
+      "en": "This price applies on weekdays from 9 to 16. Evenings, weekends and holidays cost 8,500 Ft. Free cancellation up to 72 hours ahead.",
+      "ru": "Цена действует в будни с 9 до 16. Вечером, в выходные и праздники 8 500 Ft. Отмена бесплатна за 72 часа."
+    }
+  },
+  {
+    "slug": "d1",
+    "name": "D1 Fotóstúdió",
+    "district": null,
+    "address": null,
+    "lat": null,
+    "lng": null,
+    "website": "https://d1.hu/",
+    "sources": [
+      {
+        "label": "d1.hu",
+        "url": "https://d1.hu/"
+      }
+    ],
+    "checked": "2026-12-22",
+    "visited": false,
+    "price": {
+      "amount": 10000,
+      "vat": "unknown",
+      "per": "hour"
+    },
+    "minHours": 2,
+    "daylight": true,
+    "pets": true,
+    "short": {
+      "hu": "66 m²-es stúdió és 53 m²-es terasz, délutáni nappal.",
+      "en": "66 m² studio and a 53 m² terrace with afternoon sun.",
+      "ru": "Студия 66 м² и терраса 53 м², солнце после обеда."
+    },
+    "details": {
+      "hu": "Az ár legfeljebb 6 főre szól, fölötte 12 000 Ft. Egyetlen óra 13 000 Ft. Kb. 20 papírháttér, Hensel vakuk, Godox LED-ek.",
+      "en": "The price covers up to 6 people, above that it is 12,000 Ft. A single hour costs 13,000 Ft. About 20 paper backdrops, Hensel strobes, Godox LEDs.",
+      "ru": "Цена до 6 человек, больше 6 стоит 12 000 Ft. Один час 13 000 Ft. Около 20 бумажных фонов, вспышки Hensel, свет Godox."
+    },
+    "petsNote": {
+      "hu": "Kutya és macska, előzetes jelzéssel. Takarítási díj 4 000 Ft.",
+      "en": "Dogs and cats, tell them in advance. Cleaning fee 4,000 Ft.",
+      "ru": "Собаки и кошки, предупредите заранее. Уборка 4 000 Ft."
+    }
+  },
+  {
+    "slug": "viko-speier",
+    "name": "Vikó Speier",
+    "district": "XI",
+    "address": "Lágymányosi u. 15",
+    "lat": 47.47748,
+    "lng": 19.05227,
+    "website": "https://www.vikospeier.com/photostudio-rental-budapest",
+    "sources": [
+      {
+        "label": "vikospeier.com",
+        "url": "https://www.vikospeier.com/photostudio-rental-budapest"
+      }
+    ],
+    "checked": "2026-12-22",
+    "visited": false,
+    "price": {
+      "amount": 12990,
+      "vat": "gross",
+      "per": "hour"
+    },
+    "minHours": 1,
+    "daylight": null,
+    "pets": true,
+    "short": {
+      "hu": "Godox vakuk, füstgép, fodrász és sminkes kérhető.",
+      "en": "Godox strobes, fog machine, hair and make-up on request.",
+      "ru": "Вспышки Godox, дым-машина, по запросу стилист."
+    },
+    "details": {
+      "hu": "8 óra 94 990 Ft. A sminkszoba saját csapattal óránként 2 990 Ft.",
+      "en": "8 hours cost 94,990 Ft. The make-up room is 2,990 Ft an hour if you bring your own team.",
+      "ru": "8 часов стоят 94 990 Ft. Гримёрная со своей командой 2 990 Ft в час."
+    },
+    "petsNote": {
+      "hu": "Kutyával is lehet jönni.",
+      "en": "Dogs are welcome.",
+      "ru": "Можно с собакой."
+    }
+  },
+  {
+    "slug": "little-grandma",
+    "name": "Little Grandma",
+    "district": "IX",
+    "address": "Üllői út 121",
+    "lat": 47.4793,
+    "lng": 19.08787,
+    "website": "https://littlegrandma.hu/",
+    "sources": [
+      {
+        "label": "littlegrandma.hu",
+        "url": "https://littlegrandma.hu/fotostudio-berles-arak-gyakori-kerdesek/"
+      }
+    ],
+    "checked": "2026-12-22",
+    "visited": false,
+    "price": {
+      "amount": 13000,
+      "vat": "unknown",
+      "per": "hour"
+    },
+    "minHours": 1,
+    "daylight": null,
+    "pets": true,
+    "short": {
+      "hu": "70 m², több mint 100 ruha az árban, kismama- és családi fotózáshoz.",
+      "en": "70 m², over 100 outfits included, for maternity and family shoots.",
+      "ru": "70 м², более 100 нарядов в цене, для семейных съёмок."
+    },
+    "details": {
+      "hu": "Az ár online fizetéssel érvényes, a helyszínen 14 000 Ft. Van lift, de előtte pár lépcső.",
+      "en": "The price is for online payment, on site it is 14,000 Ft. There is a lift after a few steps.",
+      "ru": "Цена при онлайн-оплате, на месте 14 000 Ft. Лифт есть, но перед ним несколько ступенек."
+    },
+    "petsNote": {
+      "hu": "Szobatiszta állat jöhet.",
+      "en": "House-trained animals are welcome.",
+      "ru": "Можно с животными, приученными к чистоте."
+    }
+  },
+  {
+    "slug": "studio-lightroom",
+    "name": "Studio Lightroom",
+    "district": "IV",
+    "address": "Károlyi István u. 10",
+    "lat": 47.56528,
+    "lng": 19.08313,
+    "website": "https://www.studiolightroom.hu/",
+    "sources": [
+      {
+        "label": "studiolightroom.hu",
+        "url": "https://www.studiolightroom.hu/"
+      }
+    ],
+    "checked": "2026-12-22",
+    "visited": false,
+    "price": {
+      "amount": 13000,
+      "vat": "unknown",
+      "per": "hour"
+    },
+    "minHours": null,
+    "daylight": true,
+    "pets": null,
+    "short": {
+      "hu": "9 berendezett terem, az ár teremtől függ.",
+      "en": "9 furnished rooms, the price depends on the room.",
+      "ru": "9 интерьерных залов, цена зависит от зала."
+    }
+  },
+  {
+    "slug": "g3",
+    "name": "G3 Fotóstúdió",
+    "district": "XIII",
+    "address": "Taksony u. 1",
+    "lat": 47.52067,
+    "lng": 19.06797,
+    "website": "https://g3studio.hu/en/",
+    "sources": [
+      {
+        "label": "g3studio.hu",
+        "url": "https://g3studio.hu/en/"
+      }
+    ],
+    "checked": "2026-12-22",
+    "visited": false,
+    "price": {
+      "amount": 11000,
+      "vat": "net",
+      "per": "hour"
+    },
+    "minHours": 1,
+    "daylight": true,
+    "pets": true,
+    "short": {
+      "hu": "Nagy ablakok, papír- és textilhátterek, külön enteriőrterem.",
+      "en": "Large windows, paper and fabric backdrops, a separate interior room.",
+      "ru": "Большие окна, фоны из бумаги и ткани, отдельный интерьерный зал."
+    },
+    "details": {
+      "hu": "A legolcsóbb ár az enteriőrteremre szól, nappal. A két nagy terem óradíja nettó 12 000-13 000 Ft.",
+      "en": "The lowest price is for the interior room during the day. The two large rooms cost 12,000-13,000 Ft an hour before VAT.",
+      "ru": "Самая низкая цена за интерьерный зал днём. Два больших зала стоят 12 000-13 000 Ft в час без НДС."
+    },
+    "petsNote": {
+      "hu": "Állatbarát stúdió.",
+      "en": "Animal-friendly studio.",
+      "ru": "Можно с животными."
+    }
+  },
+  {
+    "slug": "holker",
+    "name": "Holker",
+    "district": "VIII",
+    "address": "Elnök u. 1",
+    "lat": 47.48043,
+    "lng": 19.09401,
+    "website": "https://www.holkermuterem.com/",
+    "phone": "+36 30 180 5773",
+    "sources": [
+      {
+        "label": "holkermuterem.com",
+        "url": "https://www.holkermuterem.com/foglal%C3%A1s"
+      }
+    ],
+    "checked": "2026-12-22",
+    "visited": false,
+    "price": {
+      "amount": 12000,
+      "vat": "net",
+      "per": "hour"
+    },
+    "minHours": null,
+    "daylight": true,
+    "pets": true,
+    "short": {
+      "hu": "4 terem, 400 m², két holker.",
+      "en": "4 rooms, 400 m², two infinity coves.",
+      "ru": "4 зала, 400 м², две циклорамы."
+    },
+    "details": {
+      "hu": "A 80 m²-es Holker terem ablakai délre néznek, és teljesen besötétíthető. A Panorámában vakuk, állandó fények és mennyezeti sínrendszer is jár az árban. A papírháttér ingyenes, amíg tiszta. A sminkhely külön 4 000 Ft + áfa óránként.",
+      "en": "The 80 m² Holker room faces south and can be fully darkened. In Panoráma the price includes strobes, continuous light and a ceiling rail system. Paper backdrops are free while clean. The make-up area is 4,000 Ft an hour plus VAT.",
+      "ru": "В зале Holker 80 м² окна выходят на юг, есть полное затемнение. В Panoráma в цену входят вспышки, постоянный свет и потолочные рельсы. Бумажные фоны бесплатны, пока чистые. Гримёрная отдельно, 4 000 Ft в час без НДС."
+    },
+    "petsNote": {
+      "hu": "Kutya és kisállat jöhet. A takarítás a bérelt időbe tartozik.",
+      "en": "Dogs and small animals. Cleaning up is part of your booked time.",
+      "ru": "Собаки и мелкие животные. Уборка за вами, в оплаченное время."
+    },
+    "rates": [
+      {
+        "room": {
+          "hu": "Panoráma",
+          "en": "Panoráma",
+          "ru": "Panoráma"
+        },
+        "day": 14000,
+        "off": 16000
+      },
+      {
+        "room": {
+          "hu": "Holker",
+          "en": "Holker",
+          "ru": "Holker"
+        },
+        "day": 12000,
+        "off": 14000
+      },
+      {
+        "room": {
+          "hu": "Berendezett termek",
+          "en": "Furnished rooms",
+          "ru": "Интерьерные залы"
+        },
+        "day": 12000,
+        "off": 14000
+      }
+    ]
+  },
+  {
+    "slug": "mm-studio",
+    "name": "MM Studio",
+    "district": "VIII",
+    "address": "Baross tér 1",
+    "lat": 47.49914,
+    "lng": 19.07949,
+    "website": "https://mmstudio.hu/en/",
+    "phone": "+36 30 103 0666",
+    "sources": [
+      {
+        "label": "mmstudio.hu",
+        "url": "https://mmstudio.hu/en/"
+      }
+    ],
+    "checked": "2026-12-22",
+    "visited": false,
+    "price": {
+      "amount": 13000,
+      "vat": "net",
+      "per": "hour"
+    },
+    "minHours": 2,
+    "daylight": null,
+    "pets": true,
+    "short": {
+      "hu": "Godox vakuk, Nanlite fények, három felszereltségi csomag.",
+      "en": "Godox strobes, Nanlite lights, three equipment packages.",
+      "ru": "Вспышки Godox, свет Nanlite, три пакета техники."
+    },
+    "details": {
+      "hu": "A csomagok nettó óradíja 13 000, 14 000 és 15 000 Ft. A hátterek és a füstgép a legnagyobb csomagban vannak.",
+      "en": "The packages cost 13,000, 14,000 and 15,000 Ft an hour before VAT. Backdrops and the smoke machine come with the largest one.",
+      "ru": "Пакеты стоят 13 000, 14 000 и 15 000 Ft в час без НДС. Фоны и дым-машина входят в самый большой."
+    },
+    "petsNote": {
+      "hu": "Kutyával is lehet jönni.",
+      "en": "Dogs are welcome.",
+      "ru": "Можно с собакой."
+    }
+  },
+  {
+    "slug": "expo-studio",
+    "name": "Expo Studio",
+    "district": "VIII",
+    "address": "Német u. 16",
+    "lat": 47.49074,
+    "lng": 19.07441,
+    "website": "https://studioexpo.hu/",
+    "phone": "+36 30 749 5192",
+    "sources": [
+      {
+        "label": "studioexpo.hu",
+        "url": "https://studioexpo.hu/arak"
+      }
+    ],
+    "checked": "2026-12-22",
+    "visited": false,
+    "price": {
+      "amount": 14000,
+      "vat": "net",
+      "per": "hour"
+    },
+    "minHours": null,
+    "daylight": true,
+    "pets": null,
+    "short": {
+      "hu": "Keleti fekvésű napfényműterem, végtelenített háttér, lift.",
+      "en": "East-facing daylight studio, infinity cove, lift.",
+      "ru": "Утренний свет, циклорама, лифт."
+    }
+  },
+  {
+    "slug": "nordix-rooms",
+    "name": "Nordix Rooms",
+    "district": "IV",
+    "address": "Berni u. 1",
+    "lat": 47.55046,
+    "lng": 19.09467,
+    "website": "https://nordix-rooms.hu/studio-berles",
+    "sources": [
+      {
+        "label": "nordix-rooms.hu",
+        "url": "https://nordix-rooms.hu/studio-berles"
+      }
+    ],
+    "checked": "2026-12-22",
+    "visited": false,
+    "price": {
+      "amount": 18000,
+      "vat": "unknown",
+      "per": "hour"
+    },
+    "minHours": 1,
+    "daylight": null,
+    "pets": null,
+    "short": {
+      "hu": "5 berendezett terem.",
+      "en": "5 furnished rooms.",
+      "ru": "5 интерьерных залов."
+    },
+    "details": {
+      "hu": "Nyitvatartáson kívül 20% felár.",
+      "en": "20% surcharge outside opening hours.",
+      "ru": "Вне часов работы доплата 20%."
+    }
+  },
+  {
+    "slug": "picturepool",
+    "name": "Picturepool Studios",
+    "district": "X",
+    "address": "Száva u. 9",
+    "lat": 47.4714,
+    "lng": 19.12645,
+    "website": "https://picturepoolstudios.com/en",
+    "sources": [
+      {
+        "label": "picturepoolstudios.com",
+        "url": "https://picturepoolstudios.com/en/the-studio"
+      }
+    ],
+    "checked": "2026-12-22",
+    "visited": false,
+    "price": {
+      "amount": 16500,
+      "vat": "net",
+      "per": "hour"
+    },
+    "minHours": 4,
+    "daylight": true,
+    "pets": null,
+    "short": {
+      "hu": "300 m², 8,2 m széles holker, két teherlift, ingyenes parkoló.",
+      "en": "300 m², 8.2 m wide cove, two freight lifts, free parking.",
+      "ru": "300 м², циклорама 8,2 м, два грузовых лифта, бесплатная парковка."
+    },
+    "details": {
+      "hu": "A rezsi külön fizetendő. A technika külön bérelhető.",
+      "en": "Utilities are charged on top. Equipment is rented separately.",
+      "ru": "Коммунальные расходы оплачиваются отдельно. Техника в аренду отдельно."
+    }
+  },
+  {
+    "slug": "pix-budapest",
+    "name": "Pix Budapest",
+    "district": "VI",
+    "address": "Aradi u. 2",
+    "lat": 47.50586,
+    "lng": 19.06146,
+    "website": "https://pixbudapest.hu/",
+    "phone": "+36 70 613 0188",
+    "sources": [
+      {
+        "label": "pixbudapest.hu",
+        "url": "https://pixbudapest.hu/"
+      }
+    ],
+    "checked": "2026-12-22",
+    "visited": false,
+    "price": {
+      "amount": 16490,
+      "vat": "unknown",
+      "per": "session30"
+    },
+    "minHours": null,
+    "daylight": null,
+    "pets": null,
+    "short": {
+      "hu": "Önfotózás távkioldóval, fotós nélkül. Három szoba.",
+      "en": "Self-portrait studio with a remote, no photographer. Three rooms.",
+      "ru": "Снимаете себя сами, с пультом. Три комнаты."
+    }
+  },
+  {
+    "slug": "aether",
+    "name": "aether art space",
+    "district": "IX",
+    "address": "Lónyay u. 60",
+    "lat": 47.48163,
+    "lng": 19.06644,
+    "website": null,
+    "sources": [
+      {
+        "label": "telekomspots.hu",
+        "url": "https://telekomspots.hu/en/venues/1302/aether-art-space"
+      }
+    ],
+    "checked": "2026-12-22",
+    "visited": false,
+    "price": null,
+    "minHours": null,
+    "daylight": null,
+    "pets": null,
+    "short": {
+      "hu": "Vakuk, fényformálók, kamerák, ruhák és kiegészítők.",
+      "en": "Strobes, light shapers, cameras, clothes and accessories.",
+      "ru": "Вспышки, насадки, камеры, одежда и аксессуары."
+    }
+  },
+  {
+    "slug": "panda",
+    "name": "Panda Fotóstúdió",
+    "district": "X",
+    "address": "Bánya u. 2",
+    "lat": 47.49032,
+    "lng": 19.13135,
+    "website": null,
+    "sources": [],
+    "checked": "2026-12-22",
+    "visited": false,
+    "price": null,
+    "minHours": null,
+    "daylight": null,
+    "pets": null,
+    "short": {
+      "hu": "A részletekre még várunk.",
+      "en": "We are still waiting for the details.",
+      "ru": "Ждём подробностей."
+    }
+  }
+]

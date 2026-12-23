@@ -13,6 +13,7 @@ A catalogue of photo studios and specialty coffee shops in Budapest that answers
 - **What is nearby.** A map with the nearest places, sorted by distance from your location, a station or any point you click.
 - **A page for each place** with the data source, the date it was checked and whether we have been there.
 - **Three languages**: Hungarian, English and Russian.
+- **An admin page** for adding, changing and removing places without touching the code.
 - **Works without a server.** The build is plain HTML, CSS and JavaScript that runs on any hosting.
 
 ![Photo studio catalogue](docs/studios.png)
@@ -48,19 +49,28 @@ SITE_URL=https://example.com ALLOW_INDEXING=yes npm run build
 
 ## Where things are
 
-| Path                                       | Contents                                                   |
-| ------------------------------------------ | ---------------------------------------------------------- |
-| `src/data/studios.ts`, `src/data/cafes.ts` | The places. Facts are stored once for all languages        |
-| `src/data/types.ts`                        | Which fields a place has                                   |
-| `src/data/validate.ts`                     | Checks of the place data                                   |
-| `src/lib/i18n/`                            | Interface texts, one file per language                     |
-| `src/lib/places.ts`                        | Filters and ready-made rows for the catalogues and the map |
-| `src/lib/site.ts`                          | Site name and contact email                                |
-| `src/components/catalog/`                  | Catalogues and filters                                     |
-| `src/components/map/`                      | The map and the list of nearest places                     |
-| `src/app/globals.css`                      | Styles                                                     |
+| Path                                           | Contents                                                   |
+| ---------------------------------------------- | ---------------------------------------------------------- |
+| `src/data/studios.json`, `src/data/cafes.json` | The places. Facts are stored once for all languages        |
+| `src/data/types.ts`                            | Which fields a place has                                   |
+| `src/data/validate.ts`                         | Checks of the place data                                   |
+| `src/admin/`                                   | The admin page                                             |
+| `src/lib/i18n/`                                | Interface texts, one file per language                     |
+| `src/lib/places.ts`                            | Filters and ready-made rows for the catalogues and the map |
+| `src/lib/site.ts`                              | Site name and contact email                                |
+| `src/components/catalog/`                      | Catalogues and filters                                     |
+| `src/components/map/`                          | The map and the list of nearest places                     |
+| `src/app/globals.css`                          | Styles                                                     |
 
-To add a place, copy an entry in `studios.ts` or `cafes.ts` and change it. Use `null` for anything you do not know.
+## Adding places
+
+Open `/admin/` on the site or at `http://localhost:3000/admin/`. The page asks for a GitHub key and shows how to make one: a fine-grained token for this repository only, with "Contents: Read and write". The key stays in your browser.
+
+Every save is a commit in `main` that changes `studios.json` or `cafes.json`. The site shows it after the next build and upload. The repository that the page writes to is set in `src/lib/site.ts`.
+
+You can also edit the JSON files by hand. Use `null` for anything you do not know.
+
+## Notes for developers
 
 Pages prepare the rows on the server and pass them to the interactive parts, so browsers get only one language and only the fields they show. Do not import `src/data` or `dict` in files marked `'use client'`.
 

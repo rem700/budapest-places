@@ -1,9 +1,9 @@
 import { en } from './en';
 import { hu } from './hu';
+import { langs, type Lang } from './langs';
 import { ru, type Dict } from './ru';
 
-export const langs = ['hu', 'en', 'ru'] as const;
-export type Lang = (typeof langs)[number];
+export { langs, type Lang };
 export type { Dict };
 
 /** All texts. Import it in server components only and pass the needed ones down, so browsers get one language. */

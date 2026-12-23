@@ -16,6 +16,7 @@ export const site = {
   url: siteUrl ?? 'https://example.com',
   contactEmail: '', // while empty, the "Is this your place?" section is hidden
   indexing,
+  repo: { owner: 'rem700', name: 'budapest-places', branch: 'main' }, // the admin page saves places here
 };
 
 /** Absolute address of a page. `path` has no leading slash and ends with one. */

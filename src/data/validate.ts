@@ -1,50 +1,94 @@
 import { districtNames } from '@/lib/districts';
-import { langs } from '@/lib/i18n';
-import type { Cafe, Studio, Text } from './types';
+import { langs } from '@/lib/i18n/langs';
+import type { Cafe, Studio } from './types';
+
+export type Problem = { field: string; message: string };
 
 // Roughly the limits of Budapest. Catches swapped or mistyped coordinates.
 const area = { lat: [47.34, 47.62], lng: [18.9, 19.35] } as const;
 const inside = (n: number, [min, max]: readonly [number, number]) => n >= min && n <= max;
-const isHttps = (s: string) => URL.canParse(s) && new URL(s).protocol === 'https:';
+const isHttps = (s: unknown) => typeof s === 'string' && URL.canParse(s) && new URL(s).protocol === 'https:';
+const isText = (s: unknown) => typeof s === 'string' && s.trim() !== '';
+const isYesNoUnknown = (v: unknown) => v === null || typeof v === 'boolean';
+const isPositive = (n: unknown) => Number.isInteger(n) && (n as number) > 0;
+const isNumberOrNull = (n: unknown) => n === null || Number.isFinite(n);
 
-/** Lists what is wrong with the places. An empty list means the data is fine. */
-export function findProblems(places: readonly (Studio | Cafe)[]): string[] {
-  const problems: string[] = [];
-  const seen = new Set<string>();
-  for (const p of places) {
-    const report = (text: string) => problems.push(`${p.slug || p.name}: ${text}`);
-
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug)) report(`bad slug "${p.slug}"`);
-    if (seen.has(p.slug)) report('slug is used twice');
-    seen.add(p.slug);
-
-    if (p.district !== null && !(p.district in districtNames)) report(`unknown district "${p.district}"`);
-    if ((p.lat === null) !== (p.lng === null)) report('only one coordinate is set');
-    if (p.lat !== null && p.lng !== null) {
-      if (!inside(p.lat, area.lat) || !inside(p.lng, area.lng))
-        report(`coordinates ${p.lat}, ${p.lng} are outside Budapest`);
-      if (p.address === null) report('has coordinates but no address');
+/** The data is edited outside the code, so the compiler cannot vouch for it and every field is checked here. */
+export function problemsOf(p: Studio | Cafe): Problem[] {
+  const problems: Problem[] = [];
+  const report = (field: string, message: string) => problems.push({ field, message });
+  const checkText = (field: string, text: unknown, optional = true) => {
+    if (text === null || text === undefined) {
+      if (!optional) report(field, `no text in "${field}"`);
+      return;
     }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(p.checked) || Number.isNaN(Date.parse(p.checked)))
-      report(`bad date "${p.checked}"`);
-    for (const url of [p.website, ...p.sources.map((s) => s.url)])
-      if (url !== null && !isHttps(url)) report(`bad link "${url}"`);
+    for (const l of langs)
+      if (!isText((text as Record<string, unknown>)[l])) report(field, `empty text in "${l}" (${field})`);
+  };
 
-    const texts: (Text | null | undefined)[] =
-      'price' in p
-        ? [p.short, p.details, p.petsNote, ...(p.rates ?? []).map((r) => r.room)]
-        : [p.beans, p.laptop, p.note];
-    for (const t of texts) for (const l of langs) if (t && !t[l].trim()) report(`empty text in "${l}"`);
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug)) report('slug', `bad slug "${p.slug}"`);
+  if (!isText(p.name)) report('name', 'no name');
+  if (p.district !== null && !Object.hasOwn(districtNames, p.district))
+    report('district', `unknown district "${p.district}"`);
+  if (p.address !== null && !isText(p.address)) report('address', 'address must be a text or null');
+  if (!isNumberOrNull(p.lat) || !isNumberOrNull(p.lng)) report('point', 'coordinates must be numbers or null');
+  else if ((p.lat === null) !== (p.lng === null)) report('point', 'only one coordinate is set');
+  else if (p.lat !== null && p.lng !== null) {
+    if (!inside(p.lat, area.lat) || !inside(p.lng, area.lng))
+      report('point', `coordinates ${p.lat}, ${p.lng} are outside Budapest`);
+    if (p.address === null) report('address', 'has coordinates but no address');
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(p.checked) || Number.isNaN(Date.parse(p.checked)))
+    report('checked', `bad date "${p.checked}"`);
+  if (typeof p.visited !== 'boolean') report('visited', '"visited" must be true or false');
+  if (p.website !== null && !isHttps(p.website)) report('website', `bad link "${p.website}"`);
+  if (p.phone !== undefined && !/^\+?[\d ()/-]{6,}$/.test(p.phone)) report('phone', `bad phone "${p.phone}"`);
+  if (!Array.isArray(p.sources)) report('sources', 'sources must be a list');
+  else
+    for (const s of p.sources) {
+      if (!isHttps(s.url)) report('sources', `bad link "${s.url}"`);
+      if (!isText(s.label)) report('sources', 'a source has no label');
+    }
 
-    if ('price' in p) {
-      if (p.price && !(Number.isInteger(p.price.amount) && p.price.amount > 0))
-        report('price must be a positive whole number');
-      if (p.minHours !== null && !(p.minHours > 0)) report('minimum hours must be positive');
-      if (p.rates && !p.rates.some((r) => r.day === p.price?.amount))
-        report('the main price is missing from the rates');
-    } else if (new Set(p.brew).size !== p.brew.length) report('a brew method is listed twice');
+  if ('price' in p) {
+    if (p.price !== null) {
+      if (!isPositive(p.price.amount)) report('price', 'price must be a positive whole number');
+      if (!['net', 'gross', 'unknown'].includes(p.price.vat)) report('price', `unknown VAT kind "${p.price.vat}"`);
+      if (!['hour', 'session30'].includes(p.price.per)) report('price', `unknown price unit "${p.price.per}"`);
+    }
+    if (p.minHours !== null && !(p.minHours > 0)) report('minHours', 'minimum hours must be positive');
+    if (!isYesNoUnknown(p.daylight)) report('daylight', '"daylight" must be true, false or null');
+    if (!isYesNoUnknown(p.pets)) report('pets', '"pets" must be true, false or null');
+    checkText('short', p.short, false);
+    checkText('details', p.details);
+    checkText('petsNote', p.petsNote);
+    for (const r of p.rates ?? []) {
+      checkText('rates', r.room, false);
+      if (!isPositive(r.day) || !isPositive(r.off)) report('rates', 'rates must be positive whole numbers');
+    }
+    if (p.rates && !p.rates.some((r) => r.day === p.price?.amount))
+      report('rates', 'the main price is missing from the rates');
+  } else {
+    if (typeof p.ownRoast !== 'boolean') report('ownRoast', '"ownRoast" must be true or false');
+    if (!Array.isArray(p.brew) || !p.brew.every(isText)) report('brew', 'brew methods must be a list of texts');
+    else if (new Set(p.brew).size !== p.brew.length) report('brew', 'a brew method is listed twice');
+    for (const key of ['wifi', 'dogs', 'terrace'] as const)
+      if (!isYesNoUnknown(p[key])) report(key, `"${key}" must be true, false or null`);
+    checkText('beans', p.beans);
+    checkText('laptop', p.laptop);
+    checkText('note', p.note);
   }
   return problems;
+}
+/** Lists what is wrong with the places. An empty list means the data is fine. */
+export function findProblems(places: readonly (Studio | Cafe)[]): string[] {
+  const seen = new Set<string>();
+  return places.flatMap((p) => {
+    const problems = problemsOf(p).map((x) => x.message);
+    if (seen.has(p.slug)) problems.push('slug is used twice');
+    seen.add(p.slug);
+    return problems.map((text) => `${p.slug || p.name}: ${text}`);
+  });
 }
 export function assertValid<T extends Studio | Cafe>(places: readonly T[]): readonly T[] {
   const problems = findProblems(places);

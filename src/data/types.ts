@@ -10,11 +10,11 @@ type Base = {
   website: string | null;
   phone?: string;
   sources: { label: string; url: string }[];
-  checked: string; // когда проверяли данные, ГГГГ-ММ-ДД
-  visited: boolean; // были лично
+  checked: string; // when the data was checked, YYYY-MM-DD
+  visited: boolean; // we have been there
 };
 export type Studio = Base & {
-  // net: без НДС, gross: итоговая, unknown: сайт не уточняет
+  // net: without VAT, gross: final, unknown: the website does not say
   price: { amount: number; vat: 'net' | 'gross' | 'unknown'; per: 'hour' | 'session30' } | null;
   minHours: number | null;
   daylight: boolean | null;
@@ -22,7 +22,7 @@ export type Studio = Base & {
   short: Text;
   details?: Text;
   petsNote?: Text;
-  rates?: { room: Text; day: number; off: number }[]; // цены без НДС
+  rates?: { room: Text; day: number; off: number }[]; // prices without VAT
 };
 export type Cafe = Base & {
   beans: Text | null;
