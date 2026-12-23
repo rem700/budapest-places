@@ -4,19 +4,60 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+# Runs on main wait for each other, so an older version never lands on top of a newer one
+concurrency:
+  group: ci-${{ github.ref }}
 
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run check
       - run: npm run build
+
+  # Off until the SITE_URL variable is set in the repository settings. See "Publishing" in README.md
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.SITE_URL != ''
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      ALLOW_INDEXING: ${{ vars.ALLOW_INDEXING }}
+      AUTO_DEPLOY: 'yes'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: echo "$GITHUB_SHA" > out/version.txt
+      - name: Upload to the hosting
+        # v4.4.0. Pinned to a commit because it receives the FTP password
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: strict
+          local-dir: ./out/
+      - name: Check that the site shows this version
+        run: |
+          found=$(curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 "${SITE_URL%/}/version.txt?$GITHUB_SHA")
+          if [ "$found" != "$GITHUB_SHA" ]; then
+            echo "::error::The files were uploaded, but $SITE_URL shows something else. Check that the FTP account opens the folder of this site."
+            exit 1
+          fi

@@ -29,7 +29,8 @@ function missing(p: Place) {
 
 type Editing = { kind: Kind; before?: Place };
 
-export default function Admin() {
+/** `autoDeploy` tells whether GitHub publishes every change by itself. */
+export default function Admin({ autoDeploy }: { autoDeploy: boolean }) {
   const [token, setToken] = useState(savedToken);
   const [places, setPlaces] = useState<Places | null>(null);
   const [kind, setKind] = useState<Kind>('studio');
@@ -122,7 +123,10 @@ export default function Admin() {
       <div role="status">
         {saved && (
           <p className="saved">
-            <b>{saved.text}</b> На сайте изменение появится после следующей выкладки.{' '}
+            <b>{saved.text}</b>{' '}
+            {autoDeploy
+              ? 'На сайте изменение появится через несколько минут.'
+              : 'На сайте изменение появится после следующей выкладки.'}{' '}
             <a href={saved.url} target="_blank" rel="noopener">
               Посмотреть на GitHub
             </a>

@@ -35,8 +35,6 @@ npm run build   # static site in out/
 
 The build stops if the place data has a mistake, such as an unknown district or coordinates outside Budapest.
 
-Upload the contents of `out/` to the web root of your hosting.
-
 | Variable             | What it does                                                           |
 | -------------------- | ---------------------------------------------------------------------- |
 | `SITE_URL`           | Public address, starts with `https://`. Required with `ALLOW_INDEXING` |
@@ -46,6 +44,22 @@ Upload the contents of `out/` to the web root of your hosting.
 ```bash
 SITE_URL=https://example.com ALLOW_INDEXING=yes npm run build
 ```
+
+## Publishing
+
+GitHub checks every change in `main`, builds the site and uploads it over FTPS. The upload is off until these are set in **Settings → Secrets and variables → Actions**:
+
+| Name             | Kind     | Value                                                    |
+| ---------------- | -------- | -------------------------------------------------------- |
+| `FTP_SERVER`     | Secret   | FTP server name from the hosting panel, without `ftp://` |
+| `FTP_USERNAME`   | Secret   | An FTP account that opens only the folder of this site   |
+| `FTP_PASSWORD`   | Secret   | Its password                                             |
+| `SITE_URL`       | Variable | Address of the site. Turns the upload on, so add it last |
+| `ALLOW_INDEXING` | Variable | `yes` after launch                                       |
+
+Only changed files are uploaded, and only files that came from here are ever deleted. The last step opens the site and checks that it shows the new version.
+
+To publish by hand, run the build and upload the contents of `out/` to the root folder of the site, including the hidden `.htaccess`.
 
 ## Where things are
 
@@ -66,7 +80,7 @@ SITE_URL=https://example.com ALLOW_INDEXING=yes npm run build
 
 Open `/admin/` on the site or at `http://localhost:3000/admin/`. The page asks for a GitHub key and shows how to make one: a fine-grained token for this repository only, with "Contents: Read and write". The key stays in your browser.
 
-Every save is a commit in `main` that changes `studios.json` or `cafes.json`. The site shows it after the next build and upload. The repository that the page writes to is set in `src/lib/site.ts`.
+Every save is a commit in `main` that changes `studios.json` or `cafes.json`. The site shows it after the next upload, which is automatic once [publishing](#publishing) is set up. The repository that the page writes to is set in `src/lib/site.ts`.
 
 You can also edit the JSON files by hand. Use `null` for anything you do not know.
 
