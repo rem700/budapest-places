@@ -3,7 +3,9 @@ const indexing = process.env.ALLOW_INDEXING === 'yes'; // search engines stay ou
 const siteUrl = process.env.SITE_URL?.replace(/\/+$/, '');
 
 if (indexing && !siteUrl) {
-  throw new Error('ALLOW_INDEXING=yes needs SITE_URL, otherwise every page would point search engines to a placeholder address.');
+  throw new Error(
+    'ALLOW_INDEXING=yes needs SITE_URL, otherwise every page would point search engines to a placeholder address.',
+  );
 }
 if (siteUrl && !/^https:\/\/[^/]+/.test(siteUrl)) {
   throw new Error(`SITE_URL must start with https://, got "${siteUrl}"`);

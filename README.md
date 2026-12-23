@@ -34,11 +34,11 @@ npm run build   # static site in out/
 
 Upload the contents of `out/` to the web root of your hosting.
 
-| Variable | What it does |
-|---|---|
-| `SITE_URL` | Public address, used in canonical and language links |
-| `ALLOW_INDEXING=yes` | Lets search engines in. Off by default until launch |
-| `BASE_PATH=/folder` | Needed when the site is served from a subfolder |
+| Variable             | What it does                                         |
+| -------------------- | ---------------------------------------------------- |
+| `SITE_URL`           | Public address, used in canonical and language links |
+| `ALLOW_INDEXING=yes` | Lets search engines in. Off by default until launch  |
+| `BASE_PATH=/folder`  | Needed when the site is served from a subfolder      |
 
 ```bash
 SITE_URL=https://example.com ALLOW_INDEXING=yes npm run build
@@ -46,14 +46,14 @@ SITE_URL=https://example.com ALLOW_INDEXING=yes npm run build
 
 ## Where things are
 
-| Path | Contents |
-|---|---|
+| Path                                       | Contents                                            |
+| ------------------------------------------ | --------------------------------------------------- |
 | `src/data/studios.ts`, `src/data/cafes.ts` | The places. Facts are stored once for all languages |
-| `src/data/types.ts` | Which fields a place has |
-| `src/lib/i18n.ts` | Interface texts in all languages |
-| `src/lib/site.ts` | Site name and contact email |
-| `src/components/` | Catalogues, filters and the map |
-| `src/app/globals.css` | Styles |
+| `src/data/types.ts`                        | Which fields a place has                            |
+| `src/lib/i18n.ts`                          | Interface texts in all languages                    |
+| `src/lib/site.ts`                          | Site name and contact email                         |
+| `src/components/`                          | Catalogues, filters and the map                     |
+| `src/app/globals.css`                      | Styles                                              |
 
 To add a place, copy an entry in `studios.ts` or `cafes.ts` and change it. Use `null` for anything you do not know.
 

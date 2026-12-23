@@ -18,6 +18,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...cafes.map((c) => ({ path: `coffee/${c.slug}/`, lastModified: c.checked })),
   ];
   return pages.flatMap(({ path, lastModified }) =>
-    langs.map((lang) => ({ url: absoluteUrl(lang, path), lastModified, alternates: { languages: languageAlternates(path) } })),
+    langs.map((lang) => ({
+      url: absoluteUrl(lang, path),
+      lastModified,
+      alternates: { languages: languageAlternates(path) },
+    })),
   );
 }
