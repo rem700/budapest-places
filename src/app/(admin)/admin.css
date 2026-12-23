@@ -15,9 +15,8 @@
   color: #a8201a;
   font-weight: 600;
 }
-.btn:disabled {
-  opacity: 0.5;
-  cursor: default;
+.retry {
+  margin-top: 18px;
 }
 .btn.danger {
   background: #a8201a;

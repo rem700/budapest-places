@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { PageLink } from '@/components/PageLink';
 import { Header } from '@/components/Header';
 import { Buttons, Source, Top } from '@/components/Detail';
 import { cafes } from '@/data/cafes';
@@ -38,7 +38,7 @@ export default async function Page({ params }: P) {
             { name: c.name, path: `coffee/${slug}/` },
           ])}
         />
-        <Link href={`/${lang}/coffee/`}>{d.back}</Link>
+        <PageLink href={`/${lang}/coffee/`}>{d.back}</PageLink>
         <Top p={c} d={d} />
         <div className="detail">
           <div>

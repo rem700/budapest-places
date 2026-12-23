@@ -30,6 +30,7 @@ export function useLeafletMap(
   { start, me, markers, onMarker, onPoint }: Options,
 ) {
   const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const [failed, setFailed] = useState(false);
   const mapRef = useRef<Leaflet.Map | null>(null);
   const pointClicked = useEffectEvent(onPoint);
   const markerClicked = useEffectEvent(onMarker);
@@ -38,7 +39,7 @@ export function useLeafletMap(
   useEffect(() => {
     let cancelled = false;
     let map: Leaflet.Map | undefined;
-    void import('leaflet').then(({ default: L }) => {
+    const build = ({ default: L }: { default: typeof Leaflet }) => {
       if (cancelled || !box.current) return;
       map = L.map(box.current).setView(firstView(), NEAR_ZOOM);
       map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
@@ -49,7 +50,9 @@ export function useLeafletMap(
       map.on('click', (e) => pointClicked([e.latlng.lat, e.latlng.lng]));
       mapRef.current = map;
       setLoaded({ L, map, layer: L.layerGroup().addTo(map) });
-    });
+    };
+    // The list works without the map, so a lost file must not break the page
+    import('leaflet').then(build).catch(() => !cancelled && setFailed(true));
     return () => {
       cancelled = true;
       map?.remove();
@@ -83,6 +86,7 @@ export function useLeafletMap(
   }, [loaded, markers, me]);
 
   return {
+    failed,
     showNear: (at: Point) => mapRef.current?.setView(at, Math.max(mapRef.current.getZoom(), NEAR_ZOOM)),
     panTo: (at: Point) => mapRef.current?.panTo(at),
   };

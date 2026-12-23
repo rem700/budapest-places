@@ -87,6 +87,8 @@ export const en: Dict = {
   near: 'What is nearby',
   nearFrom: 'Straight-line distance from:',
   locate: 'Locate me',
+  locating: 'Finding you…',
+  mapFail: 'The map did not load, but the list still works. Try reloading the page.',
   pick: 'Search from:',
   mapPoint: 'a point on the map',
   myPlace: 'your location',

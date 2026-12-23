@@ -20,6 +20,12 @@ export class GitHubError extends Error {
   }
 }
 
+export class BrokenFileError extends Error {
+  constructor(readonly path: string) {
+    super(`${path} is not a list of places`);
+  }
+}
+
 // GitHub sends and takes files as base64. btoa and atob work with bytes, not with Hungarian or Russian letters.
 export function toBase64(text: string) {
   let bytes = '';
@@ -42,9 +48,16 @@ async function call<T>(token: string, path: string, init?: RequestInit): Promise
   if (!response.ok) throw new GitHubError(response.status);
   return (await response.json()) as T;
 }
-export async function readJson<T>(token: string, path: string): Promise<{ data: T; sha: string }> {
+export async function readList<T>(token: string, path: string): Promise<{ data: T[]; sha: string }> {
   const file = await call<{ content: string; sha: string }>(token, `${path}?ref=${branch}`);
-  return { data: JSON.parse(fromBase64(file.content)) as T, sha: file.sha };
+  try {
+    const data: unknown = JSON.parse(fromBase64(file.content));
+    if (Array.isArray(data) && data.every((p) => typeof p?.slug === 'string' && typeof p.name === 'string'))
+      return { data: data as T[], sha: file.sha };
+  } catch {
+    // Not JSON at all. Reported below
+  }
+  throw new BrokenFileError(path);
 }
 /** `sha` is the version being replaced. GitHub refuses the write when the file has changed since. */
 export async function writeJson(token: string, path: string, data: unknown, sha: string, message: string) {

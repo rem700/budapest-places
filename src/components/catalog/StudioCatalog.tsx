@@ -1,5 +1,5 @@
 'use client';
-import Link from 'next/link';
+import { PageLink } from '@/components/PageLink';
 import { byPrice } from '@/lib/filters';
 import type { Dict } from '@/lib/i18n';
 import type { StudioRow } from '@/lib/places';
@@ -14,7 +14,7 @@ export function StudioCatalog({ texts, ...props }: CatalogProps<StudioRow> & { t
       {...props}
       texts={texts}
       listClass="list"
-      order={(rows, desc) => rows.toSorted(byPrice(desc))}
+      order={(rows, desc) => [...rows].sort(byPrice(desc))}
       controls={(selected, change) => (
         <label className="sel">
           {texts.sort}
@@ -35,7 +35,7 @@ export function StudioCatalog({ texts, ...props }: CatalogProps<StudioRow> & { t
           <Plate top={s.districtLabel} name={s.address} />
           <div className="mid">
             <h2>
-              <Link href={s.href}>{s.name}</Link>
+              <PageLink href={s.href}>{s.name}</PageLink>
             </h2>
             <p>{s.summary}</p>
           </div>

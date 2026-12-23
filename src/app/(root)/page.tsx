@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { PageLink } from '@/components/PageLink';
 import { dict, langs } from '@/lib/i18n';
 import { site } from '@/lib/site';
 // Открывает версию на языке браузера, без JavaScript показывает выбор языка
@@ -11,9 +11,9 @@ export default function Page() {
       <h1 style={{ fontSize: 60 }}>{site.name}</h1>
       <p style={{ display: 'flex', gap: 14, marginTop: 24 }}>
         {langs.map((l) => (
-          <Link key={l} className="btn" href={`/${l}/`}>
+          <PageLink key={l} className="btn" href={`/${l}/`}>
             {dict[l].langName}
-          </Link>
+          </PageLink>
         ))}
       </p>
     </main>

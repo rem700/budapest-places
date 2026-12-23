@@ -619,6 +619,15 @@ tbody th {
   height: 100%;
   font: inherit;
 }
+.canvas .lost {
+  max-width: 40ch;
+  padding: 28px;
+  font-weight: 600;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
 .leaflet-bar a {
   width: 44px !important;
   height: 44px !important;

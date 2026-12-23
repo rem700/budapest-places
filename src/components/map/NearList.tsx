@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { PageLink } from '@/components/PageLink';
 import type { Dict } from '@/lib/i18n';
 import type { MapPlace } from '@/lib/places';
 
@@ -32,9 +32,9 @@ export function NearList({ places, selected, onSelect, texts }: Props) {
                 <a className="btn dark" href={p.route} target="_blank" rel="noopener">
                   {texts.route}
                 </a>
-                <Link className="btn" href={p.href}>
+                <PageLink className="btn" href={p.href}>
                   {texts.details}
-                </Link>
+                </PageLink>
               </div>
             )}
           </li>

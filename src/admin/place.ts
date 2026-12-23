@@ -1,6 +1,7 @@
 import type { Cafe, Studio, Text } from '@/data/types';
 import { districtOrder } from '@/lib/districts';
 import { langs } from '@/lib/i18n/langs';
+import { parseUrl } from '@/lib/url';
 import type { Kind, Place } from './catalogues';
 
 export const emptyText = (): Text => ({ hu: '', en: '', ru: '' });
@@ -46,7 +47,7 @@ export function districtFromPostcode(postcode = '') {
   const digits = /^1(\d\d)\d$/.exec(postcode)?.[1];
   return digits ? (districtOrder[Number(digits) - 1] ?? null) : null;
 }
-export const hostLabel = (url: string) => (URL.canParse(url) ? new URL(url).hostname.replace(/^www\./, '') : '');
+export const hostLabel = (url: string) => parseUrl(url)?.hostname.replace(/^www\./, '') ?? '';
 
 const trimText = (t: Text): Text => ({ hu: t.hu.trim(), en: t.en.trim(), ru: t.ru.trim() });
 const isBlank = (t: Text) => langs.every((l) => !t[l].trim());

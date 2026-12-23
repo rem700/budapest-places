@@ -1,9 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cafes } from '@/data/cafes';
 import { studios } from '@/data/studios';
 import { problemsOf } from '@/data/validate';
 import { applyChange, commitMessage, ConflictError, type Place } from './catalogues';
-import { fromBase64, toBase64 } from './github';
+import { BrokenFileError, fromBase64, readList, toBase64 } from './github';
+import { forgetToken, savedToken, saveToken } from './token';
 import { districtFromPostcode, newPlace, slugify, tidy } from './place';
 
 const [first, second] = studios as unknown as [Place, Place];
@@ -47,5 +48,28 @@ describe('saving', () => {
     expect(() => applyChange([changed], { kind: 'studio', before: first, after: first })).toThrow(ConflictError);
     expect(() => applyChange([first], { kind: 'studio', after: first })).toThrow(ConflictError);
     expect(() => applyChange([], { kind: 'studio', before: first })).toThrow(ConflictError);
+  });
+});
+
+describe('when something is wrong outside', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it.each(['[{"slug":', '{"a":1}', '[{"slug":"a"}]', 'null'])('a broken file is reported: %s', async (text) => {
+    vi.stubGlobal('fetch', () => Promise.resolve(Response.json({ content: toBase64(text), sha: '1' })));
+    await expect(readList('key', 'cafes.json')).rejects.toThrow(BrokenFileError);
+  });
+  it('blocked browser storage does not break signing in', () => {
+    const denied = {
+      get localStorage(): Storage {
+        throw new Error('denied');
+      },
+      get sessionStorage(): Storage {
+        throw new Error('denied');
+      },
+    };
+    vi.stubGlobal('window', denied);
+    expect(() => saveToken('key', true)).not.toThrow();
+    expect(savedToken()).toBe('');
+    expect(() => forgetToken()).not.toThrow();
   });
 });

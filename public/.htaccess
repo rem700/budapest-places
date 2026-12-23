@@ -10,6 +10,13 @@ ErrorDocument 404 /404.html
   Require all denied
 </Files>
 
+# Pages are checked for a new version on every visit. An old page would ask for files that an update has removed
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
 # File names in this folder change with their contents
 <IfModule mod_headers.c>
   SetEnvIf Request_URI "^/_next/static/" static_file

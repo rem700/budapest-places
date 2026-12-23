@@ -9,6 +9,8 @@ export const mapTexts = [
   'studios',
   'coffee',
   'locate',
+  'locating',
+  'mapFail',
   'pick',
   'mapPoint',
   'myPlace',

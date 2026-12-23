@@ -1,5 +1,5 @@
 'use client';
-import Link from 'next/link';
+import { PageLink } from '@/components/PageLink';
 import type { Dict } from '@/lib/i18n';
 import type { CafeRow } from '@/lib/places';
 import { Catalog, type CatalogProps, type CatalogTexts } from './Catalog';
@@ -19,7 +19,7 @@ export function CafeCatalog({ texts, ...props }: CatalogProps<CafeRow> & { texts
               <strong>{c.address}</strong>
             </p>
             <h2>
-              <Link href={c.href}>{c.name}</Link>
+              <PageLink href={c.href}>{c.name}</PageLink>
             </h2>
             <dl className="facts">
               <dt>{texts.beans}</dt>

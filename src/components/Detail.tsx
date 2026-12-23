@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { PageLink } from '@/components/PageLink';
 import type { Cafe, Studio } from '@/data/types';
 import { districtLabel, routeUrl } from '@/lib/places';
 import type { Dict, Lang } from '@/lib/i18n';
@@ -32,9 +32,9 @@ export function Buttons({ p, d, lang, kind }: { p: Studio | Cafe; d: Dict; lang:
         </a>
       )}
       {p.lat && (
-        <Link className="btn" href={`/${lang}/map/?p=${kind}/${p.slug}`}>
+        <PageLink className="btn" href={`/${lang}/map/?p=${kind}/${p.slug}`}>
           {d.showOnMap}
-        </Link>
+        </PageLink>
       )}
     </>
   );

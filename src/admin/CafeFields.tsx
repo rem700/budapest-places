@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Cafe } from '@/data/types';
 import { toggle } from '@/lib/filters';
 import { Check, Input, TextInput, YesNo } from './fields';
@@ -11,7 +12,14 @@ type Props = {
   onChange: (change: Partial<Cafe>) => void;
 };
 export function CafeFields({ cafe, errors, onChange }: Props) {
-  const other = cafe.brew.filter((b) => !methods.includes(b));
+  // The text is kept as typed: "filter coffee" must not turn into the ready-made "filter" halfway
+  const [known, setKnown] = useState(() => cafe.brew.filter((b) => methods.includes(b)));
+  const [other, setOther] = useState(() => cafe.brew.filter((b) => !methods.includes(b)).join(', '));
+  const changeBrew = (nextKnown: string[], nextOther: string) => {
+    setKnown(nextKnown);
+    setOther(nextOther);
+    onChange({ brew: [...nextKnown, ...(nextOther ? nextOther.split(',') : [])] });
+  };
   return (
     <>
       <section>
@@ -31,22 +39,15 @@ export function CafeFields({ cafe, errors, onChange }: Props) {
         <fieldset className="checks">
           <legend>Как заваривают</legend>
           {methods.map((m) => (
-            <Check
-              key={m}
-              label={m}
-              checked={cafe.brew.includes(m)}
-              onChange={() => onChange({ brew: toggle(cafe.brew, m) })}
-            />
+            <Check key={m} label={m} checked={known.includes(m)} onChange={() => changeBrew(toggle(known, m), other)} />
           ))}
         </fieldset>
         <Input
           label="Другие способы"
           hint="Через запятую, по-английски."
           error={errors.brew}
-          value={other.join(',')}
-          onChange={(v) =>
-            onChange({ brew: [...cafe.brew.filter((b) => methods.includes(b)), ...(v ? v.split(',') : [])] })
-          }
+          value={other}
+          onChange={(v) => changeBrew(known, v)}
         />
       </section>
       <section>

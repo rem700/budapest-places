@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { PageLink } from '@/components/PageLink';
 import { CoffeeDrawing, StudioDrawing } from '@/components/drawings';
 import { Header } from '@/components/Header';
 import { cafes } from '@/data/cafes';
@@ -42,16 +42,16 @@ export default async function Home({ params }: P) {
             <ul>
               {studioLinks.map((f) => (
                 <li key={f.key}>
-                  <Link href={`/${lang}/studios/?f=${f.key}`}>
+                  <PageLink href={`/${lang}/studios/?f=${f.key}`}>
                     <span>{d[f.label]}</span>
                     <span>{studios.filter(f.test).length}</span>
-                  </Link>
+                  </PageLink>
                 </li>
               ))}
             </ul>
-            <Link className="btn dark" href={`/${lang}/studios/`}>
+            <PageLink className="btn dark" href={`/${lang}/studios/`}>
               {d.allStudios}
-            </Link>
+            </PageLink>
           </article>
           <article className="door band-g">
             <CoffeeDrawing />
@@ -60,24 +60,24 @@ export default async function Home({ params }: P) {
             <ul>
               {cafeLinks.map((f) => (
                 <li key={f.key}>
-                  <Link href={`/${lang}/coffee/?f=${f.key}`}>
+                  <PageLink href={`/${lang}/coffee/?f=${f.key}`}>
                     <span>{d[f.label]}</span>
                     <span>{cafes.filter(f.test).length}</span>
-                  </Link>
+                  </PageLink>
                 </li>
               ))}
             </ul>
-            <Link className="btn white" href={`/${lang}/coffee/`}>
+            <PageLink className="btn white" href={`/${lang}/coffee/`}>
               {d.allCoffee}
-            </Link>
+            </PageLink>
           </article>
         </section>
         <section className="wrap sec">
           <div className="row">
             <h2>{d.districts}</h2>
-            <Link className="btn blue" href={`/${lang}/map/`}>
+            <PageLink className="btn blue" href={`/${lang}/map/`}>
               {d.nearMe}
-            </Link>
+            </PageLink>
           </div>
           <div className="districts">
             {districts.map((x) => (
@@ -85,14 +85,14 @@ export default async function Home({ params }: P) {
                 <small>{x.district}. ker.</small>
                 <b>{districtNames[x.district]}</b>
                 {x.studioCount > 0 && (
-                  <Link href={`/${lang}/studios/?d=${x.district}`}>
+                  <PageLink href={`/${lang}/studios/?d=${x.district}`}>
                     {d.nStudios}: {x.studioCount}
-                  </Link>
+                  </PageLink>
                 )}
                 {x.cafeCount > 0 && (
-                  <Link href={`/${lang}/coffee/?d=${x.district}`}>
+                  <PageLink href={`/${lang}/coffee/?d=${x.district}`}>
                     {d.nCafes}: {x.cafeCount}
-                  </Link>
+                  </PageLink>
                 )}
               </div>
             ))}

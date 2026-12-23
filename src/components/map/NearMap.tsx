@@ -1,5 +1,5 @@
 'use client';
-import Link from 'next/link';
+import { PageLink } from '@/components/PageLink';
 import { useSearchParams } from 'next/navigation';
 import { Fragment, Suspense, useMemo, useRef, useState } from 'react';
 import { currentPosition, distanceKm, formatDistance, type Point } from '@/lib/geo';
@@ -33,6 +33,8 @@ function View({ places, texts: d, lang, opened }: Props & { opened?: MapPlace })
   const [origin, setOrigin] = useState<Origin>(opened?.at ? { at: opened.at, name: opened.name } : centre);
   const [selected, setSelected] = useState<string | null>(opened?.at ? opened.key : null);
   const [problem, setProblem] = useState('');
+  const [locating, setLocating] = useState(false);
+  const lastSearch = useRef(0);
   const [visible, setVisible] = useState({ studio: true, cafe: true });
   const [showAll, setShowAll] = useState(false);
 
@@ -65,6 +67,8 @@ function View({ places, texts: d, lang, opened }: Props & { opened?: MapPlace })
   );
 
   const searchFrom = (next: Origin) => {
+    lastSearch.current += 1; // a location that arrives later must not replace this choice
+    setLocating(false);
     setOrigin(next);
     setProblem('');
     setSelected(null);
@@ -83,12 +87,17 @@ function View({ places, texts: d, lang, opened }: Props & { opened?: MapPlace })
     map.showNear(next.at);
   };
   const locate = async () => {
+    const search = ++lastSearch.current;
+    setLocating(true);
     try {
       const at = await currentPosition();
+      if (search !== lastSearch.current) return;
       if (distanceKm(at, centre.at) > CITY_RADIUS_KM) setProblem(d.geoFar);
       else goTo({ at, name: d.myPlace });
     } catch {
-      setProblem(d.geoFail);
+      if (search === lastSearch.current) setProblem(d.geoFail);
+    } finally {
+      if (search === lastSearch.current) setLocating(false);
     }
   };
   const toggleKind = (kind: MapPlace['kind']) => {
@@ -100,7 +109,7 @@ function View({ places, texts: d, lang, opened }: Props & { opened?: MapPlace })
     <div className="nearpage">
       <section className="nearlist" aria-label={d.places}>
         <h1>{d.near}</h1>
-        <p aria-live="polite">{problem || `${d.nearFrom} ${origin.name}`}</p>
+        <p aria-live="polite">{locating ? d.locating : problem || `${d.nearFrom} ${origin.name}`}</p>
         <NearList
           places={listed}
           selected={selected}
@@ -127,7 +136,7 @@ function View({ places, texts: d, lang, opened }: Props & { opened?: MapPlace })
             {withoutAddress.map((p, i) => (
               <Fragment key={p.key}>
                 {i > 0 && ', '}
-                <Link href={p.href}>{p.name}</Link>
+                <PageLink href={p.href}>{p.name}</PageLink>
               </Fragment>
             ))}
           </p>
@@ -135,7 +144,7 @@ function View({ places, texts: d, lang, opened }: Props & { opened?: MapPlace })
       </section>
       <section className="nearmap" aria-label={d.map}>
         <div className="filters">
-          <button className="btn blue" onClick={() => void locate()}>
+          <button className="btn blue" disabled={locating} onClick={() => void locate()}>
             {d.locate}
           </button>
           <button className="chip st" aria-pressed={visible.studio} onClick={() => toggleKind('studio')}>
@@ -146,7 +155,8 @@ function View({ places, texts: d, lang, opened }: Props & { opened?: MapPlace })
           </button>
         </div>
         <div className="canvas">
-          <div ref={box} />
+          {map.failed && <p className="lost">{d.mapFail}</p>}
+          <div ref={box} hidden={map.failed} />
         </div>
         <div className="filters">
           <strong>{d.pick}</strong>

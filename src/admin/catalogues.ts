@@ -1,5 +1,5 @@
 import type { Cafe, Studio } from '@/data/types';
-import { GitHubError, readJson, writeJson } from './github';
+import { GitHubError, readList, writeJson } from './github';
 
 export type Kind = 'studio' | 'cafe';
 export type Place = Studio | Cafe;
@@ -12,10 +12,7 @@ const files: Record<Kind, string> = { studio: 'src/data/studios.json', cafe: 'sr
 export class ConflictError extends Error {}
 
 export async function loadPlaces(token: string): Promise<Places> {
-  const [studio, cafe] = await Promise.all([
-    readJson<Studio[]>(token, files.studio),
-    readJson<Cafe[]>(token, files.cafe),
-  ]);
+  const [studio, cafe] = await Promise.all([readList<Studio>(token, files.studio), readList<Cafe>(token, files.cafe)]);
   return { studio: studio.data, cafe: cafe.data };
 }
 
@@ -29,7 +26,7 @@ export function applyChange(places: readonly Place[], { before, after }: Change)
   }
   const index = places.findIndex((p) => p.slug === before.slug);
   if (index < 0 || !same(places[index], before)) throw new ConflictError();
-  return after ? places.with(index, after) : places.toSpliced(index, 1);
+  return places.flatMap((p, i) => (i !== index ? [p] : after ? [after] : []));
 }
 export function commitMessage({ kind, before, after }: Change) {
   const action = !before ? 'Add' : after ? 'Update' : 'Remove';
@@ -38,7 +35,7 @@ export function commitMessage({ kind, before, after }: Change) {
 export async function saveChange(token: string, change: Change) {
   const path = files[change.kind];
   const attempt = async () => {
-    const { data, sha } = await readJson<Place[]>(token, path);
+    const { data, sha } = await readList<Place>(token, path);
     const places = applyChange(data, change);
     return { places, commitUrl: await writeJson(token, path, places, sha, commitMessage(change)) };
   };

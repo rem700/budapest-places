@@ -41,18 +41,26 @@ export function Input({ label, hint, error, value, onChange, type = 'text', ...r
     </div>
   );
 }
+const parseNumber = (text: string) => (text === '' ? null : Number(text));
+
 /** Whole or decimal number. An empty field means "unknown". */
 export function NumberInput({
   value,
   onChange,
   ...rest
 }: FieldProps & { value: number | null; onChange: (value: number | null) => void }) {
+  // The text is kept as typed. Rebuilding it from the number would turn "19.0" into "19" before "19.05" is finished
+  const [text, setText] = useState(value === null ? '' : String(value));
+  const shown = parseNumber(text) === value ? text : value === null ? '' : String(value);
   return (
     <Input
       {...rest}
       type="number"
-      value={value === null ? '' : String(value)}
-      onChange={(v) => onChange(v === '' ? null : Number(v))}
+      value={shown}
+      onChange={(v) => {
+        setText(v);
+        onChange(parseNumber(v));
+      }}
     />
   );
 }

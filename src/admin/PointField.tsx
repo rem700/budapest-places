@@ -90,7 +90,8 @@ export function PointField({ kind, place, errors, onChange }: Props) {
       <p aria-live="polite">{status || 'Или нажмите на нужное место на карте.'}</p>
       {errors.point && <p className="bad">{errors.point}</p>}
       <div className="canvas">
-        <div ref={box} />
+        {map.failed && <p className="lost">Карта не загрузилась. Впишите координаты ниже или обновите страницу.</p>}
+        <div ref={box} hidden={map.failed} />
       </div>
       <div className="cols">
         <NumberInput label="Широта" value={lat} onChange={(v) => onChange({ lat: v })} />

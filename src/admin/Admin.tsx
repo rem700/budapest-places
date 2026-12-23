@@ -1,7 +1,7 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ConflictError, type Change, type Kind, loadPlaces, type Place, type Places, saveChange } from './catalogues';
-import { GitHubError } from './github';
+import { BrokenFileError, GitHubError } from './github';
 import { PlaceForm } from './PlaceForm';
 import { SignIn } from './SignIn';
 import { forgetToken, savedToken, saveToken } from './token';
@@ -14,6 +14,8 @@ const kinds = [
 function explain(error: unknown) {
   if (error instanceof ConflictError)
     return 'Это место уже изменили в другом окне или на GitHub. Ничего не сохранено. Обновите страницу и повторите.';
+  if (error instanceof BrokenFileError)
+    return `Файл ${error.path} на GitHub испорчен, прочитать места нельзя. Верните его прошлую версию на GitHub.`;
   if (error instanceof GitHubError) {
     if (error.status === 401) return 'GitHub не принял ключ. Возможно, он истёк или скопирован не полностью.';
     if (error.status === 403 || error.status === 404)
@@ -36,6 +38,7 @@ export default function Admin({ autoDeploy }: { autoDeploy: boolean }) {
   const [kind, setKind] = useState<Kind>('studio');
   const [editing, setEditing] = useState<Editing | null>(null);
   const [saving, setSaving] = useState(false);
+  const busy = useRef(false);
   const [problem, setProblem] = useState('');
   const [saved, setSaved] = useState<{ text: string; url: string } | null>(null);
 
@@ -47,8 +50,8 @@ export default function Admin({ autoDeploy }: { autoDeploy: boolean }) {
       (error: unknown) => {
         if (cancelled) return;
         setProblem(explain(error));
-        // A lost connection is no reason to throw the key away
-        if (error instanceof GitHubError) {
+        // Only a refused key has to be entered again. A lost connection or a GitHub outage is no reason for that
+        if (error instanceof GitHubError && error.status < 500) {
           forgetToken();
           setToken('');
         }
@@ -72,6 +75,9 @@ export default function Admin({ autoDeploy }: { autoDeploy: boolean }) {
     open(null);
   };
   const save = async (change: Change) => {
+    // The disabled button appears a moment after the click, so a second click is caught here
+    if (busy.current) return;
+    busy.current = true;
     setSaving(true);
     setProblem('');
     try {
@@ -83,6 +89,7 @@ export default function Admin({ autoDeploy }: { autoDeploy: boolean }) {
     } catch (error) {
       setProblem(explain(error));
     } finally {
+      busy.current = false;
       setSaving(false);
     }
   };
@@ -98,7 +105,22 @@ export default function Admin({ autoDeploy }: { autoDeploy: boolean }) {
         }}
       />
     );
-  if (!places) return <p role="status">{problem || 'Загружаю места…'}</p>;
+  if (!places)
+    return (
+      <>
+        <p role="status">{problem || 'Загружаю места…'}</p>
+        {problem && (
+          <div className="line retry">
+            <button className="btn dark" onClick={() => window.location.reload()}>
+              Попробовать ещё раз
+            </button>
+            <button className="btn" onClick={signOut}>
+              Выйти
+            </button>
+          </div>
+        )}
+      </>
+    );
   if (editing)
     return (
       <PlaceForm
@@ -111,7 +133,7 @@ export default function Admin({ autoDeploy }: { autoDeploy: boolean }) {
         onClose={() => open(null)}
       />
     );
-  const list = places[kind].toSorted((a, b) => a.name.localeCompare(b.name, 'hu'));
+  const list = [...places[kind]].sort((a, b) => a.name.localeCompare(b.name, 'hu'));
   return (
     <>
       <div className="row">

@@ -1,5 +1,6 @@
-import { districtNames } from '@/lib/districts';
+import { districtOrder } from '@/lib/districts';
 import { langs } from '@/lib/i18n/langs';
+import { parseUrl } from '@/lib/url';
 import type { Cafe, Studio } from './types';
 
 export type Problem = { field: string; message: string };
@@ -7,7 +8,7 @@ export type Problem = { field: string; message: string };
 // Roughly the limits of Budapest. Catches swapped or mistyped coordinates.
 const area = { lat: [47.34, 47.62], lng: [18.9, 19.35] } as const;
 const inside = (n: number, [min, max]: readonly [number, number]) => n >= min && n <= max;
-const isHttps = (s: unknown) => typeof s === 'string' && URL.canParse(s) && new URL(s).protocol === 'https:';
+const isHttps = (s: unknown) => typeof s === 'string' && parseUrl(s)?.protocol === 'https:';
 const isText = (s: unknown) => typeof s === 'string' && s.trim() !== '';
 const isYesNoUnknown = (v: unknown) => v === null || typeof v === 'boolean';
 const isPositive = (n: unknown) => Number.isInteger(n) && (n as number) > 0;
@@ -28,7 +29,7 @@ export function problemsOf(p: Studio | Cafe): Problem[] {
 
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug)) report('slug', `bad slug "${p.slug}"`);
   if (!isText(p.name)) report('name', 'no name');
-  if (p.district !== null && !Object.hasOwn(districtNames, p.district))
+  if (p.district !== null && !districtOrder.includes(p.district))
     report('district', `unknown district "${p.district}"`);
   if (p.address !== null && !isText(p.address)) report('address', 'address must be a text or null');
   if (!isNumberOrNull(p.lat) || !isNumberOrNull(p.lng)) report('point', 'coordinates must be numbers or null');

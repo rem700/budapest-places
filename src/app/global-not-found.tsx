@@ -1,7 +1,7 @@
 import '@fontsource-variable/sofia-sans';
 import '@fontsource-variable/sofia-sans-condensed';
 import './globals.css';
-import Link from 'next/link';
+import { PageLink } from '@/components/PageLink';
 import { dict, langs } from '@/lib/i18n';
 import { site } from '@/lib/site';
 
@@ -18,9 +18,9 @@ export default function NotFound() {
             {langs.map((l) => (
               <li key={l} lang={l}>
                 <p>{dict[l].notFound}</p>
-                <Link className="btn" href={`/${l}/`}>
+                <PageLink className="btn" href={`/${l}/`}>
                   {dict[l].toHome}
-                </Link>
+                </PageLink>
               </li>
             ))}
           </ul>

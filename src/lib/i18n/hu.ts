@@ -87,6 +87,8 @@ export const hu: Dict = {
   near: 'Mi van a közelben?',
   nearFrom: 'Távolság légvonalban innen:',
   locate: 'Hol vagyok?',
+  locating: 'Keresem, hol vagy…',
+  mapFail: 'A térkép nem töltődött be, de a lista működik. Próbáld újratölteni az oldalt.',
   pick: 'Keresés innen:',
   mapPoint: 'a térképen kijelölt pont',
   myPlace: 'a te helyzeted',
