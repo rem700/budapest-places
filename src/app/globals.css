@@ -13,10 +13,10 @@
   --sky: #cfe4f8;
   --blue: #1b4fd6;
   --cond: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
-  --display: clamp(60px, 11.4vw, 190px);
+  --display: clamp(60px, 11.4vw, 220px);
   --head: clamp(44px, 6.4vw, 104px);
   --sub: clamp(28px, 2.7vw, 40px);
-  --edge: clamp(16px, 2.6vw, 40px);
+  --edge: clamp(16px, 2.6vw, 72px);
   --gap: clamp(88px, 11vw, 168px);
 }
 * {
@@ -94,7 +94,7 @@ picture {
   color: #fff;
 }
 .wrap {
-  max-width: 1680px;
+  max-width: 2560px;
   margin-inline: auto;
   padding-inline: var(--edge);
 }
@@ -363,7 +363,7 @@ picture {
 .hero-photo img {
   position: absolute;
   inset: 0;
-  object-position: 50% 78%;
+  object-position: 50% 74%;
 }
 
 /* Home: nearest to a station */
@@ -780,7 +780,7 @@ picture {
 }
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(380px, 22%)), 1fr));
   gap: 6px;
 }
 .card {
@@ -1109,7 +1109,7 @@ tbody td {
 .foot-name {
   margin: clamp(28px, 4vw, 64px) 0 -0.13em -0.03em;
   color: var(--yellow);
-  font: 900 min(28.6vw, 486px) / 0.8 var(--cond);
+  font: 900 min(28.6vw, 740px) / 0.8 var(--cond);
   letter-spacing: -0.02em;
 }
 
@@ -1131,6 +1131,24 @@ tbody td {
   font-size: 20px;
 }
 
+/* Very wide screens: the text column grows with the page */
+@media (min-width: 1900px) {
+  body {
+    font-size: 20px;
+  }
+  .hero-text p,
+  .near-head p,
+  .list-head p,
+  .how-text p {
+    font-size: 23px;
+  }
+  .item {
+    grid-template-columns: 340px minmax(0, 1fr) 380px;
+  }
+  .areas ul {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
 @media (max-width: 1000px) {
   .near-head,
   .place-body {
