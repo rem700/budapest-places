@@ -1,5 +1,5 @@
 import '@fontsource-variable/sofia-sans';
-import '@fontsource-variable/sofia-sans-condensed';
+import '@fontsource-variable/sofia-sans-extra-condensed';
 import '../globals.css';
 import './admin.css';
 import { site } from '@/lib/site';

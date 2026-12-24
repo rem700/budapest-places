@@ -1,5 +1,6 @@
 import { Header } from '@/components/Header';
 import { CafeCatalog } from '@/components/catalog/CafeCatalog';
+import { Picture } from '@/components/Picture';
 import { dict, type Lang, pick } from '@/lib/i18n';
 import { meta } from '@/lib/meta';
 import { filterLabels, cafeFilters, cafeRows } from '@/lib/places';
@@ -14,14 +15,15 @@ export default async function Page({ params }: P) {
   const d = dict[lang];
   return (
     <>
-      <div className="band-g">
-        <Header lang={lang} path="coffee/" active="coffee" />
-      </div>
       <main id="main">
-        <div className="band-g">
-          <div className="wrap band">
-            <h1>{d.coffeeTitle}</h1>
-            <p>{d.coffeeIntro}</p>
+        <div className="band-g list-top">
+          <Header lang={lang} path="coffee/" active="coffee" />
+          <div className="wrap list-head">
+            <div>
+              <h1>{d.coffeeTitle}</h1>
+              <p>{d.coffeeIntro}</p>
+            </div>
+            <Picture name="latte" d={d} first />
           </div>
         </div>
         <div className="wrap pad">

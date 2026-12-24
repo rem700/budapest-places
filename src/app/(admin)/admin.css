@@ -1,3 +1,15 @@
+.admin {
+  background: var(--bg);
+}
+.admin .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.admin .row .btn {
+  background: #fff;
+}
 .admin main {
   max-width: 920px;
   padding-block: 32px 80px;
@@ -27,7 +39,6 @@
   margin-bottom: 18px;
   padding: 14px 18px;
   border: 2px solid var(--green);
-  border-radius: 8px;
   background: #fff;
 }
 .places {
@@ -44,7 +55,6 @@
   min-height: 56px;
   padding: 10px 18px;
   border: 0;
-  border-radius: 8px;
   background: #fff;
   text-align: left;
   cursor: pointer;
@@ -68,7 +78,6 @@
   display: grid;
   gap: 18px;
   padding: 24px;
-  border-radius: 10px;
   background: #fff;
 }
 .editor details:not([open]) {
@@ -145,7 +154,6 @@
   min-height: 46px;
   padding: 9px 12px;
   border: 2px solid var(--ink);
-  border-radius: 6px;
   background: #fff;
   color: inherit;
   font: inherit;
@@ -200,7 +208,6 @@
   bottom: 0;
   z-index: 10;
   padding: 14px 24px;
-  border-radius: 10px 10px 0 0;
   background: var(--ink);
   color: #fff;
 }

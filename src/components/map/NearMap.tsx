@@ -4,7 +4,7 @@ import { useSearchParams } from 'next/navigation';
 import { Fragment, Suspense, useMemo, useRef, useState } from 'react';
 import { currentPosition, distanceKm, formatDistance, type Point } from '@/lib/geo';
 import type { Lang } from '@/lib/i18n';
-import type { MapPlace } from '@/lib/places';
+import type { MapPlace } from '@/lib/nearest';
 import { NearList } from './NearList';
 import { centre, stations } from './stations';
 import type { MapTexts } from './texts';

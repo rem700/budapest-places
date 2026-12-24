@@ -1,6 +1,4 @@
-import { PageLink } from '@/components/PageLink';
-import { Header } from '@/components/Header';
-import { Buttons, Source, Top } from '@/components/Detail';
+import { Buttons, Neighbours, Source, Top } from '@/components/Detail';
 import { cafes } from '@/data/cafes';
 import { dict, langs, type Lang } from '@/lib/i18n';
 import { brewText } from '@/lib/places';
@@ -27,60 +25,51 @@ export default async function Page({ params }: P) {
   const d = dict[lang];
   const c = get(slug);
   const yn = (v: boolean | null) => (v === null ? d.unknown : v ? d.yes : d.no);
+  const facts = [
+    ['Wi-Fi', yn(c.wifi)],
+    [d.laptop, c.laptop?.[lang] ?? d.unknown],
+    [d.fDogs, yn(c.dogs)],
+    [d.terrace, yn(c.terrace)],
+  ] as const;
   return (
-    <>
-      <Header lang={lang} path={`coffee/${slug}/`} active="coffee" />
-      <main id="main" className="wrap pad">
-        <JsonLd data={placeJsonLd(c, 'coffee', lang)} />
-        <JsonLd
-          data={breadcrumbJsonLd(lang, [
-            { name: d.coffeeTitle, path: 'coffee/' },
-            { name: c.name, path: `coffee/${slug}/` },
-          ])}
-        />
-        <PageLink href={`/${lang}/coffee/`}>{d.back}</PageLink>
-        <Top p={c} d={d} />
-        <div className="detail">
-          <div>
-            <section>
-              <h2>{d.beans}</h2>
-              <p className="lead">{c.beans?.[lang] ?? d.unknown}</p>
-            </section>
-            <section>
-              <h2>{d.brew}</h2>
-              <p className="lead">{brewText(c, lang) || d.unknown}</p>
-            </section>
-            {c.note && (
-              <section>
-                <p>{c.note[lang]}</p>
-              </section>
-            )}
-          </div>
-          <aside className="band-g">
-            <h2>{d.good}</h2>
-            <dl>
-              <div>
-                <dt>Wi-Fi</dt>
-                <dd>{yn(c.wifi)}</dd>
-              </div>
-              <div>
-                <dt className="capital">{d.laptop}</dt>
-                <dd>{c.laptop?.[lang] ?? d.unknown}</dd>
-              </div>
-              <div>
-                <dt>{d.fDogs}</dt>
-                <dd>{yn(c.dogs)}</dd>
-              </div>
-              <div>
-                <dt className="capital">{d.terrace}</dt>
-                <dd>{yn(c.terrace)}</dd>
-              </div>
-            </dl>
-            <Buttons p={c} d={d} lang={lang} kind="coffee" />
-          </aside>
+    <main id="main" className="place">
+      <JsonLd data={placeJsonLd(c, 'coffee', lang)} />
+      <JsonLd
+        data={breadcrumbJsonLd(lang, [
+          { name: d.coffeeTitle, path: 'coffee/' },
+          { name: c.name, path: `coffee/${slug}/` },
+        ])}
+      />
+      <Top p={c} d={d} lang={lang} section="coffee">
+        <div className="price">
+          <strong>{c.beans?.[lang] ?? d.unknown}</strong>
+          <span>{d.beans}</span>
         </div>
+      </Top>
+      <div className="wrap place-body">
+        <div className="place-text">
+          <p className="lead">
+            {d.brew}: {brewText(c, lang) || d.unknown}
+          </p>
+          {c.note && <p>{c.note[lang]}</p>}
+          <Buttons p={c} d={d} lang={lang} section="coffee" />
+        </div>
+        <div className="facts-box">
+          <h2>{d.good}</h2>
+          <dl>
+            {facts.map(([name, value]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+      <Neighbours p={c} d={d} lang={lang} section="coffee" />
+      <div className="wrap">
         <Source p={c} d={d} lang={lang} />
-      </main>
-    </>
+      </div>
+    </main>
   );
 }

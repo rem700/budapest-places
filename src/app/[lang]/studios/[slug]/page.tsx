@@ -1,6 +1,4 @@
-import { PageLink } from '@/components/PageLink';
-import { Header } from '@/components/Header';
-import { Buttons, Source, Top } from '@/components/Detail';
+import { Buttons, Neighbours, Source, Top } from '@/components/Detail';
 import { studios } from '@/data/studios';
 import { dict, langs, type Lang } from '@/lib/i18n';
 import { ft, gross, priceLabel } from '@/lib/price';
@@ -22,90 +20,74 @@ export default async function Page({ params }: P) {
   const s = get(slug);
   const p = priceLabel(s, d, lang);
   const yn = (v: boolean | null) => (v === null ? d.unknown : v ? d.yes : d.no);
+  const facts = [
+    [d.pets, s.petsNote?.[lang] ?? yn(s.pets)],
+    [d.daylight, yn(s.daylight)],
+    ...(s.price?.per === 'session30' ? [] : [[d.min, s.minHours ?? d.unknown]]),
+  ];
   return (
-    <>
-      <Header lang={lang} path={`studios/${slug}/`} active="studios" />
-      <main id="main" className="wrap pad">
-        <JsonLd data={placeJsonLd(s, 'studios', lang)} />
-        <JsonLd
-          data={breadcrumbJsonLd(lang, [
-            { name: d.studios, path: 'studios/' },
-            { name: s.name, path: `studios/${slug}/` },
-          ])}
-        />
-        <PageLink href={`/${lang}/studios/`}>{d.back}</PageLink>
-        <Top p={s} d={d} />
-        <div className="detail">
-          <div>
-            <section>
-              <p className="lead">{s.short[lang]}</p>
-            </section>
-            <section>
-              <h2>{d.price}</h2>
-              {s.rates ? (
-                <>
-                  <div className="scroll">
-                    <table>
-                      <thead>
-                        <tr>
-                          <th scope="col">{d.room}</th>
-                          <th scope="col">{d.dayCol}</th>
-                          <th scope="col">{d.offCol}</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {s.rates.map((r) => (
-                          <tr key={r.room.en}>
-                            <th scope="row">{r.room[lang]}</th>
-                            <td>
-                              <strong>{ft(gross(r.day), lang)}</strong>
-                            </td>
-                            <td>{ft(gross(r.off), lang)}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                  <p style={{ marginTop: 12 }}>{d.vatNote}</p>
-                </>
-              ) : (
-                <>
-                  <div className="big">{p.big}</div>
-                  <p>{p.note}</p>
-                  {s.price?.vat === 'net' && <p style={{ marginTop: 10 }}>{d.vatNote}</p>}
-                </>
-              )}
-            </section>
-            {s.details && (
-              <section>
-                <h2>{d.inside}</h2>
-                <p>{s.details[lang]}</p>
-              </section>
-            )}
-          </div>
-          <aside className="band-y">
-            <h2>{d.before}</h2>
-            <dl>
-              <div>
-                <dt>{d.pets}</dt>
-                <dd>{s.petsNote?.[lang] ?? yn(s.pets)}</dd>
-              </div>
-              <div>
-                <dt>{d.daylight}</dt>
-                <dd>{yn(s.daylight)}</dd>
-              </div>
-              {s.price?.per !== 'session30' && (
-                <div>
-                  <dt>{d.min}</dt>
-                  <dd>{s.minHours ?? d.unknown}</dd>
-                </div>
-              )}
-            </dl>
-            <Buttons p={s} d={d} lang={lang} kind="studios" />
-          </aside>
+    <main id="main" className="place">
+      <JsonLd data={placeJsonLd(s, 'studios', lang)} />
+      <JsonLd
+        data={breadcrumbJsonLd(lang, [
+          { name: d.studios, path: 'studios/' },
+          { name: s.name, path: `studios/${slug}/` },
+        ])}
+      />
+      <Top p={s} d={d} lang={lang} section="studios">
+        <div className="price">
+          <strong>{p.big}</strong>
+          <span>{p.note}</span>
         </div>
+      </Top>
+      <div className="wrap place-body">
+        <div className="place-text">
+          <p className="lead">{s.short[lang]}</p>
+          {s.details && <p>{s.details[lang]}</p>}
+          {s.price?.vat === 'net' && <p>{d.vatNote}</p>}
+          <Buttons p={s} d={d} lang={lang} section="studios" />
+        </div>
+        <div className="facts-box">
+          <h2>{d.before}</h2>
+          <dl>
+            {facts.map(([name, value]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+      {s.rates && (
+        <section className="wrap rates">
+          <h2>{d.price}</h2>
+          <div className="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">{d.room}</th>
+                  <th scope="col">{d.dayCol}</th>
+                  <th scope="col">{d.offCol}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {s.rates.map((r) => (
+                  <tr key={r.room.en}>
+                    <th scope="row">{r.room[lang]}</th>
+                    <td>{ft(gross(r.day), lang)}</td>
+                    <td>{ft(gross(r.off), lang)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+      <Neighbours p={s} d={d} lang={lang} section="studios" />
+      <div className="wrap">
         <Source p={s} d={d} lang={lang} />
-      </main>
-    </>
+      </div>
+    </main>
   );
 }

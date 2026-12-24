@@ -84,6 +84,10 @@ Every save is a commit in `main` that changes `studios.json` or `cafes.json`. Th
 
 You can also edit the JSON files by hand. Use `null` for anything you do not know.
 
+## Photos
+
+Pictures in `public/photos` show the city and the craft, never the listed places. Authors and licences are in `src/lib/photos.ts` and appear in the footer. Keep them there when you replace a picture.
+
 ## Notes for developers
 
 Pages prepare the rows on the server and pass them to the interactive parts, so browsers get only one language and only the fields they show. Do not import `src/data` or `dict` in files marked `'use client'`.

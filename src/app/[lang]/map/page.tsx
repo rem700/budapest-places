@@ -15,7 +15,7 @@ export default async function Page({ params }: P) {
   return (
     <>
       <Header lang={lang} path="map/" active="map" />
-      <main id="main" className="wrap">
+      <main id="main" className="wrap map-page">
         <NearMap places={mapPlaces(dict[lang], lang)} texts={pick(dict[lang], ...mapTexts)} lang={lang} />
       </main>
     </>

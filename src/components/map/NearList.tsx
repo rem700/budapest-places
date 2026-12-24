@@ -1,6 +1,6 @@
 import { PageLink } from '@/components/PageLink';
 import type { Dict } from '@/lib/i18n';
-import type { MapPlace } from '@/lib/places';
+import type { MapPlace } from '@/lib/nearest';
 
 export type NearPlace = MapPlace & { number: number; distance: string };
 type Props = {

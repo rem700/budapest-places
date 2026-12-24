@@ -14,13 +14,11 @@ export function CafeCatalog({ texts, ...props }: CatalogProps<CafeRow> & { texts
         texts={texts}
         listClass="cards"
         renderRow={(c) => (
-          <li key={c.href} className="card">
-            <p className="sm">
-              <strong>{c.address}</strong>
-            </p>
+          <li key={c.href} className={c.ownRoast ? 'card own' : 'card'}>
             <h2>
               <PageLink href={c.href}>{c.name}</PageLink>
             </h2>
+            <p>{c.address}</p>
             <dl className="facts">
               <dt>{texts.beans}</dt>
               <dd>

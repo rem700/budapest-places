@@ -15,6 +15,8 @@ type Options = {
   start: Point;
   me?: Point;
   markers: Marker[];
+  /** A small map inside a long page: shows all its markers at once and leaves the mouse wheel to the page */
+  calm?: boolean;
   onMarker: (key: string) => void;
   onPoint: (at: Point) => void;
 };
@@ -27,21 +29,25 @@ const pin = ({ kind, label, selected }: Marker) =>
 /** Keeps a Leaflet map in step with React state. Leaflet is loaded only on the map page. */
 export function useLeafletMap(
   box: RefObject<HTMLDivElement | null>,
-  { start, me, markers, onMarker, onPoint }: Options,
+  { start, me, markers, calm = false, onMarker, onPoint }: Options,
 ) {
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [failed, setFailed] = useState(false);
   const mapRef = useRef<Leaflet.Map | null>(null);
   const pointClicked = useEffectEvent(onPoint);
   const markerClicked = useEffectEvent(onMarker);
-  const firstView = useEffectEvent(() => start);
+  const firstView = useEffectEvent((map: Leaflet.Map) => {
+    map.setView(start, NEAR_ZOOM);
+    if (calm) map.fitBounds([start, ...markers.map((m) => m.at)], { padding: [48, 48], maxZoom: 15 });
+  });
 
   useEffect(() => {
     let cancelled = false;
     let map: Leaflet.Map | undefined;
     const build = ({ default: L }: { default: typeof Leaflet }) => {
       if (cancelled || !box.current) return;
-      map = L.map(box.current).setView(firstView(), NEAR_ZOOM);
+      map = L.map(box.current, { scrollWheelZoom: !calm });
+      firstView(map);
       map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
@@ -58,7 +64,7 @@ export function useLeafletMap(
       map?.remove();
       mapRef.current = null;
     };
-  }, [box]);
+  }, [box, calm]);
 
   useEffect(() => {
     if (!loaded) return;

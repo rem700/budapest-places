@@ -38,10 +38,17 @@ export function StudioCatalog({ texts, ...props }: CatalogProps<StudioRow> & { t
               <PageLink href={s.href}>{s.name}</PageLink>
             </h2>
             <p>{s.summary}</p>
+            {s.has.length > 0 && (
+              <ul className="has">
+                {s.has.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            )}
           </div>
           <div className="pr">
-            <div className="big">{s.price}</div>
-            <div className="sm">{s.priceNote}</div>
+            <strong>{s.price}</strong>
+            <span>{s.priceNote}</span>
           </div>
         </li>
       )}

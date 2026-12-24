@@ -4,6 +4,7 @@ import type { Cafe, Studio } from '@/data/types';
 import { isBuda } from './districts';
 import type { Point } from './geo';
 import type { Dict, Lang } from './i18n';
+import type { MapPlace } from './nearest';
 import { hourly, priceLabel } from './price';
 
 // Turns the raw data into ready-made rows for one language.
@@ -68,6 +69,7 @@ export function studioRows(d: Dict, lang: Lang) {
       priceNote: price.note,
       hourly: hourly(s),
       tags: matching(studioFilters, s),
+      has: studioFilters.filter((f) => f.key !== 'cheap' && f.test(s)).map((f) => d[f.label]),
     };
   });
 }
@@ -83,20 +85,11 @@ export function cafeRows(d: Dict, lang: Lang) {
     brew: brewText(c, lang) || d.unknown,
     extra: extras(c, d, lang) || c.note?.[lang] || d.unknown,
     tags: matching(cafeFilters, c),
+    ownRoast: c.ownRoast,
   }));
 }
 export type CafeRow = ReturnType<typeof cafeRows>[number];
 
-export type MapPlace = {
-  key: string; // also the value of ?p= in links to the map
-  kind: 'studio' | 'cafe';
-  name: string;
-  href: string;
-  info: string;
-  address: string;
-  route: string;
-  at: Point | null;
-};
 export function mapPlaces(d: Dict, lang: Lang): MapPlace[] {
   const common = (p: Studio | Cafe, section: 'studios' | 'coffee') => ({
     key: `${section}/${p.slug}`,
