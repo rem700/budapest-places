@@ -1,5 +1,4 @@
 import '@fontsource-variable/sofia-sans';
-import '@fontsource-variable/sofia-sans-extra-condensed';
 import '../globals.css';
 import { Footer } from '@/components/Footer';
 import { cafes } from '@/data/cafes';

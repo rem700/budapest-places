@@ -37,7 +37,7 @@ export default async function Home({ params }: P) {
 
   return (
     <main id="main" className="home">
-      <section className="hero band-y">
+      <section className="hero">
         <Header lang={lang} />
         <div className="wrap hero-text">
           <h1>{d.homeH1}</h1>
@@ -53,7 +53,9 @@ export default async function Home({ params }: P) {
             </div>
           </div>
         </div>
-        <Picture name="tram" d={d} className="hero-photo" first />
+        <div className="wrap">
+          <Picture name="bridge" d={d} className="hero-photo" first />
+        </div>
       </section>
 
       <section className="wrap near-home">
@@ -68,7 +70,7 @@ export default async function Home({ params }: P) {
       </section>
 
       <section className="prices">
-        <Picture name="cove" d={d} className="prices-photo" />
+        <Picture name="softbox" d={d} className="prices-photo" />
         <div className="prices-body">
           <h2>{d.ladderTitle.replace('{a}', ft(cheapest, lang)).replace('{b}', ft(dearest, lang))}</h2>
           <p>{d.studiosIntro}</p>
@@ -97,7 +99,7 @@ export default async function Home({ params }: P) {
             ))}
           </ul>
           <div className="guests">
-            <Picture name="v60" d={d} className="cup" />
+            <Picture name="coffee" d={d} className="cup" />
             <div>
               <h2>{d.guestTitle}</h2>
               <p>{d.coffeeLead}</p>
@@ -156,7 +158,7 @@ export default async function Home({ params }: P) {
             </>
           )}
         </div>
-        <Picture name="evening" d={d} />
+        <Picture name="street" d={d} />
       </section>
     </main>
   );

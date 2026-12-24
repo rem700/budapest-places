@@ -9,7 +9,7 @@ export function Picture({ name, d, className, first }: Props) {
   const { width, height, alt } = photos[name];
   return (
     <picture className={className}>
-      {name === 'tram' && <source media="(max-width: 700px)" srcSet={`${base}/photos/tram-small.webp`} />}
+      {name === 'bridge' && <source media="(max-width: 700px)" srcSet={`${base}/photos/bridge-small.webp`} />}
       <img
         src={`${base}/photos/${name}.webp`}
         width={width}

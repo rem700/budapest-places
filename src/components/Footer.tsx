@@ -1,6 +1,5 @@
 import { PageLink } from '@/components/PageLink';
 import { dict, langs, type Lang } from '@/lib/i18n';
-import { photos } from '@/lib/photos';
 import { site } from '@/lib/site';
 
 export function Footer({ lang }: { lang: Lang }) {
@@ -9,6 +8,9 @@ export function Footer({ lang }: { lang: Lang }) {
     <footer className="foot">
       <div className="wrap">
         <div className="foot-top">
+          <p className="foot-name" aria-hidden>
+            {site.name}
+          </p>
           <div className="foot-links">
             {(['studios', 'coffee', 'map'] as const).map((k) => (
               <PageLink key={k} href={`/${lang}/${k}/`}>
@@ -23,23 +25,7 @@ export function Footer({ lang }: { lang: Lang }) {
               </PageLink>
             ))}
           </div>
-          <details>
-            <summary>{d.photos}</summary>
-            <ul>
-              {Object.values(photos).map((p) => (
-                <li key={p.url}>
-                  <a href={p.url} rel="noopener">
-                    {p.title}
-                  </a>
-                  , {p.author}, {p.licence}
-                </li>
-              ))}
-            </ul>
-          </details>
         </div>
-        <p className="foot-name" aria-hidden>
-          {site.name}
-        </p>
       </div>
     </footer>
   );

@@ -15,13 +15,13 @@
   padding-block: 32px 80px;
 }
 .admin h1 {
-  font-size: clamp(38px, 6vw, 52px);
+  font-size: 34px;
 }
 .admin h2 {
-  font-size: 30px;
+  font-size: 22px;
 }
 .admin h3 {
-  font-size: 22px;
+  font-size: 18px;
 }
 .bad {
   color: #a8201a;
@@ -63,7 +63,7 @@
   box-shadow: 0 0 0 2px var(--ink);
 }
 .places b {
-  font: 700 22px/1.1 var(--cond);
+  font: 600 18px/1.1 var(--cond);
 }
 .places small {
   color: var(--muted);
@@ -84,7 +84,7 @@
   display: block;
 }
 .editor summary {
-  font: 700 24px/1.2 var(--cond);
+  font: 600 18px/1.2 var(--cond);
   cursor: pointer;
 }
 .editor details[open] > * + * {

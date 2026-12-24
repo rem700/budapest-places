@@ -16,7 +16,7 @@ export default async function Page({ params }: P) {
   return (
     <>
       <main id="main">
-        <div className="band-g list-top">
+        <div className="band-leaf list-top">
           <Header lang={lang} path="coffee/" active="coffee" />
           <div className="wrap list-head">
             <div>

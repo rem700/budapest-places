@@ -16,14 +16,14 @@ export default async function Page({ params }: P) {
   return (
     <>
       <main id="main">
-        <div className="band-y list-top">
+        <div className="band-soft list-top">
           <Header lang={lang} path="studios/" active="studios" />
           <div className="wrap list-head">
             <div>
               <h1>{d.studiosH1}</h1>
               <p>{d.studiosIntro}</p>
             </div>
-            <Picture name="lightbox" d={d} first />
+            <Picture name="studio" d={d} first />
           </div>
         </div>
         <div className="wrap pad">

@@ -86,7 +86,7 @@ You can also edit the JSON files by hand. Use `null` for anything you do not kno
 
 ## Photos
 
-Pictures in `public/photos` show the city and the craft, never the listed places. Authors and licences are in `src/lib/photos.ts` and appear in the footer. Keep them there when you replace a picture.
+Pictures in `public/photos` show the city and the craft, never the listed places. They are free stock photos (Pixabay, and one CC0 photo from Unsplash) that need no credit. When you replace one, use a picture with the same freedom and update its size and description.
 
 ## Notes for developers
 

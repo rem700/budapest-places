@@ -14,7 +14,7 @@ type Place = { p: Studio | Cafe; d: Dict; lang: Lang; section: Section };
 /** The coloured top of a place page: name, address and what the visitor came for (`children`). */
 export function Top({ p, d, lang, section, children }: Place & { children: React.ReactNode }) {
   return (
-    <div className={section === 'studios' ? 'band-y' : 'band-g'}>
+    <div className={section === 'studios' ? 'band-soft' : 'band-leaf'}>
       <Header lang={lang} path={`${section}/${p.slug}/`} active={section} />
       <div className="wrap place-top">
         <PageLink className="back" href={`/${lang}/${section}/`}>
