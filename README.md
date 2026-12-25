@@ -12,7 +12,7 @@ A catalogue of photo studios, specialty coffee shops and things to do in Budapes
 - **Comparable prices.** Studios that list prices without VAT get the 27% added, so every price reads the same way.
 - **What is nearby.** A map with the nearest places, sorted by distance from your location, a station or any point you click.
 - **A page for each place** with the data source, the date it was checked and whether we have been there.
-- **Three languages**: Hungarian, English and Russian.
+- **Four languages**: Hungarian, English, German and Russian.
 - **An admin page** for adding, changing and removing places without touching the code.
 - **Works without a server.** The build is plain HTML, CSS and JavaScript that runs on any hosting.
 

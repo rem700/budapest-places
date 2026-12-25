@@ -2,7 +2,7 @@ import { type ReactNode, useId, useState } from 'react';
 import type { Text } from '@/data/types';
 import { langs } from '@/lib/i18n/langs';
 
-const langNames = { hu: 'Венгерский', en: 'Английский', ru: 'Русский' };
+const langNames = { hu: 'Венгерский', en: 'Английский', de: 'Немецкий', ru: 'Русский' };
 
 type FieldProps = { label: string; hint?: ReactNode; error?: string };
 type InputProps = FieldProps & {

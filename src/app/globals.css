@@ -1325,7 +1325,11 @@ tbody td {
 @media (max-width: 700px) {
   .head {
     justify-content: space-between;
+    column-gap: 8px;
     padding-block: 10px 6px;
+  }
+  .langs a {
+    min-width: 42px;
   }
   .nav {
     order: 3;

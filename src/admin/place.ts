@@ -4,8 +4,13 @@ import { langs } from '@/lib/i18n/langs';
 import { parseUrl } from '@/lib/url';
 import type { Kind, Place } from './catalogues';
 
-export const emptyText = (): Text => ({ hu: '', en: '', ru: '' });
-export const ownRoastText: Text = { hu: 'saját pörkölés', en: 'roasts its own', ru: 'своя обжарка' };
+export const emptyText = (): Text => ({ hu: '', en: '', de: '', ru: '' });
+export const ownRoastText: Text = {
+  hu: 'saját pörkölés',
+  en: 'roasts its own',
+  de: 'eigene Röstung',
+  ru: 'своя обжарка',
+};
 
 export function newPlace(kind: Kind, today: string): Place {
   const base = {
@@ -51,7 +56,7 @@ export function districtFromPostcode(postcode = '') {
 }
 export const hostLabel = (url: string) => parseUrl(url)?.hostname.replace(/^www\./, '') ?? '';
 
-const trimText = (t: Text): Text => ({ hu: t.hu.trim(), en: t.en.trim(), ru: t.ru.trim() });
+const trimText = (t: Text): Text => ({ hu: t.hu.trim(), en: t.en.trim(), de: t.de.trim(), ru: t.ru.trim() });
 const isBlank = (t: Text) => langs.every((l) => !t[l].trim());
 
 /** Trims the texts and turns fields left empty into "unknown", the way the data files store them. */

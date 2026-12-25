@@ -41,19 +41,19 @@ export const filterLabels = <T>(filters: readonly Filter<T>[], d: Dict) =>
   filters.map((f) => ({ key: f.key, label: d[f.label] }));
 
 const brewNames: Record<string, Partial<Record<Lang, string>>> = {
-  espresso: { hu: 'eszpresszó', ru: 'эспрессо' },
-  filter: { ru: 'фильтр' },
-  syphon: { hu: 'szifon', ru: 'сифон' },
-  nitro: { ru: 'нитро' },
-  'cold brew': { ru: 'колд-брю' },
-  'batch brew': { ru: 'батч-брю' },
-  'pour-over': { ru: 'пуровер' },
+  espresso: { hu: 'eszpresszó', de: 'Espresso', ru: 'эспрессо' },
+  filter: { de: 'Filter', ru: 'фильтр' },
+  syphon: { hu: 'szifon', de: 'Syphon', ru: 'сифон' },
+  nitro: { de: 'Nitro', ru: 'нитро' },
+  'cold brew': { de: 'Cold Brew', ru: 'колд-брю' },
+  'batch brew': { de: 'Batch Brew', ru: 'батч-брю' },
+  'pour-over': { de: 'Handfilter', ru: 'пуровер' },
 };
 export const brewText = (c: Cafe, lang: Lang) => c.brew.map((b) => brewNames[b]?.[lang] ?? b).join(', ');
 
 function extras(c: Cafe, d: Dict, lang: Lang) {
   const known = [
-    c.wifi && 'Wi-Fi',
+    c.wifi && d.fWifi,
     c.laptop && `${d.laptop}: ${c.laptop[lang]}`,
     c.dogs && d.dogsOk,
     c.terrace && d.terrace,
@@ -105,11 +105,11 @@ export function cafeRows(d: Dict, lang: Lang) {
 }
 export type CafeRow = ReturnType<typeof cafeRows>[number];
 
-/** "Archery, knife throwing" */
-export const activityText = (f: Fun, d: Dict) =>
+/** "Archery, knife throwing". German nouns keep their capital letters. */
+export const activityText = (f: Fun, d: Dict, lang: Lang) =>
   funFilters
     .filter((x) => x.test(f))
-    .map((x, i) => (i === 0 ? d[x.label] : d[x.label].toLowerCase()))
+    .map((x, i) => (i === 0 || lang === 'de' ? d[x.label] : d[x.label].toLowerCase()))
     .join(', ');
 
 export function funRows(d: Dict, lang: Lang) {
@@ -155,7 +155,7 @@ export function mapPlaces(d: Dict, lang: Lang): MapPlace[] {
     })),
     ...fun.map((f) => ({
       ...common(f, 'fun'),
-      info: activityText(f, d),
+      info: activityText(f, d, lang),
     })),
   ];
 }

@@ -28,16 +28,19 @@
     "hours": {
       "hu": "sze–p 16–24, szo 13–24, v 11–22",
       "en": "Wed–Fri 16–24, Sat 13–24, Sun 11–22",
+      "de": "Mi–Fr 16–24, Sa 13–24, So 11–22",
       "ru": "ср–пт 16–24, сб 13–24, вс 11–22"
     },
     "short": {
       "hu": "Flippermúzeum egy pincében: több mint száz gép, és mindegyiken lehet játszani.",
       "en": "A basement pinball museum with over a hundred machines, all of them playable.",
+      "de": "Ein Flippermuseum im Keller mit über hundert Automaten, und alle darf man spielen.",
       "ru": "Музей пинбола в подвале: больше сотни автоматов, и на всех можно играть."
     },
     "details": {
       "hu": "A belépő után minden gép ingyenes. 26 év alatt és 62 felett a jegy 4 000 Ft.",
       "en": "You pay at the door and every machine is free after that. Under 26 and over 62 the ticket is 4,000 Ft.",
+      "de": "Du zahlst den Eintritt, danach sind alle Automaten kostenlos. Unter 26 und über 62 Jahren kostet das Ticket 4.000 Ft.",
       "ru": "Платите за вход, дальше все автоматы бесплатны. До 26 лет и старше 62 билет стоит 4 000 Ft."
     }
   },
@@ -71,11 +74,13 @@
     "short": {
       "hu": "Öt élő árkádjáték, amelyet csapatban játszotok.",
       "en": "Five live arcade games you play as a team.",
+      "de": "Fünf Live-Arcade-Spiele, die ihr im Team spielt.",
       "ru": "Пять живых аркадных игр, в которые играют командой."
     },
     "details": {
       "hu": "Az árban minden játék benne van. Hétköznap 16 óráig fejenként és óránként 7 000 Ft (2–4 fő) vagy 6 000 Ft (5–10 fő), később és hétvégén 8 000, illetve 7 000 Ft.",
       "en": "All games are included. Weekdays until 16:00 it is 7,000 Ft per person per hour for 2–4 players or 6,000 Ft for 5–10. Later and at weekends, 8,000 and 7,000 Ft.",
+      "de": "Alle Spiele sind inklusive. Werktags bis 16 Uhr zahlst du pro Person und Stunde 7.000 Ft bei 2–4 oder 6.000 Ft bei 5–10 Spielern, später und am Wochenende 8.000 und 7.000 Ft.",
       "ru": "В цену входят все игры. По будням до 16:00 с человека в час 7 000 Ft (2–4 игрока) или 6 000 Ft (5–10), позже и в выходные 8 000 и 7 000 Ft."
     }
   },
@@ -110,16 +115,19 @@
     "hours": {
       "hu": "minden nap 16–5",
       "en": "daily 16–5",
+      "de": "täglich 16–5",
       "ru": "каждый день 16–5"
     },
     "short": {
       "hu": "Romkocsma flipperrel, léghokival, táncgéppel és dartsszal.",
       "en": "A ruin bar with pinball, air hockey, a dance machine and darts.",
+      "de": "Eine Ruinenbar mit Flipper, Airhockey, Tanzautomat und Darts.",
       "ru": "Руин-бар с пинболом, аэрохоккеем, танцевальным автоматом и дартсом."
     },
     "details": {
       "hu": "Tíz zseton 4 000 Ft. A darts óránként 1 490 Ft, a csocsó 1 950 Ft.",
       "en": "Ten tokens cost 4,000 Ft. Darts are 1,490 Ft an hour and table football 1,950 Ft.",
+      "de": "Zehn Jetons kosten 4.000 Ft. Darts kostet 1.490 Ft pro Stunde, Tischfußball 1.950 Ft.",
       "ru": "Десять жетонов стоят 4 000 Ft. Дартс 1 490 Ft в час, настольный футбол 1 950 Ft в час."
     }
   },
@@ -153,11 +161,13 @@
     "short": {
       "hu": "Geek bár PlayStation 5-tel, retró konzolokkal, digitális flipperrel és társasokkal.",
       "en": "A geek bar with PlayStation 5, retro consoles, digital pinball and board games.",
+      "de": "Eine Geek-Bar mit PlayStation 5, Retrokonsolen, digitalem Flipper und Brettspielen.",
       "ru": "Гик-бар с PlayStation 5, ретроконсолями, цифровым пинболом и настолками."
     },
     "details": {
       "hu": "Egy óra PlayStation 5 kerül 1 500 Ft-ba. A mini konzolok ingyenesek, társasjátékból több mint 250 van.",
       "en": "An hour on the PlayStation 5 is 1,500 Ft. The mini consoles are free, and there are over 250 board games.",
+      "de": "Eine Stunde an der PlayStation 5 kostet 1.500 Ft. Die Minikonsolen sind kostenlos, dazu gibt es über 250 Brettspiele.",
       "ru": "1 500 Ft стоит час на PlayStation 5. Мини-консоли бесплатны. Настольных игр больше 250."
     }
   },
@@ -191,11 +201,13 @@
     "short": {
       "hu": "Törd össze az edényeket és a gépeket. Van csomag igazi autóval is.",
       "en": "Smash crockery and electronics. One package comes with a real car.",
+      "de": "Hier zerschlägst du Geschirr und Elektrogeräte. Ein Paket gibt es mit echtem Auto.",
       "ru": "Комната, где бьют посуду и технику. Есть пакет с настоящей машиной."
     },
     "details": {
       "hu": "A csomagok ára 49 000, 79 000 és 99 000 Ft, autóval 369 000 Ft. A Kozma Depó 8/2 épületében.",
       "en": "Packages cost 49,000, 79,000 and 99,000 Ft, or 369,000 Ft with a car. It is in building 8/2 of Kozma Depó.",
+      "de": "Die Pakete kosten 49.000, 79.000 und 99.000 Ft, mit Auto 369.000 Ft. Der Eingang ist im Kozma Depó, Gebäude 8/2.",
       "ru": "Пакеты стоят 49 000, 79 000 и 99 000 Ft, с машиной 369 000 Ft. Вход на территории Kozma Depó, здание 8/2."
     }
   },
@@ -229,11 +241,13 @@
     "short": {
       "hu": "Dühöngő a belvárosban, a Nyugatinál. Egy alkalom 40 perc.",
       "en": "A rage room in the centre, near Nyugati station. A session is 40 minutes.",
+      "de": "Ein Wutraum im Zentrum, nahe dem Bahnhof Nyugati. Eine Runde dauert 40 Minuten.",
       "ru": "Рейдж-рум в центре, у вокзала Нюгати. Сеанс 40 минут."
     },
     "details": {
       "hu": "A csomagok 34 000 és 99 000 Ft között vannak, a drágábbakban több a törnivaló.",
       "en": "Packages run from 34,000 to 99,000 Ft. The more you pay, the more there is to break.",
+      "de": "Die Pakete kosten 34.000 bis 99.000 Ft. Je teurer, desto mehr gibt es zu zerschlagen.",
       "ru": "Пакеты от 34 000 до 99 000 Ft, чем дороже, тем больше вещей можно разбить."
     }
   },
@@ -267,16 +281,19 @@
     "hours": {
       "hu": "v–k 12–20, sze–szo 12–22",
       "en": "Sun–Tue 12–20, Wed–Sat 12–22",
+      "de": "So–Di 12–20, Mi–Sa 12–22",
       "ru": "вс–вт 12–20, ср–сб 12–22"
     },
     "short": {
       "hu": "Baltadobálás céltáblára. Bejárat a BAZ Beer Baron át.",
       "en": "Axe throwing at targets. The entrance is through BAZ Beer Bar.",
+      "de": "Axtwerfen auf Zielscheiben. Der Eingang führt durch die BAZ Beer Bar.",
       "ru": "Метание топоров в мишень. Вход через BAZ Beer Bar."
     },
     "details": {
       "hu": "Készpénzzel hétfőtől csütörtökig 4 490 Ft, a többi napon és ünnepnapokon 6 490 Ft. Kártyával 5 490 és 7 490 Ft.",
       "en": "In cash it is 4,490 Ft from Monday to Thursday and 6,490 Ft on other days and holidays. By card, 5,490 and 7,490 Ft.",
+      "de": "Bar kostet es Montag bis Donnerstag 4.490 Ft, an den übrigen Tagen und an Feiertagen 6.490 Ft. Mit Karte 5.490 und 7.490 Ft.",
       "ru": "Наличными 4 490 Ft с понедельника по четверг и 6 490 Ft в остальные дни и праздники. Картой 5 490 и 7 490 Ft."
     }
   },
@@ -310,11 +327,13 @@
     "short": {
       "hu": "Fedett lőtér egy íjászboltban. Van bevezető óra oktatóval.",
       "en": "An indoor range inside an archery shop, with an introductory hour for beginners.",
+      "de": "Eine Schießbahn im Bogensportladen, mit Einführungsstunde für Anfänger.",
       "ru": "Крытый тир при магазине луков. Есть вводный час с тренером."
     },
     "details": {
       "hu": "Az első, oktatással töltött óra 6 000 Ft. Utána a pálya fejenként 2 600 Ft óránként, a felszerelés bérlése alkalmanként 2 600 Ft.",
       "en": "The first hour with instruction is 6,000 Ft. After that a lane is 2,600 Ft per person per hour, and equipment hire 2,600 Ft per visit.",
+      "de": "Die erste Stunde mit Anleitung kostet 6.000 Ft. Danach kostet die Bahn 2.600 Ft pro Person und Stunde, die Leihausrüstung 2.600 Ft pro Besuch.",
       "ru": "6 000 Ft стоит первый час с обучением. Потом дорожка 2 600 Ft в час с человека, прокат снаряжения 2 600 Ft за визит."
     }
   },
@@ -348,16 +367,19 @@
     "hours": {
       "hu": "kezdőknek kedden 18 órakor",
       "en": "beginners on Tuesdays at 18:00",
+      "de": "Anfänger dienstags um 18 Uhr",
       "ru": "для новичков по вторникам в 18:00"
     },
     "short": {
       "hu": "Klub több mint 30 méteres pályával és többféle kipróbálható íjjal.",
       "en": "A club with a range of over 30 metres and several kinds of bow to try.",
+      "de": "Ein Verein mit einer über 30 Meter langen Bahn und verschiedenen Bögen zum Ausprobieren.",
       "ru": "Клуб с дорожкой больше 30 метров и разными луками на пробу."
     },
     "details": {
       "hu": "A bevezető oktatás ára 8 000 Ft. Csoportoknak más időpont is lehetséges.",
       "en": "The introductory class is 8,000 Ft. Groups can ask for another time.",
+      "de": "Der Einführungskurs kostet 8.000 Ft. Gruppen können einen anderen Termin anfragen.",
       "ru": "8 000 Ft стоит вводное занятие. Группам могут предложить другое время."
     }
   },
@@ -391,11 +413,13 @@
     "short": {
       "hu": "Egy sportegyesület szabadtéri lőtere, 30–70 méteres távokkal.",
       "en": "A sports club’s outdoor range with distances from 30 to 70 metres.",
+      "de": "Der Außenplatz eines Sportvereins mit Distanzen von 30 bis 70 Metern.",
       "ru": "Открытое стрельбище спортивного клуба, дистанции от 30 до 70 метров."
     },
     "details": {
       "hu": "A vendégjegy időkorlát nélkül szól. Oktatás 2 000 Ft, felszerelés 1 000 Ft. 18 év alatt csak felnőttel.",
       "en": "A guest visit has no time limit. Tuition is 2,000 Ft and equipment 1,000 Ft. Under 18 only with an adult.",
+      "de": "Der Gastbesuch ist zeitlich unbegrenzt. Anleitung 2.000 Ft, Ausrüstung 1.000 Ft. Unter 18 Jahren nur mit einem Erwachsenen.",
       "ru": "Гостевой визит без ограничения по времени. Обучение 2 000 Ft, снаряжение 1 000 Ft. До 18 лет только со взрослым."
     }
   },
@@ -431,16 +455,19 @@
     "hours": {
       "hu": "sze–v 9–18, 2027. január 6-ig zárva",
       "en": "Wed–Sun 9–18, closed until 6 January 2027",
+      "de": "Mi–So 9–18, bis 6. Januar 2027 geschlossen",
       "ru": "ср–вс 9–18, закрыто до 6 января 2027"
     },
     "short": {
       "hu": "Késdobálás, dobócsillag, íj és számszeríj oktatóval. Közvetlenül a város mellett.",
       "en": "Knife and star throwing, bows and crossbows with an instructor. Just outside the city.",
+      "de": "Messer- und Wurfsternwerfen, Bogen und Armbrust mit Trainer. Direkt vor der Stadt.",
       "ru": "Метание ножей и сюрикенов, лук и арбалет с инструктором. Сразу за городом."
     },
     "details": {
       "hu": "A program 45 perces, az oktató és a felszerelés benne van az árban. Minden további fő 12 000 Ft.",
       "en": "A programme lasts 45 minutes with instructor and equipment included. Each further person pays 12,000 Ft.",
+      "de": "Ein Programm dauert 45 Minuten, Trainer und Ausrüstung sind inklusive. Jede weitere Person zahlt 12.000 Ft.",
       "ru": "Программа длится 45 минут, инструктор и снаряжение входят в цену. Каждый следующий человек платит 12 000 Ft."
     }
   },
@@ -474,16 +501,19 @@
     "hours": {
       "hu": "cs–szo 10–4, a többi napon 10–2",
       "en": "Thu–Sat 10–4, other days 10–2",
+      "de": "Do–Sa 10–4, sonst 10–2",
       "ru": "чт–сб 10–4, в остальные дни 10–2"
     },
     "short": {
       "hu": "Biliárdszalon dartsszal: hét hagyományos tábla és hat gép.",
       "en": "A pool hall with darts: seven steel-tip boards and six electronic ones.",
+      "de": "Ein Billardsalon mit Darts: sieben Steeldart-Scheiben und sechs Automaten.",
       "ru": "Бильярдный зал с дартсом: семь классических мишеней и шесть электронных."
     },
     "details": {
       "hu": "18 óráig egy pálya óránként 1 200 Ft, utána 1 680 Ft. Az elektromos darts 200 Ft-os zsetonnal megy.",
       "en": "A lane is 1,200 Ft an hour until 18:00 and 1,680 Ft after. The electronic boards take 200 Ft tokens.",
+      "de": "Eine Bahn kostet bis 18 Uhr 1.200 Ft pro Stunde, danach 1.680 Ft. Die Automaten laufen mit Jetons zu 200 Ft.",
       "ru": "До 18:00 дорожка стоит 1 200 Ft в час, потом 1 680 Ft. Электронный дартс работает от жетонов по 200 Ft."
     }
   },
@@ -513,16 +543,19 @@
     "hours": {
       "hu": "v–h 14–23, k–cs 14–24, p–szo 14–1",
       "en": "Sun–Mon 14–23, Tue–Thu 14–24, Fri–Sat 14–1",
+      "de": "So–Mo 14–23, Di–Do 14–24, Fr–Sa 14–1",
       "ru": "вс–пн 14–23, вт–чт 14–24, пт–сб 14–1"
     },
     "short": {
       "hu": "Dartsbár a KÖKI Terminálban, tizenhárom táblával.",
       "en": "A darts bar in the KÖKI Terminál mall with thirteen boards.",
+      "de": "Eine Dartsbar im Einkaufszentrum KÖKI Terminál mit dreizehn Scheiben.",
       "ru": "Дартс-бар в торговом центре KÖKI Terminál, тринадцать мишеней."
     },
     "details": {
       "hu": "Péntekenként 19 órakor amatőr verseny. Öt tábla a VIP részen van.",
       "en": "There is an amateur tournament on Fridays at 19:00. Five of the boards are in the VIP area.",
+      "de": "Freitags um 19 Uhr gibt es ein Amateurturnier. Fünf der Scheiben stehen im VIP-Bereich.",
       "ru": "По пятницам в 19:00 турнир для любителей. Пять мишеней стоят в VIP-зоне."
     }
   },
@@ -551,11 +584,13 @@
     "hours": {
       "hu": "k–szo 14–24",
       "en": "Tue–Sat 14–24",
+      "de": "Di–Sa 14–24",
       "ru": "вт–сб 14–24"
     },
     "short": {
       "hu": "Dartsklub a Nyugati közelében.",
       "en": "A darts club near Nyugati station.",
+      "de": "Ein Dartsclub nahe dem Bahnhof Nyugati.",
       "ru": "Дартс-клуб недалеко от вокзала Нюгати."
     }
   },
@@ -584,11 +619,13 @@
     "short": {
       "hu": "Pincebár, ahol a BEAC dartsszakosztálya edz.",
       "en": "A basement bar where the darts section of the BEAC club trains.",
+      "de": "Eine Kellerbar, in der die Dartsabteilung des Vereins BEAC trainiert.",
       "ru": "Подвальный бар, где тренируется дартс-секция клуба BEAC."
     },
     "details": {
       "hu": "Versenyeket is itt tartanak.",
       "en": "Tournaments are held here too.",
+      "de": "Auch Turniere finden hier statt.",
       "ru": "Здесь же проходят турниры."
     }
   }

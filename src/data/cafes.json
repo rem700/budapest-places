@@ -22,6 +22,7 @@
     "beans": {
       "hu": "saját pörkölés",
       "en": "roasts its own",
+      "de": "eigene Röstung",
       "ru": "своя обжарка"
     },
     "ownRoast": true,
@@ -60,6 +61,7 @@
     "beans": {
       "hu": "Casino Mocca és vendégpörkölők",
       "en": "Casino Mocca and guest roasters",
+      "de": "Casino Mocca und Gaströster",
       "ru": "Casino Mocca и гости"
     },
     "ownRoast": false,
@@ -71,6 +73,7 @@
     "laptop": {
       "hu": "nem minden asztalnál",
       "en": "not at every table",
+      "de": "nicht an jedem Tisch",
       "ru": "не за всеми столами"
     },
     "dogs": null,
@@ -95,6 +98,7 @@
     "beans": {
       "hu": "változó európai pörkölők",
       "en": "rotating European roasters",
+      "de": "wechselnde europäische Röster",
       "ru": "обжарщики меняются"
     },
     "ownRoast": false,
@@ -112,6 +116,7 @@
     "note": {
       "hu": "Vasárnap zárva.",
       "en": "Closed on Sundays.",
+      "de": "Sonntags geschlossen.",
       "ru": "По воскресеньям закрыто."
     }
   },
@@ -134,6 +139,7 @@
     "beans": {
       "hu": "Casino Mocca",
       "en": "Casino Mocca",
+      "de": "Casino Mocca",
       "ru": "Casino Mocca"
     },
     "ownRoast": false,
@@ -167,6 +173,7 @@
     "beans": {
       "hu": "saját pörkölés",
       "en": "roasts its own",
+      "de": "eigene Röstung",
       "ru": "своя обжарка"
     },
     "ownRoast": true,
@@ -178,6 +185,7 @@
     "note": {
       "hu": "A kolumbiai kávét maguk importálják.",
       "en": "They import their Colombian coffee themselves.",
+      "de": "Ihren kolumbianischen Kaffee importieren sie selbst.",
       "ru": "Сами привозят колумбийский кофе."
     }
   },
@@ -204,6 +212,7 @@
     "beans": {
       "hu": "Beyond Within",
       "en": "Beyond Within",
+      "de": "Beyond Within",
       "ru": "Beyond Within"
     },
     "ownRoast": false,
@@ -221,6 +230,7 @@
     "note": {
       "hu": "Több helyen is van a városban.",
       "en": "There are several branches in the city.",
+      "de": "Es gibt mehrere Filialen in der Stadt.",
       "ru": "В городе несколько кофеен сети."
     }
   },
@@ -243,6 +253,7 @@
     "beans": {
       "hu": "Awaken",
       "en": "Awaken",
+      "de": "Awaken",
       "ru": "Awaken"
     },
     "ownRoast": false,
@@ -256,6 +267,7 @@
     "laptop": {
       "hu": "lehet",
       "en": "yes",
+      "de": "erlaubt",
       "ru": "можно"
     },
     "dogs": true,
@@ -304,6 +316,7 @@
     "beans": {
       "hu": "saját pörkölés",
       "en": "roasts its own",
+      "de": "eigene Röstung",
       "ru": "своя обжарка"
     },
     "ownRoast": true,
@@ -315,6 +328,7 @@
     "note": {
       "hu": "Pörkölési workshopokat is tartanak.",
       "en": "They also run roasting workshops.",
+      "de": "Hier gibt es auch Röstworkshops.",
       "ru": "Проводят мастер-классы по обжарке."
     }
   },
@@ -341,6 +355,7 @@
     "beans": {
       "hu": "saját pörkölés",
       "en": "roasts its own",
+      "de": "eigene Röstung",
       "ru": "своя обжарка"
     },
     "ownRoast": true,
@@ -401,6 +416,7 @@
     "beans": {
       "hu": "Casino Mocca",
       "en": "Casino Mocca",
+      "de": "Casino Mocca",
       "ru": "Casino Mocca"
     },
     "ownRoast": false,
@@ -436,6 +452,7 @@
     "beans": {
       "hu": "saját pörkölés",
       "en": "roasts its own",
+      "de": "eigene Röstung",
       "ru": "своя обжарка"
     },
     "ownRoast": true,
@@ -449,6 +466,7 @@
     "note": {
       "hu": "Vegán kávézó.",
       "en": "A vegan café.",
+      "de": "Ein veganes Café.",
       "ru": "Веганская кофейня."
     }
   },
@@ -666,6 +684,7 @@
     "beans": {
       "hu": "saját pörkölés",
       "en": "roasts its own",
+      "de": "eigene Röstung",
       "ru": "своя обжарка"
     },
     "ownRoast": true,
@@ -809,6 +828,7 @@
     "beans": {
       "hu": "változó pörkölők",
       "en": "rotating roasters",
+      "de": "wechselnde Röster",
       "ru": "обжарщики меняются"
     },
     "ownRoast": false,
@@ -1008,6 +1028,7 @@
     "beans": {
       "hu": "Johan & Nyström",
       "en": "Johan & Nyström",
+      "de": "Johan & Nyström",
       "ru": "Johan & Nyström"
     },
     "ownRoast": false,
@@ -1081,6 +1102,7 @@
     "laptop": {
       "hu": "lehet",
       "en": "welcome",
+      "de": "willkommen",
       "ru": "можно"
     },
     "dogs": null,
@@ -1113,6 +1135,7 @@
     "beans": {
       "hu": "Bonanza, Arcaffè",
       "en": "Bonanza, Arcaffè",
+      "de": "Bonanza, Arcaffè",
       "ru": "Bonanza, Arcaffè"
     },
     "ownRoast": false,
@@ -1250,6 +1273,7 @@
     "beans": {
       "hu": "Casino Mocca",
       "en": "Casino Mocca",
+      "de": "Casino Mocca",
       "ru": "Casino Mocca"
     },
     "ownRoast": false,
@@ -1416,6 +1440,7 @@
     "beans": {
       "hu": "Bagira",
       "en": "Bagira",
+      "de": "Bagira",
       "ru": "Bagira"
     },
     "ownRoast": false,
@@ -1919,6 +1944,7 @@
     "beans": {
       "hu": "Impresso",
       "en": "Impresso",
+      "de": "Impresso",
       "ru": "Impresso"
     },
     "ownRoast": false,
@@ -1956,6 +1982,7 @@
     "beans": {
       "hu": "Roastopus",
       "en": "Roastopus",
+      "de": "Roastopus",
       "ru": "Roastopus"
     },
     "ownRoast": false,
@@ -1968,6 +1995,7 @@
     "laptop": {
       "hu": "lehet",
       "en": "welcome",
+      "de": "willkommen",
       "ru": "можно"
     },
     "dogs": null,
@@ -2198,6 +2226,7 @@
     "beans": {
       "hu": "saját pörkölés",
       "en": "roasts its own",
+      "de": "eigene Röstung",
       "ru": "своя обжарка"
     },
     "ownRoast": true,
@@ -2237,6 +2266,7 @@
     "beans": {
       "hu": "Casino Mocca",
       "en": "Casino Mocca",
+      "de": "Casino Mocca",
       "ru": "Casino Mocca"
     },
     "ownRoast": false,
@@ -2512,6 +2542,7 @@
     "beans": {
       "hu": "saját pörkölés",
       "en": "roasts its own",
+      "de": "eigene Röstung",
       "ru": "своя обжарка"
     },
     "ownRoast": true,
@@ -2612,6 +2643,7 @@
     "beans": {
       "hu": "saját pörkölés",
       "en": "roasts its own",
+      "de": "eigene Röstung",
       "ru": "своя обжарка"
     },
     "ownRoast": true,
@@ -2674,6 +2706,7 @@
     "beans": {
       "hu": "saját pörkölés",
       "en": "roasts its own",
+      "de": "eigene Röstung",
       "ru": "своя обжарка"
     },
     "ownRoast": true,
@@ -2686,6 +2719,7 @@
     "laptop": {
       "hu": "lehet",
       "en": "welcome",
+      "de": "willkommen",
       "ru": "можно"
     },
     "dogs": true,
@@ -2783,6 +2817,7 @@
     "beans": {
       "hu": "April, Friedhats, Fjord, Nomad",
       "en": "April, Friedhats, Fjord, Nomad",
+      "de": "April, Friedhats, Fjord, Nomad",
       "ru": "April, Friedhats, Fjord, Nomad"
     },
     "ownRoast": false,
@@ -2851,6 +2886,7 @@
     "beans": {
       "hu": "Friedhats",
       "en": "Friedhats",
+      "de": "Friedhats",
       "ru": "Friedhats"
     },
     "ownRoast": false,
@@ -2997,6 +3033,7 @@
     "laptop": {
       "hu": "lehet",
       "en": "welcome",
+      "de": "willkommen",
       "ru": "можно"
     },
     "dogs": null,
@@ -3064,6 +3101,7 @@
     "beans": {
       "hu": "Brostery",
       "en": "Brostery",
+      "de": "Brostery",
       "ru": "Brostery"
     },
     "ownRoast": false,
@@ -3167,6 +3205,7 @@
     "beans": {
       "hu": "saját pörkölés",
       "en": "roasts its own",
+      "de": "eigene Röstung",
       "ru": "своя обжарка"
     },
     "ownRoast": true,
@@ -3586,6 +3625,7 @@
     "beans": {
       "hu": "magyar pörkölők",
       "en": "Hungarian roasters",
+      "de": "ungarische Röster",
       "ru": "венгерские обжарщики"
     },
     "ownRoast": false,

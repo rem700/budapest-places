@@ -4,8 +4,9 @@ import type { Dict, Lang } from './i18n';
 const VAT = 1.27;
 export const gross = (amount: number) => Math.round(amount * VAT);
 
+const separators = { hu: '\u00a0', en: ',', de: '.', ru: '\u00a0' } as const satisfies Record<Lang, string>;
 export function ft(amount: number, lang: Lang) {
-  const separator = lang === 'en' ? ',' : '\u00a0';
+  const separator = separators[lang];
   return String(amount).replace(/\B(?=(\d{3})+$)/g, separator) + '\u00a0Ft';
 }
 /** What the client pays. Prices listed without VAT get it added. */

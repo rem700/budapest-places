@@ -26,7 +26,7 @@ export default async function Page({ params }: P) {
   const c = get(slug);
   const yn = (v: boolean | null) => (v === null ? d.unknown : v ? d.yes : d.no);
   const facts = [
-    ['Wi-Fi', yn(c.wifi)],
+    [d.fWifi, yn(c.wifi)],
     [d.laptop, c.laptop?.[lang] ?? d.unknown],
     [d.fDogs, yn(c.dogs)],
     [d.terrace, yn(c.terrace)],

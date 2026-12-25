@@ -21,7 +21,7 @@ export default async function Page({ params }: P) {
   const f = get(slug);
   const cost = costLabel(f, d, lang);
   const facts = [
-    [d.activity, activityText(f, d)],
+    [d.activity, activityText(f, d, lang)],
     [d.hours, f.hours?.[lang] ?? d.unknown],
     [d.booking, f.booking === null ? d.unknown : f.booking ? d.bookingYes : d.bookingNo],
     [d.age, f.minAge === null ? d.unknown : d.ageFrom.replace('{n}', String(f.minAge))],

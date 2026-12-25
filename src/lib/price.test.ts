@@ -23,6 +23,7 @@ describe('prices', () => {
   });
   it('groups thousands by language', () => {
     expect(ft(7620, 'en')).toBe('7,620\u00a0Ft');
+    expect(ft(7620, 'de')).toBe('7.620\u00a0Ft');
     expect(ft(1234567, 'hu')).toBe('1\u00a0234\u00a0567\u00a0Ft');
   });
   it('says what is known about VAT and the minimum booking', () => {
