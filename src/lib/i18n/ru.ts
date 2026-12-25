@@ -22,6 +22,7 @@ export const ru = {
   fWifi: 'Wi-Fi',
   fDogs: 'Можно с собакой',
   fBuda: 'Буда',
+  anyDistrict: 'все',
   districts: 'По районам',
   district: 'Район',
   nStudios: 'Студии',

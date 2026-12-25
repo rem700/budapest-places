@@ -24,6 +24,7 @@ export const en: Dict = {
   fWifi: 'Wi-Fi',
   fDogs: 'Dogs welcome',
   fBuda: 'Buda side',
+  anyDistrict: 'all',
   districts: 'By district',
   district: 'District',
   nStudios: 'Studios',

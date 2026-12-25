@@ -30,7 +30,19 @@ export default async function Page({ params }: P) {
           <StudioCatalog
             rows={studioRows(d, lang)}
             filters={filterLabels(studioFilters, d)}
-            texts={pick(d, 'found', 'of', 'empty', 'reset', 'sort', 'cheap', 'dear')}
+            texts={pick(
+              d,
+              'found',
+              'of',
+              'empty',
+              'reset',
+              'district',
+              'anyDistrict',
+              'showAll',
+              'sort',
+              'cheap',
+              'dear',
+            )}
           />
         </div>
       </main>

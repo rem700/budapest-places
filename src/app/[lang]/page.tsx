@@ -25,6 +25,12 @@ export default async function Home({ params }: P) {
     .sort((a, b) => a.hourly - b.hourly);
   const cheapest = priced[0]?.hourly ?? 0;
   const dearest = priced.at(-1)?.hourly ?? 1;
+  // A dozen steps from the cheapest to the dearest: the full list lives on the studios page.
+  const steps = Math.min(priced.length, 12);
+  const ladder = priced.filter((_, i) => {
+    const step = Math.round((i * (steps - 1)) / (priced.length - 1 || 1));
+    return i === Math.round((step * (priced.length - 1)) / (steps - 1 || 1));
+  });
   const own = cafes.filter((c) => c.ownRoast);
   const guests = cafes.filter((c) => !c.ownRoast && c.beans);
   const districts = districtOrder
@@ -75,7 +81,7 @@ export default async function Home({ params }: P) {
           <h2>{d.ladderTitle.replace('{a}', ft(cheapest, lang)).replace('{b}', ft(dearest, lang))}</h2>
           <p>{d.studiosIntro}</p>
           <ol className="ladder">
-            {priced.map((s) => (
+            {ladder.map((s) => (
               <li key={s.href}>
                 <PageLink href={s.href}>
                   <span className="bar" style={{ width: `${(s.hourly / dearest) * 100}%` }} aria-hidden />

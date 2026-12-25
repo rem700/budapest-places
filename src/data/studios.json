@@ -226,12 +226,16 @@
       {
         "label": "g3studio.hu",
         "url": "https://g3studio.hu/en/"
+      },
+      {
+        "label": "G3 árak",
+        "url": "https://g3studio.hu/foto-studio-berles-arak/"
       }
     ],
-    "checked": "2026-12-22",
+    "checked": "2026-12-25",
     "visited": false,
     "price": {
-      "amount": 11000,
+      "amount": 13000,
       "vat": "net",
       "per": "hour"
     },
@@ -244,9 +248,9 @@
       "ru": "Большие окна, фоны из бумаги и ткани, отдельный интерьерный зал."
     },
     "details": {
-      "hu": "A legolcsóbb ár az enteriőrteremre szól, nappal. A két nagy terem óradíja nettó 12 000-13 000 Ft.",
-      "en": "The lowest price is for the interior room during the day. The two large rooms cost 12,000-13,000 Ft an hour before VAT.",
-      "ru": "Самая низкая цена за интерьерный зал днём. Два больших зала стоят 12 000-13 000 Ft в час без НДС."
+      "hu": "Egyetlen óra és a hétvége nettó 14 000 Ft, az egész stúdió nettó 22 000 Ft óránként.",
+      "en": "A single hour or a weekend costs 14,000 Ft before VAT, the whole studio 22,000 Ft an hour.",
+      "ru": "Один час или выходные стоят 14 000 Ft без НДС, вся студия 22 000 Ft в час."
     },
     "petsNote": {
       "hu": "Állatbarát stúdió.",
@@ -527,21 +531,467 @@
     "slug": "panda",
     "name": "Panda Fotóstúdió",
     "district": "X",
-    "address": "Bánya u. 2",
-    "lat": 47.49032,
-    "lng": 19.13135,
-    "website": null,
-    "sources": [],
-    "checked": "2026-12-22",
+    "address": "Kolozsvári u. 25",
+    "lat": 47.4904,
+    "lng": 19.13089,
+    "website": "https://pandastudio.hu/",
+    "sources": [
+      {
+        "label": "pandastudio.hu",
+        "url": "https://pandastudio.hu/"
+      }
+    ],
+    "checked": "2026-12-25",
     "visited": false,
-    "price": null,
+    "price": {
+      "amount": 6000,
+      "vat": "unknown",
+      "per": "hour"
+    },
+    "minHours": 2,
+    "daylight": true,
+    "pets": true,
+    "short": {
+      "hu": "50 m², 4 méteres belmagasság, nagy délnyugati ablakok.",
+      "en": "50 m², 4 m ceilings, large south-west windows.",
+      "ru": "50 м², потолки 4 м, большие окна на юго-запад."
+    },
+    "phone": "+36 30 019 8598",
+    "details": {
+      "hu": "Az ár hétköznap 10 és 16 óra között érvényes, este és hétvégén 7000 Ft. Egy óra is kérhető, 1500 Ft felárral.",
+      "en": "The price applies on weekdays from 10 to 16; evenings and weekends cost 7,000 Ft. A single hour is possible for 1,500 Ft extra.",
+      "ru": "Цена действует в будни с 10 до 16, вечером и в выходные 7000 Ft. Можно взять один час с доплатой 1500 Ft."
+    },
+    "petsNote": {
+      "hu": "Kutyával óránként 2000 Ft felár.",
+      "en": "Dogs cost an extra 2,000 Ft an hour.",
+      "ru": "С собакой доплата 2000 Ft в час."
+    }
+  },
+  {
+    "slug": "studio-by-maskoff",
+    "name": "Studio by Maskoff",
+    "district": "XXI",
+    "address": "Mansfeld Péter u. 27",
+    "lat": 47.42242,
+    "lng": 19.06115,
+    "website": "https://studio.maskoffmodels.com/",
+    "sources": [
+      {
+        "label": "maskoffmodels.com",
+        "url": "https://studio.maskoffmodels.com/"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "price": {
+      "amount": 5000,
+      "vat": "unknown",
+      "per": "hour"
+    },
+    "minHours": 2,
+    "daylight": null,
+    "pets": null,
+    "short": {
+      "hu": "Papírhátteres fotóterem és külön green box terem.",
+      "en": "A photo room with paper backdrops and a separate green screen room.",
+      "ru": "Фотозал с бумажными фонами и отдельный зал с зелёным фоном."
+    },
+    "details": {
+      "hu": "Egész napra 33 000 Ft. A parkolás ingyenes.",
+      "en": "A full day costs 33,000 Ft. Parking is free.",
+      "ru": "Целый день стоит 33 000 Ft. Парковка бесплатная."
+    }
+  },
+  {
+    "slug": "the-frame",
+    "name": "The Frame Fotóstúdió",
+    "district": "XX",
+    "address": "Török Flóris u. 116/b",
+    "lat": 47.43567,
+    "lng": 19.10995,
+    "website": "https://theframe.hu/",
+    "phone": "+36 30 408 9025",
+    "sources": [
+      {
+        "label": "theframe.hu",
+        "url": "https://theframe.hu/"
+      },
+      {
+        "label": "Árak",
+        "url": "https://theframe.hu/arak/"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "price": {
+      "amount": 8000,
+      "vat": "unknown",
+      "per": "hour"
+    },
+    "minHours": null,
+    "daylight": true,
+    "pets": null,
+    "short": {
+      "hu": "Három berendezett terem, természetes fény.",
+      "en": "Three furnished rooms with natural light.",
+      "ru": "Три обставленных зала с естественным светом."
+    },
+    "details": {
+      "hu": "A legolcsóbb ár a Little Star teremre szól. A Sun és a Moon terem óránként 12 000 Ft, a rugalmas foglalás 2000 Ft-tal drágább.",
+      "en": "The lowest price is for the Little Star room. Sun and Moon cost 12,000 Ft an hour, and flexible booking adds 2,000 Ft.",
+      "ru": "Самая низкая цена за зал Little Star. Залы Sun и Moon стоят 12 000 Ft в час, гибкая бронь дороже на 2000 Ft."
+    }
+  },
+  {
+    "slug": "szechenyi-mark",
+    "name": "Széchenyi Márk Fényképészet",
+    "district": "XI",
+    "address": "Baranyai u. 23",
+    "lat": 47.47191,
+    "lng": 19.05002,
+    "website": "https://www.szechenyifoto.hu/studio",
+    "sources": [
+      {
+        "label": "szechenyifoto.hu",
+        "url": "https://www.szechenyifoto.hu/studio"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "price": {
+      "amount": 12000,
+      "vat": "unknown",
+      "per": "hour"
+    },
+    "minHours": 2,
+    "daylight": true,
+    "pets": null,
+    "short": {
+      "hu": "100 m², 3,5 méteres belmagasság, délkeleti fény.",
+      "en": "100 m², 3.5 m ceilings, light from the south-east.",
+      "ru": "100 м², потолки 3,5 м, свет с юго-востока."
+    },
+    "details": {
+      "hu": "Egész napra 80 000 Ft. Vakuk, állandó fények és sminksarok is van.",
+      "en": "A full day costs 80,000 Ft. There are strobes, continuous lights and a make-up corner.",
+      "ru": "Целый день стоит 80 000 Ft. Есть вспышки, постоянный свет и место для макияжа."
+    }
+  },
+  {
+    "slug": "studio-heaven",
+    "name": "Studio Heaven",
+    "district": "XIII",
+    "address": "Reitter Ferenc u. 46",
+    "lat": 47.52974,
+    "lng": 19.08465,
+    "website": "https://www.studioheaven.hu/",
+    "phone": "+36 70 555 5832",
+    "sources": [
+      {
+        "label": "studioheaven.hu",
+        "url": "https://www.studioheaven.hu/"
+      },
+      {
+        "label": "Árak",
+        "url": "https://www.studioheaven.hu/arak"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "price": {
+      "amount": 15000,
+      "vat": "gross",
+      "per": "hour"
+    },
+    "minHours": 1,
+    "daylight": true,
+    "pets": true,
+    "short": {
+      "hu": "Berendezett termek 35-től 90 m²-ig és egy 180 m²-es nagy tér.",
+      "en": "Furnished rooms from 35 to 90 m² and a large 180 m² space.",
+      "ru": "Обставленные залы от 35 до 90 м² и большой зал на 180 м²."
+    },
+    "details": {
+      "hu": "Az ár legfeljebb 6 főre szól, és áfamentes. 2027. január 4-től az Angel terem 13 000, az Ariel 14 000, az Éden 15 000 Ft óránként.",
+      "en": "The price is for up to 6 people and carries no VAT. From 4 January 2027 Angel costs 13,000, Ariel 14,000 and Éden 15,000 Ft an hour.",
+      "ru": "Цена до 6 человек, НДС не начисляется. С 4 января 2027 зал Angel стоит 13 000, Ariel 14 000, Éden 15 000 Ft в час."
+    },
+    "petsNote": {
+      "hu": "Szobatiszta állat 8 kg-ig, foglaláskor jelezni kell.",
+      "en": "House-trained animals up to 8 kg, tell them when booking.",
+      "ru": "Приученные к туалету животные до 8 кг, предупредить при брони."
+    }
+  },
+  {
+    "slug": "ipar",
+    "name": "IPAR Photostudio",
+    "district": "IX",
+    "address": "Ipar u. 3",
+    "lat": 47.47756,
+    "lng": 19.06978,
+    "website": "https://iparphotostudioh8yq.setmore.com/",
+    "phone": "+36 70 788 1646",
+    "sources": [
+      {
+        "label": "setmore.com",
+        "url": "https://iparphotostudioh8yq.setmore.com/"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "price": {
+      "amount": 12000,
+      "vat": "unknown",
+      "per": "hour"
+    },
     "minHours": null,
     "daylight": null,
     "pets": null,
     "short": {
-      "hu": "A részletekre még várunk.",
-      "en": "We are still waiting for the details.",
-      "ru": "Ждём подробностей."
+      "hu": "330 m², tíz berendezett helyszín és fehér körháttér.",
+      "en": "330 m², ten furnished sets and a white cyclorama.",
+      "ru": "330 м², десять интерьеров и белая циклорама."
+    },
+    "details": {
+      "hu": "Ruhát is lehet bérelni, 2000 Ft-tól.",
+      "en": "Dresses can be rented too, from 2,000 Ft.",
+      "ru": "Можно взять напрокат платья, от 2000 Ft."
+    }
+  },
+  {
+    "slug": "foto-art",
+    "name": "Fotó Art Fotóstúdió",
+    "district": "XVI",
+    "address": "Margit u. 18",
+    "lat": 47.5109,
+    "lng": 19.17362,
+    "website": "https://fotoartstudio.hu/",
+    "phone": "+36 70 280 6732",
+    "sources": [
+      {
+        "label": "fotoartstudio.hu",
+        "url": "https://fotoartstudio.hu/"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "price": {
+      "amount": 15000,
+      "vat": "net",
+      "per": "hour"
+    },
+    "minHours": 1,
+    "daylight": null,
+    "pets": null,
+    "short": {
+      "hu": "Körülbelül 100 m², 5 méter széles fehér háttér, asszisztenssel.",
+      "en": "About 100 m², a 5 m wide white backdrop, assistant included.",
+      "ru": "Около 100 м², белый фон шириной 5 м, ассистент включён."
+    },
+    "details": {
+      "hu": "A legolcsóbb ár legalább három órára szól. Egy óra 18 500, két óra óránként 17 500 Ft áfa nélkül. Este és hétvégén legalább három óra.",
+      "en": "The lowest price applies from three hours. One hour costs 18,500 Ft, two hours 17,500 Ft an hour, before VAT. Evenings and weekends need at least three hours.",
+      "ru": "Самая низкая цена действует от трёх часов. Один час стоит 18 500 Ft, два часа по 17 500 Ft, без НДС. Вечером и в выходные не меньше трёх часов."
+    }
+  },
+  {
+    "slug": "4k-raiders",
+    "name": "4K Raiders",
+    "district": "XV",
+    "address": "Rákos út 55",
+    "lat": 47.5556,
+    "lng": 19.1192,
+    "website": "https://www.4k-raiders.com/en/studio-rental/",
+    "sources": [
+      {
+        "label": "4k-raiders.com",
+        "url": "https://www.4k-raiders.com/en/studio-rental/"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "price": {
+      "amount": 20000,
+      "vat": "net",
+      "per": "hour"
+    },
+    "minHours": 3,
+    "daylight": null,
+    "pets": null,
+    "short": {
+      "hu": "154 m², 9×9 méteres körháttér, sminkhely.",
+      "en": "154 m², a 9×9 m cyclorama and a make-up station.",
+      "ru": "154 м², циклорама 9×9 м и место для макияжа."
+    },
+    "details": {
+      "hu": "A Szerencs utcában külön green box stúdiójuk is van, 15 000 Ft + áfa óránként.",
+      "en": "They also have a green screen studio on Szerencs utca, 15,000 Ft an hour plus VAT.",
+      "ru": "На улице Szerencs есть ещё студия с зелёным фоном, 15 000 Ft в час плюс НДС."
+    }
+  },
+  {
+    "slug": "fotostudio-budapest",
+    "name": "Fotóstúdió Budapest",
+    "district": "XIV",
+    "address": "Szabó József u. 21",
+    "lat": 47.50733,
+    "lng": 19.09188,
+    "website": "https://fotostudiobudapest.com/",
+    "phone": "+36 70 625 5483",
+    "sources": [
+      {
+        "label": "fotostudiobudapest.com",
+        "url": "https://fotostudiobudapest.com/"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "price": {
+      "amount": 9900,
+      "vat": "unknown",
+      "per": "hour"
+    },
+    "minHours": 1,
+    "daylight": true,
+    "pets": null,
+    "short": {
+      "hu": "65 m², nagy, elsötétíthető ablakok, papírhátterek.",
+      "en": "65 m², large windows that can be blacked out, paper backdrops.",
+      "ru": "65 м², большие окна с затемнением, бумажные фоны."
+    },
+    "details": {
+      "hu": "Két óra 18 000, három óra 28 000, egész nap 79 000 Ft. 9 és 19 óra között, máskor 20% felár. Legfeljebb 7 fő.",
+      "en": "Two hours cost 18,000, three hours 28,000 and a full day 79,000 Ft. Open 9 to 19, other times cost 20% more. Up to 7 people.",
+      "ru": "Два часа стоят 18 000, три часа 28 000, целый день 79 000 Ft. С 9 до 19, в другое время на 20% дороже. До 7 человек."
+    }
+  },
+  {
+    "slug": "studio2",
+    "name": "STUDIO2",
+    "district": null,
+    "address": null,
+    "lat": null,
+    "lng": null,
+    "website": "https://www.adamkoncsek.com/en/prices/",
+    "phone": "+36 30 934 4370",
+    "sources": [
+      {
+        "label": "adamkoncsek.com",
+        "url": "https://www.adamkoncsek.com/en/prices/"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "price": {
+      "amount": 13000,
+      "vat": "net",
+      "per": "hour"
+    },
+    "minHours": null,
+    "daylight": null,
+    "pets": null,
+    "short": {
+      "hu": "Koncsek Ádám fotós stúdiója körháttérrel.",
+      "en": "The studio of photographer Adam Koncsek, with a cyclorama.",
+      "ru": "Студия фотографа Адама Кончека с циклорамой."
+    }
+  },
+  {
+    "slug": "lakasstudio",
+    "name": "Lakásstúdió",
+    "district": "VIII",
+    "address": null,
+    "lat": null,
+    "lng": null,
+    "website": "https://lakasstudio.hu/en/portfolio/studio-apartment/",
+    "phone": "+36 30 080 2204",
+    "sources": [
+      {
+        "label": "lakasstudio.hu",
+        "url": "https://lakasstudio.hu/en/portfolio/studio-apartment/"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "price": {
+      "amount": 20000,
+      "vat": "unknown",
+      "per": "hour"
+    },
+    "minHours": 3,
+    "daylight": null,
+    "pets": null,
+    "short": {
+      "hu": "150 m²-es lakás a hatodik emeleten, terasszal.",
+      "en": "A 150 m² flat on the sixth floor with a terrace.",
+      "ru": "Квартира 150 м² на шестом этаже с террасой."
+    },
+    "details": {
+      "hu": "A pontos címet foglaláskor adják meg.",
+      "en": "They give the exact address when you enquire.",
+      "ru": "Точный адрес сообщают при запросе."
+    }
+  },
+  {
+    "slug": "pikostudio",
+    "name": "Pikostudio",
+    "district": "XII",
+    "address": "Csörsz u. 5",
+    "lat": 47.48993,
+    "lng": 19.02864,
+    "website": "https://pikostudio.hu/studio-berles/",
+    "sources": [
+      {
+        "label": "pikostudio.hu",
+        "url": "https://pikostudio.hu/studio-berles/"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "price": null,
+    "minHours": null,
+    "daylight": null,
+    "pets": true,
+    "short": {
+      "hu": "A nap 24 órájában bérelhető stúdió.",
+      "en": "A studio you can rent around the clock.",
+      "ru": "Студия, которую сдают круглосуточно."
+    },
+    "petsNote": {
+      "hu": "Állatbarát stúdió.",
+      "en": "Animal-friendly studio.",
+      "ru": "Можно с животными."
+    }
+  },
+  {
+    "slug": "artvisual",
+    "name": "Artvisual fotóstúdió",
+    "district": "VII",
+    "address": null,
+    "lat": null,
+    "lng": null,
+    "website": "https://www.artvisual-thing.hu/artvisual_studio/",
+    "sources": [
+      {
+        "label": "artvisual-thing.hu",
+        "url": "https://www.artvisual-thing.hu/artvisual_studio/"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "price": {
+      "amount": 5000,
+      "vat": "unknown",
+      "per": "hour"
+    },
+    "minHours": 2,
+    "daylight": true,
+    "pets": null,
+    "short": {
+      "hu": "35 m²-es stúdió a Keletinél, délnyugati fénnyel.",
+      "en": "A 35 m² studio near Keleti station with light from the south-west.",
+      "ru": "Студия 35 м² у вокзала Келети, свет с юго-запада."
     }
   }
 ]

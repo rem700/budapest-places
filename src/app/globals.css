@@ -294,12 +294,21 @@ picture {
   font-weight: 500;
   font-size: 16px;
 }
+.sel.by-area {
+  margin: 0 8px 0 0;
+}
+.btn.more {
+  margin-top: 24px;
+}
 .sel select {
   min-height: 44px;
   padding: 0 14px;
   border: 0;
   border-radius: var(--r);
   background: var(--yellow-soft);
+}
+.green .sel select {
+  background: var(--green-soft);
 }
 .pin {
   display: grid;

@@ -20,14 +20,26 @@ export function CafeCatalog({ texts, ...props }: CatalogProps<CafeRow> & { texts
             </h2>
             <p>{c.address}</p>
             <dl className="facts">
-              <dt>{texts.beans}</dt>
-              <dd>
-                <strong>{c.beans}</strong>
-              </dd>
-              <dt>{texts.brew}</dt>
-              <dd>{c.brew}</dd>
-              <dt>{texts.extra}</dt>
-              <dd>{c.extra}</dd>
+              {c.beans && (
+                <>
+                  <dt>{texts.beans}</dt>
+                  <dd>
+                    <strong>{c.beans}</strong>
+                  </dd>
+                </>
+              )}
+              {c.brew && (
+                <>
+                  <dt>{texts.brew}</dt>
+                  <dd>{c.brew}</dd>
+                </>
+              )}
+              {c.extra && (
+                <>
+                  <dt>{texts.extra}</dt>
+                  <dd>{c.extra}</dd>
+                </>
+              )}
             </dl>
           </li>
         )}

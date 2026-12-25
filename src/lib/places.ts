@@ -75,15 +75,16 @@ export function studioRows(d: Dict, lang: Lang) {
 }
 export type StudioRow = ReturnType<typeof studioRows>[number];
 
+/** Unknown facts stay empty: a list of a hundred places is easier to read without them. */
 export function cafeRows(d: Dict, lang: Lang) {
   return cafes.map((c) => ({
     href: `/${lang}/coffee/${c.slug}/`,
     name: c.name,
     district: c.district,
     address: `${districtLabel(c.district, d)}, ${c.address ?? d.unknown}`,
-    beans: c.beans?.[lang] ?? d.unknown,
-    brew: brewText(c, lang) || d.unknown,
-    extra: extras(c, d, lang) || c.note?.[lang] || d.unknown,
+    beans: c.beans?.[lang] ?? '',
+    brew: brewText(c, lang),
+    extra: extras(c, d, lang) || c.note?.[lang] || '',
     tags: matching(cafeFilters, c),
     ownRoast: c.ownRoast,
   }));
@@ -108,6 +109,10 @@ export function mapPlaces(d: Dict, lang: Lang): MapPlace[] {
         info: [price.big, price.note].filter(Boolean).join(' '),
       };
     }),
-    ...cafes.map((c) => ({ ...common(c, 'coffee'), kind: 'cafe' as const, info: c.beans?.[lang] ?? d.unknown })),
+    ...cafes.map((c) => ({
+      ...common(c, 'coffee'),
+      kind: 'cafe' as const,
+      info: c.beans?.[lang] || brewText(c, lang) || c.address || d.unknown,
+    })),
   ];
 }

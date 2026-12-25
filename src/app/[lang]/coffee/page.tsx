@@ -30,7 +30,19 @@ export default async function Page({ params }: P) {
           <CafeCatalog
             rows={cafeRows(d, lang)}
             filters={filterLabels(cafeFilters, d)}
-            texts={pick(d, 'found', 'of', 'empty', 'reset', 'beans', 'brew', 'extra')}
+            texts={pick(
+              d,
+              'found',
+              'of',
+              'empty',
+              'reset',
+              'district',
+              'anyDistrict',
+              'showAll',
+              'beans',
+              'brew',
+              'extra',
+            )}
           />
         </div>
       </main>

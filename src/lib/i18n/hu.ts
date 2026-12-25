@@ -24,6 +24,7 @@ export const hu: Dict = {
   fWifi: 'Wifi',
   fDogs: 'Kutyabarát',
   fBuda: 'Budai oldal',
+  anyDistrict: 'mind',
   districts: 'Kerületek szerint',
   district: 'Kerület',
   nStudios: 'Stúdió',

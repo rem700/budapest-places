@@ -1,16 +1,18 @@
 'use client';
-import { type ReactNode, Suspense } from 'react';
+import { type ReactNode, Suspense, useState } from 'react';
+import { districtNames, districtOrder } from '@/lib/districts';
 import { applyFilters, type Filters, noFilters, toggle } from '@/lib/filters';
 import type { Dict } from '@/lib/i18n';
 import { useCatalogFilters } from './useCatalogFilters';
 
 type Row = { href: string; district: string | null; tags: string[] };
-export type CatalogTexts = Pick<Dict, 'found' | 'of' | 'empty' | 'reset'>;
+export type CatalogTexts = Pick<Dict, 'found' | 'of' | 'empty' | 'reset' | 'district' | 'anyDistrict' | 'showAll'>;
 export type CatalogProps<T extends Row> = {
   rows: T[];
   filters: { key: string; label: string }[];
   texts: CatalogTexts;
 };
+const FIRST = 30;
 type Change = (next: (current: Filters) => Filters) => void;
 type ViewProps<T extends Row> = CatalogProps<T> & {
   listClass: string;
@@ -33,7 +35,15 @@ function FilteredCatalog<T extends Row>(props: ViewProps<T>) {
     props.filters.map((f) => f.key),
     props.rows.flatMap((r) => r.district ?? []),
   );
-  return <CatalogView {...props} selected={selected} change={change} />;
+  const [showAll, setShowAll] = useState(false);
+  return (
+    <CatalogView
+      {...props}
+      selected={selected}
+      change={change}
+      onShowAll={showAll ? undefined : () => setShowAll(true)}
+    />
+  );
 }
 function CatalogView<T extends Row>({
   rows,
@@ -45,17 +55,32 @@ function CatalogView<T extends Row>({
   controls,
   selected,
   change,
-}: ViewProps<T> & { selected: Filters; change: Change }) {
+  onShowAll,
+}: ViewProps<T> & { selected: Filters; change: Change; onShowAll?: () => void }) {
   const found = applyFilters(rows, selected);
   const shown = order ? order(found, selected.desc) : found;
+  const visible = onShowAll ? shown.slice(0, FIRST) : shown;
+  const districts = districtOrder.filter((x) => rows.some((r) => r.district === x));
   return (
     <>
       <div className="filters">
-        {selected.district && (
-          <button className="chip" aria-pressed onClick={() => change((f) => ({ ...f, district: '' }))}>
-            {selected.district}. ker. ×
-          </button>
-        )}
+        <label className="sel by-area">
+          {texts.district}
+          <select
+            value={selected.district}
+            onChange={(e) => {
+              const district = e.target.value;
+              change((f) => ({ ...f, district }));
+            }}
+          >
+            <option value="">{texts.anyDistrict}</option>
+            {districts.map((x) => (
+              <option key={x} value={x}>
+                {x}. {districtNames[x]}
+              </option>
+            ))}
+          </select>
+        </label>
         {filters.map(({ key, label }) => (
           <button
             key={key}
@@ -71,7 +96,12 @@ function CatalogView<T extends Row>({
       <p className="count" aria-live="polite">
         {texts.found}: {shown.length} {texts.of} {rows.length}
       </p>
-      <ul className={listClass}>{shown.map(renderRow)}</ul>
+      <ul className={listClass}>{visible.map(renderRow)}</ul>
+      {visible.length < shown.length && (
+        <button className="btn dark more" onClick={onShowAll}>
+          {texts.showAll} ({shown.length})
+        </button>
+      )}
       {shown.length === 0 && (
         <div className="emptybox">
           <p>{texts.empty}</p>

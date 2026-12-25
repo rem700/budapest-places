@@ -8,7 +8,7 @@ A catalogue of photo studios and specialty coffee shops in Budapest that answers
 
 ## Features
 
-- **Two catalogues**: 15 photo studios and 15 coffee shops, each with its own filters. The filters live in the address, so a filtered list can be shared as a link.
+- **Two catalogues**: 27 photo studios and 106 coffee shops, each with its own filters. The filters live in the address, so a filtered list can be shared as a link.
 - **Comparable prices.** Studios that list prices without VAT get the 27% added, so every price reads the same way.
 - **What is nearby.** A map with the nearest places, sorted by distance from your location, a station or any point you click.
 - **A page for each place** with the data source, the date it was checked and whether we have been there.

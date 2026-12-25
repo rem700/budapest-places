@@ -503,5 +503,3099 @@
     "laptop": null,
     "dogs": null,
     "terrace": null
+  },
+  {
+    "slug": "pine",
+    "name": "Pine",
+    "district": "V",
+    "address": "Báthory u. 15",
+    "lat": 47.50612,
+    "lng": 19.05268,
+    "website": null,
+    "phone": "+36 70 433 0383",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/14219976101"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter",
+      "V60"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "the-goat-herder-bank-utca",
+    "name": "The Goat Herder, Bank utca",
+    "district": "V",
+    "address": "Bank u. 6",
+    "lat": 47.50347,
+    "lng": 19.05367,
+    "website": "https://www.thegoatherder.hu/",
+    "phone": "+36 30 587 4038",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/5646514821"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "edison-jupiter",
+    "name": "Edison & Jupiter",
+    "district": "V",
+    "address": "Dorottya u. 1",
+    "lat": 47.49701,
+    "lng": 19.04985,
+    "website": null,
+    "phone": "+36 70 777 3274",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/5405191343"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "ohana-jaszai",
+    "name": "Ohana Jászai",
+    "district": "V",
+    "address": "Balassi Bálint u. 25",
+    "lat": 47.51196,
+    "lng": 19.04766,
+    "website": "https://ohanacoffee.hu/",
+    "phone": "+36 30 259 8929",
+    "sources": [
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "ohanacoffee.hu",
+        "url": "https://ohanacoffee.hu/"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/13185972363"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "cause-cafe-roastery",
+    "name": "CAUSE Café & Roastery",
+    "district": "V",
+    "address": "Zrínyi u. 12",
+    "lat": 47.50055,
+    "lng": 19.05023,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": {
+      "hu": "saját pörkölés",
+      "en": "roasts its own",
+      "ru": "своя обжарка"
+    },
+    "ownRoast": true,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "meron",
+    "name": "MERON",
+    "district": "V",
+    "address": "Podmaniczky Frigyes tér 3",
+    "lat": 47.5029,
+    "lng": 19.05394,
+    "website": "https://meron.coffee/",
+    "phone": "+36 30 072 4932",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/11835959453"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "espresso",
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": true,
+    "terrace": true
+  },
+  {
+    "slug": "six-letter-coffee",
+    "name": "Six Letter Coffee",
+    "district": "V",
+    "address": "Alkotmány u. 21",
+    "lat": 47.50748,
+    "lng": 19.05291,
+    "website": "https://sixlettercoffee.com/",
+    "phone": "+36 20 621 6666",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/6770710916"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "madal-cafe-alkotmany-utca",
+    "name": "Madal Cafe, Alkotmány utca",
+    "district": "V",
+    "address": "Alkotmány u. 4",
+    "lat": 47.50742,
+    "lng": 19.04913,
+    "website": "https://madalcafe.hu/",
+    "phone": "+36 20 534 7614",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/5437073321"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "dose-espresso",
+    "name": "Dose Espresso",
+    "district": "V",
+    "address": "Hercegprímás u. 21",
+    "lat": 47.50308,
+    "lng": 19.0527,
+    "website": null,
+    "phone": "+36 70 429 9099",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/10017128702"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": {
+      "hu": "változó pörkölők",
+      "en": "rotating roasters",
+      "ru": "обжарщики меняются"
+    },
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "vaj-sas",
+    "name": "VAJ Sas",
+    "district": "V",
+    "address": "József Attila u. 18",
+    "lat": 47.49916,
+    "lng": 19.05225,
+    "website": "https://www.vajbirodalom.hu/",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/264126505"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "double-shot",
+    "name": "Double Shot",
+    "district": "V",
+    "address": "Veres Pálné u. 33",
+    "lat": 47.48864,
+    "lng": 19.05805,
+    "website": "https://doubleshot.hu/",
+    "phone": "+36 70 364 2121",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/5661814874"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "nor-ma",
+    "name": "nor/ma",
+    "district": "V",
+    "address": "Kecskeméti u. 11",
+    "lat": 47.49023,
+    "lng": 19.06009,
+    "website": null,
+    "phone": "+36 1 614 8128",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/7215117085"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "budapest-baristas",
+    "name": "Budapest Baristas",
+    "district": "V",
+    "address": "Múzeum krt. 15",
+    "lat": 47.49255,
+    "lng": 19.06069,
+    "website": "https://www.budapestbaristas.hu/",
+    "phone": "+36 30 589 5065",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2978184165"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "portobello",
+    "name": "Portobello",
+    "district": "V",
+    "address": "Veres Pálné u. 16",
+    "lat": 47.49127,
+    "lng": 19.05606,
+    "website": "https://portobellobudapest.com/",
+    "phone": "+36 70 275 5343",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/7215615787"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "kavetarsasag",
+    "name": "Kávétársaság",
+    "district": "V",
+    "address": "Nádor u. 14",
+    "lat": 47.50084,
+    "lng": 19.04914,
+    "website": "https://www.kavetarsasag.hu/",
+    "phone": "+36 30 208 2203",
+    "sources": [
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/5295923907"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": {
+      "hu": "Johan & Nyström",
+      "en": "Johan & Nyström",
+      "ru": "Johan & Nyström"
+    },
+    "ownRoast": false,
+    "brew": [],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "fagel-by-artizan",
+    "name": "Fågel by Artizán",
+    "district": "V",
+    "address": "Hold u. 3",
+    "lat": 47.50385,
+    "lng": 19.05287,
+    "website": "https://artizan.hu/",
+    "phone": "+36 30 856 5122",
+    "sources": [
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/10017007846"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "corto",
+    "name": "CORTO",
+    "district": "VI",
+    "address": "Ó u. 29",
+    "lat": 47.50425,
+    "lng": 19.05842,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/12531387401"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "espresso",
+      "filter",
+      "cold brew"
+    ],
+    "wifi": null,
+    "laptop": {
+      "hu": "lehet",
+      "en": "welcome",
+      "ru": "можно"
+    },
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "9bar",
+    "name": "9BAR",
+    "district": "VI",
+    "address": "Lázár u. 5",
+    "lat": 47.50198,
+    "lng": 19.05592,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/4908984822"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": {
+      "hu": "Bonanza, Arcaffè",
+      "en": "Bonanza, Arcaffè",
+      "ru": "Bonanza, Arcaffè"
+    },
+    "ownRoast": false,
+    "brew": [
+      "espresso",
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "lions-locker",
+    "name": "Lion's Locker",
+    "district": "VI",
+    "address": "Vasvári Pál u. 11",
+    "lat": 47.50167,
+    "lng": 19.06021,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/6689123188"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "selah-coffee-house",
+    "name": "Selah Coffee House",
+    "district": "VI",
+    "address": "Paulay Ede u. 15",
+    "lat": 47.50008,
+    "lng": 19.05728,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/7810771017"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "brew-brothers",
+    "name": "Brew Brothers",
+    "district": "VI",
+    "address": "Nagymező u. 51",
+    "lat": 47.5068,
+    "lng": 19.05571,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/11101342760"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "cube-coffee-bar",
+    "name": "Cube Coffee Bar",
+    "district": "VI",
+    "address": "Hunyadi tér 8",
+    "lat": 47.50592,
+    "lng": 19.06783,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/4836756822"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": {
+      "hu": "Casino Mocca",
+      "en": "Casino Mocca",
+      "ru": "Casino Mocca"
+    },
+    "ownRoast": false,
+    "brew": [
+      "espresso",
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": false
+  },
+  {
+    "slug": "laget",
+    "name": "Läget",
+    "district": "VI",
+    "address": "Bajcsy-Zsilinszky út 49",
+    "lat": 47.50752,
+    "lng": 19.0553,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/12193905979"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "ecocafe",
+    "name": "Ecocafe",
+    "district": "VI",
+    "address": "Andrássy út 68",
+    "lat": 47.50766,
+    "lng": 19.06654,
+    "website": null,
+    "phone": "+36 20 367 1500",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/1796376776"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": true,
+    "terrace": true
+  },
+  {
+    "slug": "ivy-coffee",
+    "name": "IVY COFFEE",
+    "district": "VII",
+    "address": "Péterfy Sándor u. 42",
+    "lat": 47.50401,
+    "lng": 19.08384,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "linka",
+    "name": "Linka",
+    "district": "VII",
+    "address": "Damjanich u. 26b",
+    "lat": 47.50744,
+    "lng": 19.07736,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "cirkusz",
+    "name": "Cirkusz",
+    "district": "VII",
+    "address": "Dob u. 25",
+    "lat": 47.49842,
+    "lng": 19.06158,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/5077357332"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": {
+      "hu": "Bagira",
+      "en": "Bagira",
+      "ru": "Bagira"
+    },
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": false
+  },
+  {
+    "slug": "dorado",
+    "name": "Dorado",
+    "district": "VII",
+    "address": "Klauzál u. 35",
+    "lat": 47.49942,
+    "lng": 19.06497,
+    "website": null,
+    "phone": "+36 30 549 4012",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/5422272125"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "espresso",
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": false
+  },
+  {
+    "slug": "london-coffee-society",
+    "name": "London Coffee Society",
+    "district": "VII",
+    "address": "Dohány u. 27",
+    "lat": 47.49647,
+    "lng": 19.0664,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "orient-cafe",
+    "name": "Orient Café",
+    "district": "VII",
+    "address": "Baross tér 13",
+    "lat": 47.50098,
+    "lng": 19.08222,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/9231788517"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "the-goat-herder-istvan-utca",
+    "name": "The Goat Herder, István utca",
+    "district": "VII",
+    "address": "István u. 5",
+    "lat": 47.5029,
+    "lng": 19.07768,
+    "website": "https://www.thegoatherder.hu/",
+    "phone": "+36 30 880 2365",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/5123359521"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "madal-cafe-kiraly-utca",
+    "name": "Madal Cafe, Király utca",
+    "district": "VII",
+    "address": "Király u. 7",
+    "lat": 47.49852,
+    "lng": 19.0573,
+    "website": "https://madalcafe.hu/",
+    "phone": "+36 20 315 7840",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/12411805138"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "pantry",
+    "name": "Pantry",
+    "district": "VII",
+    "address": "Dohány u. 5/B",
+    "lat": 47.49531,
+    "lng": 19.06177,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/7215613389"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "horizont",
+    "name": "Horizont",
+    "district": "VII",
+    "address": "Erzsébet krt. 13",
+    "lat": 47.49888,
+    "lng": 19.07028,
+    "website": "https://www.horizontcafe.hu/",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/7116870785"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "espresso",
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "my-little-melbourne",
+    "name": "My Little Melbourne",
+    "district": "VII",
+    "address": "Madách Imre út 3",
+    "lat": 47.4977,
+    "lng": 19.05761,
+    "website": null,
+    "phone": "+36 70 394 7002",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/1973010800"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "V60"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": true,
+    "terrace": true
+  },
+  {
+    "slug": "dehogynem",
+    "name": "Dehogynem",
+    "district": "VII",
+    "address": "Wesselényi u. 30",
+    "lat": 47.49857,
+    "lng": 19.06543,
+    "website": null,
+    "sources": [
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/12803704182"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": false
+  },
+  {
+    "slug": "early",
+    "name": "EARLY",
+    "district": "XIII",
+    "address": "Kresz Géza u. 38",
+    "lat": 47.51607,
+    "lng": 19.05785,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/3485815906"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "espresso",
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": false
+  },
+  {
+    "slug": "fabrik",
+    "name": "Fabrik",
+    "district": "XIII",
+    "address": "Visegrádi u. 14",
+    "lat": 47.51328,
+    "lng": 19.05449,
+    "website": "https://fabrikbudapest.hu/",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/7615846249"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "madal-cafe-hollan-erno-utca",
+    "name": "Madal Cafe, Hollán Ernő utca",
+    "district": "XIII",
+    "address": "Hollán Ernő u. 3",
+    "lat": 47.51346,
+    "lng": 19.04964,
+    "website": "https://madalcafe.hu/",
+    "phone": "+36 20 281 9691",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2391860308"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "espresso",
+      "filter"
+    ],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": false
+  },
+  {
+    "slug": "my-green-cup",
+    "name": "My Green Cup",
+    "district": "XIII",
+    "address": "Pozsonyi út 15",
+    "lat": 47.51533,
+    "lng": 19.04961,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/5319127921"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "piknik",
+    "name": "Piknik",
+    "district": "XIII",
+    "address": "Pozsonyi út 43",
+    "lat": 47.51766,
+    "lng": 19.0514,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "espresso"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "waycup",
+    "name": "Waycup",
+    "district": "XIII",
+    "address": "Jászai Mari tér 4",
+    "lat": 47.51375,
+    "lng": 19.04857,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "Hungary Unlocked",
+        "url": "https://hungaryunlocked.com/specialty-coffee-budapest-guide/"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/5431569127"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": {
+      "hu": "Impresso",
+      "en": "Impresso",
+      "ru": "Impresso"
+    },
+    "ownRoast": false,
+    "brew": [],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "bringiton",
+    "name": "Bringiton",
+    "district": "XIII",
+    "address": "Taksony u. 7",
+    "lat": 47.52132,
+    "lng": 19.06631,
+    "website": "https://www.bringiton.hu/",
+    "phone": "+36 30 492 0504",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/11113854000"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": {
+      "hu": "Roastopus",
+      "en": "Roastopus",
+      "ru": "Roastopus"
+    },
+    "ownRoast": false,
+    "brew": [
+      "espresso",
+      "filter",
+      "cold brew"
+    ],
+    "wifi": true,
+    "laptop": {
+      "hu": "lehet",
+      "en": "welcome",
+      "ru": "можно"
+    },
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "kave-szunet",
+    "name": "Kávé Szünet",
+    "district": "XIII",
+    "address": "Gömb u. 2/a",
+    "lat": 47.5333,
+    "lng": 19.07189,
+    "website": "https://kaveszunet.cafe/",
+    "phone": "+36 70 553 5355",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/6341965740"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "badass-coffee-donut",
+    "name": "BADASS Coffee & Donut",
+    "district": "XIII",
+    "address": "Váci út 114",
+    "lat": 47.53134,
+    "lng": 19.06585,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/5552242820"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "espresso",
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": true,
+    "terrace": false
+  },
+  {
+    "slug": "square-cafe-by-nosh",
+    "name": "Square Café by NOSH",
+    "district": "XIII",
+    "address": "Fáy u. 15",
+    "lat": 47.53693,
+    "lng": 19.07409,
+    "website": "https://noshcoffee.hu/",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/12805959499"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "espresso",
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "tamp-pull-nordic-light",
+    "name": "Tamp & Pull Nordic Light",
+    "district": "XIII",
+    "address": "Véső u. 7",
+    "lat": 47.52891,
+    "lng": 19.06326,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "espresso"
+    ],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "mad-dog-coffee-hangar",
+    "name": "Mad Dog Coffee Hangár",
+    "district": "XIII",
+    "address": "Dózsa György út 61-63",
+    "lat": 47.52354,
+    "lng": 19.06513,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/12137948661"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "budai-pekseg",
+    "name": "Budai Pékség és Speciality Kávézó",
+    "district": "II",
+    "address": "Keleti Károly u. 10",
+    "lat": 47.51158,
+    "lng": 19.03048,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/3739357005"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "espresso",
+      "V60"
+    ],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "daisuke-lovohaz",
+    "name": "Daisuke Lövőház",
+    "district": "II",
+    "address": "Lövőház u. 27",
+    "lat": 47.51024,
+    "lng": 19.02433,
+    "website": "https://www.daisuke.hu/",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "daisuke.hu",
+        "url": "https://www.daisuke.hu/"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": {
+      "hu": "saját pörkölés",
+      "en": "roasts its own",
+      "ru": "своя обжарка"
+    },
+    "ownRoast": true,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "nor-ma-grand",
+    "name": "nor/ma Grand",
+    "district": "II",
+    "address": "Margit krt. 75-87",
+    "lat": 47.50954,
+    "lng": 19.02804,
+    "website": null,
+    "phone": "+36 30 124 5314",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/8901205789"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": {
+      "hu": "Casino Mocca",
+      "en": "Casino Mocca",
+      "ru": "Casino Mocca"
+    },
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "grinta",
+    "name": "Grinta",
+    "district": "II",
+    "address": "Horvát u. 2-12",
+    "lat": 47.50994,
+    "lng": 19.03415,
+    "website": "https://grinta.hu/",
+    "phone": "+36 70 621 4141",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/12108584814"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "espresso",
+      "V60"
+    ],
+    "wifi": null,
+    "laptop": null,
+    "dogs": true,
+    "terrace": true
+  },
+  {
+    "slug": "vaj-buda",
+    "name": "VAJ Buda",
+    "district": "II",
+    "address": "Törökvész út 93/A",
+    "lat": 47.52937,
+    "lng": 19.00487,
+    "website": "https://www.vajbirodalom.hu/",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/13100007743"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "the-rusty-coffee-buda",
+    "name": "The Rusty Coffee Buda",
+    "district": "II",
+    "address": "Pasaréti út 51",
+    "lat": 47.51644,
+    "lng": 19.00453,
+    "website": "https://rusty.coffee/rustycoffeebuda/",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/1358989988"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "4-minutes-cafe",
+    "name": "4 minutes cafe",
+    "district": "I",
+    "address": "Országház u. 15",
+    "lat": 47.50344,
+    "lng": 19.03042,
+    "website": "https://www.4minutes.hu/",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/5998737053"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": false,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "zerge",
+    "name": "Zërgë",
+    "district": "I",
+    "address": "Fő u. 7",
+    "lat": 47.49977,
+    "lng": 19.04012,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/7124209086"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "espresso",
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "flat-white-art",
+    "name": "Flat White Art",
+    "district": "I",
+    "address": "Tárnok u. 1",
+    "lat": 47.49993,
+    "lng": 19.03524,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/12642929825"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "franziska",
+    "name": "Franziska",
+    "district": "I",
+    "address": "Iskola u. 29",
+    "lat": 47.5055,
+    "lng": 19.03723,
+    "website": "https://www.franziska.hu/",
+    "phone": "+36 70 332 3745",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/735730200"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "cseszenyi",
+    "name": "Csészényi",
+    "district": "I",
+    "address": "Krisztina krt. 34",
+    "lat": 47.49742,
+    "lng": 19.03113,
+    "website": "https://www.cseszenyi.hu/",
+    "phone": "+36 1 212 6571",
+    "sources": [
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/736637414"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": {
+      "hu": "saját pörkölés",
+      "en": "roasts its own",
+      "ru": "своя обжарка"
+    },
+    "ownRoast": true,
+    "brew": [],
+    "wifi": false,
+    "laptop": null,
+    "dogs": true,
+    "terrace": null
+  },
+  {
+    "slug": "steamhouse-cafe",
+    "name": "Steamhouse Cafe",
+    "district": "I",
+    "address": "Batthyány tér 5-6",
+    "lat": 47.50607,
+    "lng": 19.03794,
+    "website": "https://www.steamhouse.hu/",
+    "phone": "+36 70 349 0259",
+    "sources": [
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/5176839622"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "cafe-padru",
+    "name": "Café Padru",
+    "district": "III",
+    "address": "Szőlő u. 80",
+    "lat": 47.54143,
+    "lng": 19.03735,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/11389697730"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "espresso",
+      "V60"
+    ],
+    "wifi": null,
+    "laptop": null,
+    "dogs": true,
+    "terrace": true
+  },
+  {
+    "slug": "daisuke-kolosy",
+    "name": "Daisuke Kolosy",
+    "district": "III",
+    "address": "Csemete u. 10",
+    "lat": 47.52857,
+    "lng": 19.03804,
+    "website": "https://www.daisuke.hu/",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "daisuke.hu",
+        "url": "https://www.daisuke.hu/"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/11444268298"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": {
+      "hu": "saját pörkölés",
+      "en": "roasts its own",
+      "ru": "своя обжарка"
+    },
+    "ownRoast": true,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "melbourne-2-0",
+    "name": "Melbourne 2.0",
+    "district": "III",
+    "address": "Gázgyár u.",
+    "lat": 47.56244,
+    "lng": 19.05386,
+    "website": null,
+    "sources": [
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/14169167972"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": false,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "daisuke-allee",
+    "name": "Daisuke Allee",
+    "district": "XI",
+    "address": "Október huszonharmadika u. 8-10",
+    "lat": 47.47475,
+    "lng": 19.04915,
+    "website": "https://www.daisuke.hu/",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "daisuke.hu",
+        "url": "https://www.daisuke.hu/"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": {
+      "hu": "saját pörkölés",
+      "en": "roasts its own",
+      "ru": "своя обжарка"
+    },
+    "ownRoast": true,
+    "brew": [
+      "espresso",
+      "filter",
+      "cold brew"
+    ],
+    "wifi": true,
+    "laptop": {
+      "hu": "lehet",
+      "en": "welcome",
+      "ru": "можно"
+    },
+    "dogs": true,
+    "terrace": true
+  },
+  {
+    "slug": "caphe-by-hai-nam",
+    "name": "Caphe by Hai Nam",
+    "district": "XI",
+    "address": "Bartók Béla út 35",
+    "lat": 47.47914,
+    "lng": 19.05009,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/8152392061"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "nicaragua",
+    "name": "Nicaragua",
+    "district": "XI",
+    "address": "Bartók Béla út 21",
+    "lat": 47.48078,
+    "lng": 19.05128,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "addicted-2-caffeine",
+    "name": "Addicted 2 Caffeine",
+    "district": "XI",
+    "address": "Bartók Béla út 62",
+    "lat": 47.47699,
+    "lng": 19.04559,
+    "website": "https://addictedtocaffeine.hu/",
+    "phone": "+36 20 293 6703",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/5284593971"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": {
+      "hu": "April, Friedhats, Fjord, Nomad",
+      "en": "April, Friedhats, Fjord, Nomad",
+      "ru": "April, Friedhats, Fjord, Nomad"
+    },
+    "ownRoast": false,
+    "brew": [
+      "espresso",
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "wombat",
+    "name": "Wömbät",
+    "district": "XI",
+    "address": "Bartók Béla út 37",
+    "lat": 47.47911,
+    "lng": 19.05003,
+    "website": null,
+    "phone": "+36 70 943 7868",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/9180668380"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "7-55-coffee-shop",
+    "name": "7:55 Coffee Shop",
+    "district": "XI",
+    "address": "Lágymányosi u. 14",
+    "lat": 47.47769,
+    "lng": 19.05255,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": {
+      "hu": "Friedhats",
+      "en": "Friedhats",
+      "ru": "Friedhats"
+    },
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "aran",
+    "name": "arán",
+    "district": "XI",
+    "address": "Móricz Zsigmond körtér 16/A",
+    "lat": 47.47718,
+    "lng": 19.04771,
+    "website": "https://aranbakery.hu/",
+    "phone": "+36 70 610 5610",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/9060699820"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "dam-n-good-place",
+    "name": "DAM_n Good Place",
+    "district": "XI",
+    "address": "Napkelte u. 2",
+    "lat": 47.46655,
+    "lng": 19.05839,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "espresso",
+      "filter"
+    ],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "seed",
+    "name": "SEED",
+    "district": "XI",
+    "address": "Bocskai út 77-79",
+    "lat": 47.47847,
+    "lng": 19.02873,
+    "website": null,
+    "phone": "+36 30 137 3977",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/4974910327"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "apricot-coffee",
+    "name": "Apricot Coffee",
+    "district": "VIII",
+    "address": "Bródy Sándor u. 17",
+    "lat": 47.49282,
+    "lng": 19.06679,
+    "website": "https://www.apricotcoffee.hu/",
+    "phone": "+36 20 276 6292",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/5493199574"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "espresso",
+      "filter",
+      "cold brew"
+    ],
+    "wifi": true,
+    "laptop": {
+      "hu": "lehet",
+      "en": "welcome",
+      "ru": "можно"
+    },
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "snidling",
+    "name": "Snidling",
+    "district": "VIII",
+    "address": "Corvin sétány 8",
+    "lat": 47.4861,
+    "lng": 19.07835,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/14089116744"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "kastner-kommunity",
+    "name": "Kastner Kommunity",
+    "district": "VIII",
+    "address": "II. János Pál pápa tér 8",
+    "lat": 47.49509,
+    "lng": 19.07692,
+    "website": "https://kommunity.kastner.hu/",
+    "phone": "+36 30 829 5557",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/10908021049"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": {
+      "hu": "Brostery",
+      "en": "Brostery",
+      "ru": "Brostery"
+    },
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "coffee-stand-gutenberg",
+    "name": "Coffee Stand Gutenberg",
+    "district": "VIII",
+    "address": "Kölcsey u. 1",
+    "lat": 47.49273,
+    "lng": 19.07004,
+    "website": null,
+    "phone": "+36 20 419 1373",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/5366262260"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "vaj-rakoczi",
+    "name": "VAJ Rákóczi",
+    "district": "VIII",
+    "address": "József krt. 30-32",
+    "lat": 47.49313,
+    "lng": 19.07141,
+    "website": "https://www.vajbirodalom.hu/rakoczi",
+    "phone": "+36 30 016 2856",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/1563441713"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": true,
+    "terrace": true
+  },
+  {
+    "slug": "arch-and-beans",
+    "name": "Arch&Beans Astoria",
+    "district": "VIII",
+    "address": "Rákóczi út 5",
+    "lat": 47.49445,
+    "lng": 19.06136,
+    "website": "https://archandbeans.com/",
+    "phone": "+36 70 222 2107",
+    "sources": [
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2322907252"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": {
+      "hu": "saját pörkölés",
+      "en": "roasts its own",
+      "ru": "своя обжарка"
+    },
+    "ownRoast": true,
+    "brew": [],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": false
+  },
+  {
+    "slug": "hyggelig-cafe",
+    "name": "Hyggelig Cafe",
+    "district": "VIII",
+    "address": "József krt. 64",
+    "lat": 47.48814,
+    "lng": 19.07073,
+    "website": "https://hyggeligcafe.art/",
+    "phone": "+36 20 395 5820",
+    "sources": [
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/5416429397"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": false
+  },
+  {
+    "slug": "anton",
+    "name": "Anton",
+    "district": "VIII",
+    "address": "Bródy Sándor u. 23/A",
+    "lat": 47.49291,
+    "lng": 19.06772,
+    "website": null,
+    "sources": [
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2688853934"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": false
+  },
+  {
+    "slug": "kepen-cafe",
+    "name": "Kepen Cafe",
+    "district": "VIII",
+    "address": "Kőfaragó u. 15",
+    "lat": 47.49339,
+    "lng": 19.06891,
+    "website": null,
+    "sources": [
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/13452705037"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "tamp-pull",
+    "name": "Tamp & Pull",
+    "district": "IX",
+    "address": "Czuczor u. 3",
+    "lat": 47.4845,
+    "lng": 19.06096,
+    "website": null,
+    "phone": "+36 30 668 3197",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2524772937"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "espresso"
+    ],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "trafik",
+    "name": "Trafik",
+    "district": "IX",
+    "address": "Liliom u. 41",
+    "lat": 47.48389,
+    "lng": 19.07244,
+    "website": null,
+    "phone": "+36 70 576 8055",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/3997435487"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "butter-brothers",
+    "name": "Butter Brothers",
+    "district": "IX",
+    "address": "Lónyay u. 22",
+    "lat": 47.48567,
+    "lng": 19.06219,
+    "website": "https://www.butter-brothers.com/",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2617619830"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": null,
+    "laptop": null,
+    "dogs": true,
+    "terrace": null
+  },
+  {
+    "slug": "nosh",
+    "name": "NOSH",
+    "district": "IX",
+    "address": "Tóth Kálmán u. 27",
+    "lat": 47.47399,
+    "lng": 19.07671,
+    "website": "https://noshcoffee.hu/",
+    "phone": "+36 30 334 2616",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/8689710786"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "circle-cafe-by-nosh",
+    "name": "Circle Café by NOSH",
+    "district": "IX",
+    "address": "Vágóhíd u. 12-18",
+    "lat": 47.4719,
+    "lng": 19.07596,
+    "website": "https://noshcoffee.hu/",
+    "phone": "+36 30 334 2616",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/12725699931"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": true
+  },
+  {
+    "slug": "mester-bike-coffee",
+    "name": "Mester Bike & Coffee",
+    "district": "IX",
+    "address": "Mester u. 11",
+    "lat": 47.48021,
+    "lng": 19.07082,
+    "website": "https://mesterbike.hu/",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2568315180"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": true,
+    "terrace": null
+  },
+  {
+    "slug": "vaskapu",
+    "name": "Vaskapu – Coffee Beyond",
+    "district": "IX",
+    "address": "Haller u. 16-18",
+    "lat": 47.47581,
+    "lng": 19.07299,
+    "website": "https://vaskapucoffee.hu/",
+    "phone": "+36 70 396 5616",
+    "sources": [
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/13619668974"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "essence-delicates",
+    "name": "Essence Delicates",
+    "district": "XIV",
+    "address": "Nagy Lajos király útja 181",
+    "lat": 47.52226,
+    "lng": 19.10355,
+    "website": null,
+    "phone": "+36 30 253 6302",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/7013482185"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [],
+    "wifi": null,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
+  },
+  {
+    "slug": "oberon-cafe",
+    "name": "Oberon Cafe",
+    "district": "XIV",
+    "address": "Angol u. 46",
+    "lat": 47.51692,
+    "lng": 19.11305,
+    "website": null,
+    "phone": "+36 70 656 8934",
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      },
+      {
+        "label": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/10214768747"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": null,
+    "ownRoast": false,
+    "brew": [
+      "espresso",
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": false
+  },
+  {
+    "slug": "calmo-espresso-bar",
+    "name": "Calmo Espresso Bar",
+    "district": "XVI",
+    "address": "Rákosi út 98-100",
+    "lat": 47.52028,
+    "lng": 19.16507,
+    "website": null,
+    "sources": [
+      {
+        "label": "extract.coffee",
+        "url": "https://extract.coffee/city/budapest"
+      },
+      {
+        "label": "Brew Atlas",
+        "url": "https://brewatlas.co/budapest/cafes"
+      }
+    ],
+    "checked": "2026-12-25",
+    "visited": false,
+    "beans": {
+      "hu": "magyar pörkölők",
+      "en": "Hungarian roasters",
+      "ru": "венгерские обжарщики"
+    },
+    "ownRoast": false,
+    "brew": [
+      "espresso",
+      "filter"
+    ],
+    "wifi": true,
+    "laptop": null,
+    "dogs": null,
+    "terrace": null
   }
 ]
