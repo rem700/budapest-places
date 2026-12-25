@@ -984,7 +984,7 @@
     "details": {
       "hu": "A pontos címet foglaláskor adják meg.",
       "en": "They give the exact address when you enquire.",
-      "de": "Die genaue Adresse bekommst du auf Anfrage.",
+      "de": "Die genaue Adresse erhalten Sie auf Anfrage.",
       "ru": "Точный адрес сообщают при запросе."
     }
   },
@@ -1011,7 +1011,7 @@
     "short": {
       "hu": "A nap 24 órájában bérelhető stúdió.",
       "en": "A studio you can rent around the clock.",
-      "de": "Ein Studio, das du rund um die Uhr mieten kannst.",
+      "de": "Ein Studio, das Sie rund um die Uhr mieten können.",
       "ru": "Студия, которую сдают круглосуточно."
     },
     "petsNote": {

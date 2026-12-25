@@ -40,7 +40,7 @@
     "details": {
       "hu": "A belépő után minden gép ingyenes. 26 év alatt és 62 felett a jegy 4 000 Ft.",
       "en": "You pay at the door and every machine is free after that. Under 26 and over 62 the ticket is 4,000 Ft.",
-      "de": "Du zahlst den Eintritt, danach sind alle Automaten kostenlos. Unter 26 und über 62 Jahren kostet das Ticket 4.000 Ft.",
+      "de": "Sie zahlen den Eintritt, danach sind alle Automaten kostenlos. Unter 26 und über 62 Jahren kostet das Ticket 4.000 Ft.",
       "ru": "Платите за вход, дальше все автоматы бесплатны. До 26 лет и старше 62 билет стоит 4 000 Ft."
     }
   },
@@ -74,13 +74,13 @@
     "short": {
       "hu": "Öt élő árkádjáték, amelyet csapatban játszotok.",
       "en": "Five live arcade games you play as a team.",
-      "de": "Fünf Live-Arcade-Spiele, die ihr im Team spielt.",
+      "de": "Fünf Live-Arcade-Spiele, die man im Team spielt.",
       "ru": "Пять живых аркадных игр, в которые играют командой."
     },
     "details": {
       "hu": "Az árban minden játék benne van. Hétköznap 16 óráig fejenként és óránként 7 000 Ft (2–4 fő) vagy 6 000 Ft (5–10 fő), később és hétvégén 8 000, illetve 7 000 Ft.",
       "en": "All games are included. Weekdays until 16:00 it is 7,000 Ft per person per hour for 2–4 players or 6,000 Ft for 5–10. Later and at weekends, 8,000 and 7,000 Ft.",
-      "de": "Alle Spiele sind inklusive. Werktags bis 16 Uhr zahlst du pro Person und Stunde 7.000 Ft bei 2–4 oder 6.000 Ft bei 5–10 Spielern, später und am Wochenende 8.000 und 7.000 Ft.",
+      "de": "Alle Spiele sind inklusive. Werktags bis 16 Uhr zahlen Sie pro Person und Stunde 7.000 Ft bei 2–4 oder 6.000 Ft bei 5–10 Spielern, später und am Wochenende 8.000 und 7.000 Ft.",
       "ru": "В цену входят все игры. По будням до 16:00 с человека в час 7 000 Ft (2–4 игрока) или 6 000 Ft (5–10), позже и в выходные 8 000 и 7 000 Ft."
     }
   },
@@ -201,7 +201,7 @@
     "short": {
       "hu": "Törd össze az edényeket és a gépeket. Van csomag igazi autóval is.",
       "en": "Smash crockery and electronics. One package comes with a real car.",
-      "de": "Hier zerschlägst du Geschirr und Elektrogeräte. Ein Paket gibt es mit echtem Auto.",
+      "de": "Hier zerschlagen Sie Geschirr und Elektrogeräte. Ein Paket gibt es mit echtem Auto.",
       "ru": "Комната, где бьют посуду и технику. Есть пакет с настоящей машиной."
     },
     "details": {
