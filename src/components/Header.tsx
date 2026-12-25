@@ -1,16 +1,9 @@
 import { PageLink } from '@/components/PageLink';
 import { dict, langs, type Lang } from '@/lib/i18n';
+import { type Section, sections } from '@/lib/sections';
 import { site } from '@/lib/site';
 
-export function Header({
-  lang,
-  path = '',
-  active,
-}: {
-  lang: Lang;
-  path?: string;
-  active?: 'studios' | 'coffee' | 'map';
-}) {
+export function Header({ lang, path = '', active }: { lang: Lang; path?: string; active?: Section | 'map' }) {
   const d = dict[lang];
   return (
     <header className="wrap head">
@@ -21,7 +14,7 @@ export function Header({
         {site.name}
       </PageLink>
       <nav className="nav" aria-label={d.sections}>
-        {(['studios', 'coffee', 'map'] as const).map((k) => (
+        {([...sections, 'map'] as const).map((k) => (
           <PageLink key={k} href={`/${lang}/${k}/`} aria-current={active === k ? 'page' : undefined}>
             {d[k]}
           </PageLink>

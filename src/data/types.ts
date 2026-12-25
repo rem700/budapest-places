@@ -4,6 +4,7 @@ type Base = {
   slug: string;
   name: string;
   district: string | null;
+  town?: string; // only for places just outside Budapest
   address: string | null;
   lat: number | null;
   lng: number | null;
@@ -34,3 +35,15 @@ export type Cafe = Base & {
   terrace: boolean | null;
   note?: Text;
 };
+export type Activity = 'arcade' | 'rage' | 'archery' | 'axes' | 'knives' | 'darts';
+export type CostUnit = 'visit' | 'person' | 'personHour' | 'hour' | 'laneHour' | 'package' | 'token';
+export type Fun = Base & {
+  activities: Activity[];
+  cost: { amount: number; per: CostUnit; from: boolean } | null; // final price, from: there are dearer options
+  minAge: number | null;
+  booking: boolean | null; // has to be booked in advance
+  hours?: Text;
+  short: Text;
+  details?: Text;
+};
+export type AnyPlace = Studio | Cafe | Fun;

@@ -4,7 +4,7 @@ import { useSearchParams } from 'next/navigation';
 import { Fragment, Suspense, useMemo, useRef, useState } from 'react';
 import { currentPosition, distanceKm, formatDistance, type Point } from '@/lib/geo';
 import type { Lang } from '@/lib/i18n';
-import type { MapPlace } from '@/lib/nearest';
+import type { MapPlace, PlaceKind } from '@/lib/nearest';
 import { NearList } from './NearList';
 import { centre, stations } from './stations';
 import type { MapTexts } from './texts';
@@ -35,7 +35,7 @@ function View({ places, texts: d, lang, opened }: Props & { opened?: MapPlace })
   const [problem, setProblem] = useState('');
   const [locating, setLocating] = useState(false);
   const lastSearch = useRef(0);
-  const [visible, setVisible] = useState({ studio: true, cafe: true });
+  const [visible, setVisible] = useState({ studio: true, cafe: true, fun: true });
   const [showAll, setShowAll] = useState(false);
 
   const sorted = useMemo(
@@ -100,7 +100,7 @@ function View({ places, texts: d, lang, opened }: Props & { opened?: MapPlace })
       if (search === lastSearch.current) setLocating(false);
     }
   };
-  const toggleKind = (kind: MapPlace['kind']) => {
+  const toggleKind = (kind: PlaceKind) => {
     setVisible((v) => ({ ...v, [kind]: !v[kind] }));
     setSelected(null);
   };
@@ -152,6 +152,9 @@ function View({ places, texts: d, lang, opened }: Props & { opened?: MapPlace })
           </button>
           <button className="chip ca" aria-pressed={visible.cafe} onClick={() => toggleKind('cafe')}>
             {d.coffee}
+          </button>
+          <button className="chip fu" aria-pressed={visible.fun} onClick={() => toggleKind('fun')}>
+            {d.fun}
           </button>
         </div>
         <div className="canvas">

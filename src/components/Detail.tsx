@@ -1,20 +1,22 @@
 import { Header } from '@/components/Header';
 import { PlaceMap } from '@/components/map/PlaceMap';
 import { PageLink } from '@/components/PageLink';
-import type { Cafe, Studio } from '@/data/types';
+import type { AnyPlace } from '@/data/types';
 import { formatDistance } from '@/lib/geo';
 import type { Dict, Lang } from '@/lib/i18n';
 import { nearest } from '@/lib/nearest';
 import { districtLabel, mapPlaces, routeUrl } from '@/lib/places';
+import { kindOf, type Section } from '@/lib/sections';
 import { Plate } from './Plate';
 
-type Section = 'studios' | 'coffee';
-type Place = { p: Studio | Cafe; d: Dict; lang: Lang; section: Section };
+const WALKABLE_KM = 4;
+const bands = { studios: 'band-soft', coffee: 'band-leaf', fun: 'band-rose' };
+type Place = { p: AnyPlace; d: Dict; lang: Lang; section: Section };
 
 /** The coloured top of a place page: name, address and what the visitor came for (`children`). */
 export function Top({ p, d, lang, section, children }: Place & { children: React.ReactNode }) {
   return (
-    <div className={section === 'studios' ? 'band-soft' : 'band-leaf'}>
+    <div className={bands[section]}>
       <Header lang={lang} path={`${section}/${p.slug}/`} active={section} />
       <div className="wrap place-top">
         <PageLink className="back" href={`/${lang}/${section}/`}>
@@ -22,7 +24,7 @@ export function Top({ p, d, lang, section, children }: Place & { children: React
         </PageLink>
         <h1>{p.name}</h1>
         <div className="place-key">
-          <Plate top={districtLabel(p.district, d)} name={p.address ?? d.unknown} />
+          <Plate top={districtLabel(p, d)} name={p.address ?? d.unknown} />
           {children}
         </div>
       </div>
@@ -38,7 +40,7 @@ export function Buttons({ p, d, lang, section }: Place) {
         </a>
       )}
       {p.address && (
-        <a className={p.website ? 'btn' : 'btn dark'} href={routeUrl(p.name, p.address)} target="_blank" rel="noopener">
+        <a className={p.website ? 'btn' : 'btn dark'} href={routeUrl(p)} target="_blank" rel="noopener">
           {d.route}
         </a>
       )}
@@ -55,19 +57,20 @@ export function Buttons({ p, d, lang, section }: Place) {
     </div>
   );
 }
-/** Coffee next to a studio, studios next to a coffee shop. */
+/** Studios next to a coffee shop, coffee next to everything else. */
 export function Neighbours({ p, d, lang, section }: Place) {
   if (p.lat === null || p.lng === null) return null;
   const at = [p.lat, p.lng] as [number, number];
-  const other = section === 'studios' ? 'cafe' : 'studio';
-  const list = nearest(mapPlaces(d, lang), at, other, 3);
+  const other = section === 'coffee' ? 'studio' : 'cafe';
+  const list = nearest(mapPlaces(d, lang), at, other, 3).filter((n) => n.km < WALKABLE_KM);
+  if (list.length === 0) return null;
   return (
     <section className="around">
       <PlaceMap
-        kind={section === 'studios' ? 'studio' : 'cafe'}
+        kind={kindOf[section]}
         name={p.name}
         at={at}
-        near={list.map((n) => ({ key: n.key, name: n.name, at: n.at }))}
+        near={list.map((n) => ({ key: n.key, kind: n.kind, name: n.name, at: n.at }))}
         fail={d.mapFail}
       />
       <div className={other === 'cafe' ? 'band-g' : 'band-y'}>

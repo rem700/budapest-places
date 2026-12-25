@@ -3,11 +3,12 @@ import { NearStation } from '@/components/home/NearStation';
 import { PageLink } from '@/components/PageLink';
 import { Picture } from '@/components/Picture';
 import { cafes } from '@/data/cafes';
+import { fun } from '@/data/fun';
 import { studios } from '@/data/studios';
 import { districtNames, districtOrder } from '@/lib/districts';
 import { dict, type Lang, pick } from '@/lib/i18n';
 import { meta } from '@/lib/meta';
-import { mapPlaces, studioRows } from '@/lib/places';
+import { funFilters, mapPlaces, studioRows } from '@/lib/places';
 import { ft } from '@/lib/price';
 import { site } from '@/lib/site';
 
@@ -38,8 +39,9 @@ export default async function Home({ params }: P) {
       district,
       studioCount: studios.filter((s) => s.district === district).length,
       cafeCount: cafes.filter((c) => c.district === district).length,
+      funCount: fun.filter((f) => f.district === district).length,
     }))
-    .filter((x) => x.studioCount + x.cafeCount > 0);
+    .filter((x) => x.studioCount + x.cafeCount + x.funCount > 0);
 
   return (
     <main id="main" className="home">
@@ -56,6 +58,9 @@ export default async function Home({ params }: P) {
               <PageLink className="btn leaf" href={`/${lang}/coffee/`}>
                 {d.allCoffee}
               </PageLink>
+              <PageLink className="btn rose" href={`/${lang}/fun/`}>
+                {d.allFun}
+              </PageLink>
             </div>
           </div>
         </div>
@@ -69,7 +74,11 @@ export default async function Home({ params }: P) {
           <h2>{d.nearTitle}</h2>
           <p>{d.nearText}</p>
         </div>
-        <NearStation places={mapPlaces(d, lang)} texts={pick(d, 'pick', 'studios', 'coffee', 'm', 'km')} lang={lang} />
+        <NearStation
+          places={mapPlaces(d, lang)}
+          texts={pick(d, 'pick', 'studios', 'coffee', 'fun', 'm', 'km')}
+          lang={lang}
+        />
         <PageLink className="btn" href={`/${lang}/map/`}>
           {d.openMap}
         </PageLink>
@@ -124,6 +133,29 @@ export default async function Home({ params }: P) {
         </div>
       </section>
 
+      <section className="wrap games">
+        <div>
+          <h2>{d.gamesTitle}</h2>
+          <p>{d.funIntro}</p>
+          <ul>
+            {funFilters.map((f) => (
+              <li key={f.key}>
+                <PageLink href={`/${lang}/fun/?f=${f.key}`}>
+                  <b>{d[f.label]}</b>
+                  <span>
+                    {fun
+                      .filter(f.test)
+                      .map((x) => x.name)
+                      .join(', ')}
+                  </span>
+                </PageLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <Picture name="darts" d={d} />
+      </section>
+
       <section className="areas">
         <Picture name="river" d={d} className="areas-photo" />
         <div className="wrap">
@@ -142,6 +174,11 @@ export default async function Home({ params }: P) {
                 {x.cafeCount > 0 && (
                   <PageLink className="tag g" href={`/${lang}/coffee/?d=${x.district}`}>
                     {d.nCafes}: {x.cafeCount}
+                  </PageLink>
+                )}
+                {x.funCount > 0 && (
+                  <PageLink className="tag r" href={`/${lang}/fun/?d=${x.district}`}>
+                    {d.fun}: {x.funCount}
                   </PageLink>
                 )}
               </li>

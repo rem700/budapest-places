@@ -1,8 +1,10 @@
 import { districtOrder } from '@/lib/districts';
 import { langs } from '@/lib/i18n/langs';
 import { parseUrl } from '@/lib/url';
-import type { Cafe, Studio } from './types';
+import type { Activity, AnyPlace, CostUnit } from './types';
 
+export const activities: readonly Activity[] = ['arcade', 'rage', 'archery', 'axes', 'knives', 'darts'];
+export const costUnits: readonly CostUnit[] = ['visit', 'person', 'personHour', 'hour', 'laneHour', 'package', 'token'];
 export type Problem = { field: string; message: string };
 
 // Roughly the limits of Budapest. Catches swapped or mistyped coordinates.
@@ -15,7 +17,7 @@ const isPositive = (n: unknown) => Number.isInteger(n) && (n as number) > 0;
 const isNumberOrNull = (n: unknown) => n === null || Number.isFinite(n);
 
 /** The data is edited outside the code, so the compiler cannot vouch for it and every field is checked here. */
-export function problemsOf(p: Studio | Cafe): Problem[] {
+export function problemsOf(p: AnyPlace): Problem[] {
   const problems: Problem[] = [];
   const report = (field: string, message: string) => problems.push({ field, message });
   const checkText = (field: string, text: unknown, optional = true) => {
@@ -31,6 +33,8 @@ export function problemsOf(p: Studio | Cafe): Problem[] {
   if (!isText(p.name)) report('name', 'no name');
   if (p.district !== null && !districtOrder.includes(p.district))
     report('district', `unknown district "${p.district}"`);
+  if (p.town !== undefined && (!isText(p.town) || p.district !== null))
+    report('town', 'a town must be a text and excludes a district');
   if (p.address !== null && !isText(p.address)) report('address', 'address must be a text or null');
   if (!isNumberOrNull(p.lat) || !isNumberOrNull(p.lng)) report('point', 'coordinates must be numbers or null');
   else if ((p.lat === null) !== (p.lng === null)) report('point', 'only one coordinate is set');
@@ -69,6 +73,20 @@ export function problemsOf(p: Studio | Cafe): Problem[] {
     }
     if (p.rates && !p.rates.some((r) => r.day === p.price?.amount))
       report('rates', 'the main price is missing from the rates');
+  } else if ('activities' in p) {
+    if (!Array.isArray(p.activities) || p.activities.length === 0 || !p.activities.every((a) => activities.includes(a)))
+      report('activities', 'choose at least one known activity');
+    else if (new Set(p.activities).size !== p.activities.length) report('activities', 'an activity is listed twice');
+    if (p.cost !== null) {
+      if (!isPositive(p.cost.amount)) report('cost', 'price must be a positive whole number');
+      if (!costUnits.includes(p.cost.per)) report('cost', `unknown price unit "${p.cost.per}"`);
+      if (typeof p.cost.from !== 'boolean') report('cost', '"from" must be true or false');
+    }
+    if (p.minAge !== null && !isPositive(p.minAge)) report('minAge', 'age must be a positive whole number');
+    if (!isYesNoUnknown(p.booking)) report('booking', '"booking" must be true, false or null');
+    checkText('hours', p.hours);
+    checkText('short', p.short, false);
+    checkText('details', p.details);
   } else {
     if (typeof p.ownRoast !== 'boolean') report('ownRoast', '"ownRoast" must be true or false');
     if (!Array.isArray(p.brew) || !p.brew.every(isText)) report('brew', 'brew methods must be a list of texts');
@@ -82,7 +100,7 @@ export function problemsOf(p: Studio | Cafe): Problem[] {
   return problems;
 }
 /** Lists what is wrong with the places. An empty list means the data is fine. */
-export function findProblems(places: readonly (Studio | Cafe)[]): string[] {
+export function findProblems(places: readonly AnyPlace[]): string[] {
   const seen = new Set<string>();
   return places.flatMap((p) => {
     const problems = problemsOf(p).map((x) => x.message);
@@ -91,7 +109,7 @@ export function findProblems(places: readonly (Studio | Cafe)[]): string[] {
     return problems.map((text) => `${p.slug || p.name}: ${text}`);
   });
 }
-export function assertValid<T extends Studio | Cafe>(places: readonly T[]): readonly T[] {
+export function assertValid<T extends AnyPlace>(places: readonly T[]): readonly T[] {
   const problems = findProblems(places);
   if (problems.length > 0) throw new Error(`Problems in the place data:\n- ${problems.join('\n- ')}`);
   return places;

@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cafes } from '@/data/cafes';
+import { fun } from '@/data/fun';
 import { studios } from '@/data/studios';
 import { problemsOf } from '@/data/validate';
 import { applyChange, commitMessage, ConflictError, type Place } from './catalogues';
@@ -22,7 +23,7 @@ describe('form helpers', () => {
     expect(districtFromPostcode('2040')).toBeNull();
   });
   it('do not change places that are already saved', () => {
-    for (const p of [...studios, ...cafes]) expect(JSON.stringify(tidy(p))).toBe(JSON.stringify(p));
+    for (const p of [...studios, ...cafes, ...fun]) expect(JSON.stringify(tidy(p))).toBe(JSON.stringify(p));
   });
   it('turn empty fields into unknown', () => {
     const cafe = newPlace('cafe', '2026-12-23');

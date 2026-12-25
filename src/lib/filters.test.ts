@@ -25,6 +25,10 @@ describe('filtering and sorting', () => {
   ];
   const names = (r: { name: string }[]) => r.map((x) => x.name).join('');
 
+  it('can accept any of the chosen filters', () => {
+    expect(names(applyFilters(rows, { ...noFilters, on: ['pets', 'hour'] }, true))).toBe('bc');
+    expect(names(applyFilters(rows, noFilters, true))).toBe('abc');
+  });
   it('needs every chosen filter to match', () => {
     expect(names(applyFilters(rows, { ...noFilters, on: ['light', 'pets'] }))).toBe('bc');
     expect(names(applyFilters(rows, { ...noFilters, on: ['light', 'pets'], district: 'XI' }))).toBe('c');

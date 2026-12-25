@@ -1,17 +1,18 @@
 'use client';
 import { useMemo, useRef } from 'react';
 import type { Point } from '@/lib/geo';
+import type { PlaceKind } from '@/lib/nearest';
 import { type Marker, useLeafletMap } from './useLeafletMap';
 
 type Props = {
-  kind: 'studio' | 'cafe';
+  kind: PlaceKind;
   name: string;
   at: Point;
-  near: { key: string; name: string; at: Point }[];
+  near: { key: string; kind: PlaceKind; name: string; at: Point }[];
   fail: string;
 };
 
-/** A small map on the page of a place: the place itself and its neighbours of the other kind. */
+/** A small map on the page of a place: the place itself and its neighbours. */
 export function PlaceMap({ kind, name, at, near, fail }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const markers = useMemo<Marker[]>(
@@ -19,7 +20,6 @@ export function PlaceMap({ kind, name, at, near, fail }: Props) {
       { key: 'place', kind, name, at, label: '', selected: true },
       ...near.map((n, i) => ({
         ...n,
-        kind: kind === 'studio' ? ('cafe' as const) : ('studio' as const),
         label: String(i + 1),
         selected: false,
       })),

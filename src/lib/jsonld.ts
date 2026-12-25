@@ -1,22 +1,23 @@
-import type { Cafe, Studio } from '@/data/types';
+import type { AnyPlace } from '@/data/types';
 import type { Lang } from './i18n';
+import type { Section } from './sections';
 import { absoluteUrl } from './site';
 
-type Kind = 'studios' | 'coffee';
+const types = { studios: 'LocalBusiness', coffee: 'CafeOrCoffeeShop', fun: 'EntertainmentBusiness' };
 
 /** schema.org description of a place. Unknown facts are left out. */
-export function placeJsonLd(place: Studio | Cafe, kind: Kind, lang: Lang) {
+export function placeJsonLd(place: AnyPlace, section: Section, lang: Lang) {
   return {
     '@context': 'https://schema.org',
-    '@type': kind === 'coffee' ? 'CafeOrCoffeeShop' : 'LocalBusiness',
+    '@type': types[section],
     name: place.name,
-    url: place.website ?? absoluteUrl(lang, `${kind}/${place.slug}/`),
+    url: place.website ?? absoluteUrl(lang, `${section}/${place.slug}/`),
     ...(place.phone && { telephone: place.phone }),
     ...(place.address && {
       address: {
         '@type': 'PostalAddress',
         streetAddress: place.address,
-        addressLocality: 'Budapest',
+        addressLocality: place.town ?? 'Budapest',
         addressCountry: 'HU',
       },
     }),

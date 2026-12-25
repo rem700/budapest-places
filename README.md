@@ -1,6 +1,6 @@
 # Budaspots
 
-A catalogue of photo studios and specialty coffee shops in Budapest that answers the questions people usually have to call about: the price with VAT, the minimum booking, whose beans they brew, whether you can bring a dog.
+A catalogue of photo studios, specialty coffee shops and things to do in Budapest that answers the questions people usually have to call about: the price with VAT, the minimum booking, whose beans they brew, whether you can bring a dog.
 
 > **Status: in development, not launched yet.** Some details are still being confirmed with the owners. Unknown facts are shown as "to be confirmed".
 
@@ -8,7 +8,7 @@ A catalogue of photo studios and specialty coffee shops in Budapest that answers
 
 ## Features
 
-- **Two catalogues**: 27 photo studios and 106 coffee shops, each with its own filters. The filters live in the address, so a filtered list can be shared as a link.
+- **Three catalogues**: 27 photo studios, 106 coffee shops and 15 places for fun (arcades, rage rooms, archery, axe and knife throwing, darts), each with its own filters. The filters live in the address, so a filtered list can be shared as a link.
 - **Comparable prices.** Studios that list prices without VAT get the 27% added, so every price reads the same way.
 - **What is nearby.** A map with the nearest places, sorted by distance from your location, a station or any point you click.
 - **A page for each place** with the data source, the date it was checked and whether we have been there.
@@ -63,24 +63,25 @@ To publish by hand, run the build and upload the contents of `out/` to the root 
 
 ## Where things are
 
-| Path                                           | Contents                                                   |
-| ---------------------------------------------- | ---------------------------------------------------------- |
-| `src/data/studios.json`, `src/data/cafes.json` | The places. Facts are stored once for all languages        |
-| `src/data/types.ts`                            | Which fields a place has                                   |
-| `src/data/validate.ts`                         | Checks of the place data                                   |
-| `src/admin/`                                   | The admin page                                             |
-| `src/lib/i18n/`                                | Interface texts, one file per language                     |
-| `src/lib/places.ts`                            | Filters and ready-made rows for the catalogues and the map |
-| `src/lib/site.ts`                              | Site name and contact email                                |
-| `src/components/catalog/`                      | Catalogues and filters                                     |
-| `src/components/map/`                          | The map and the list of nearest places                     |
-| `src/app/globals.css`                          | Styles                                                     |
+| Path                      | Contents                                                   |
+| ------------------------- | ---------------------------------------------------------- |
+| `src/data/*.json`         | The places. Facts are stored once for all languages        |
+| `src/data/types.ts`       | Which fields a place has                                   |
+| `src/data/validate.ts`    | Checks of the place data                                   |
+| `src/admin/`              | The admin page                                             |
+| `src/lib/i18n/`           | Interface texts, one file per language                     |
+| `src/lib/places.ts`       | Filters and ready-made rows for the catalogues and the map |
+| `src/lib/sections.ts`     | The list of catalogues                                     |
+| `src/lib/site.ts`         | Site name and contact email                                |
+| `src/components/catalog/` | Catalogues and filters                                     |
+| `src/components/map/`     | The map and the list of nearest places                     |
+| `src/app/globals.css`     | Styles                                                     |
 
 ## Adding places
 
 Open `/admin/` on the site or at `http://localhost:3000/admin/`. The page asks for a GitHub key and shows how to make one: a fine-grained token for this repository only, with "Contents: Read and write". The key stays in your browser.
 
-Every save is a commit in `main` that changes `studios.json` or `cafes.json`. The site shows it after the next upload, which is automatic once [publishing](#publishing) is set up. The repository that the page writes to is set in `src/lib/site.ts`.
+Every save is a commit in `main` that changes one of the files in `src/data`. The site shows it after the next upload, which is automatic once [publishing](#publishing) is set up. The repository that the page writes to is set in `src/lib/site.ts`.
 
 You can also edit the JSON files by hand. Use `null` for anything you do not know.
 
@@ -94,7 +95,7 @@ Pages prepare the rows on the server and pass them to the interactive parts, so 
 
 ## Data and privacy
 
-- Facts come from the studios' own websites and from coffee guides. Every page links to its source.
+- Facts come from the places' own websites and from guides. Every page links to its source.
 - Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
 - The visitor's location is used only in the browser to sort places. It is not stored or sent to us. Map tiles are loaded from OpenStreetMap servers.
 

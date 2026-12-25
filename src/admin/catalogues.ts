@@ -1,19 +1,28 @@
-import type { Cafe, Studio } from '@/data/types';
+import type { AnyPlace, Cafe, Fun, Studio } from '@/data/types';
+import type { PlaceKind } from '@/lib/nearest';
 import { GitHubError, readList, writeJson } from './github';
 
-export type Kind = 'studio' | 'cafe';
-export type Place = Studio | Cafe;
+export type Kind = PlaceKind;
+export type Place = AnyPlace;
 export type Places = Record<Kind, Place[]>;
 /** `before` is the place as it was opened, `after` is what to save. No `before` means a new place, no `after` a removal. */
 export type Change = { kind: Kind; before?: Place; after?: Place };
 
-const files: Record<Kind, string> = { studio: 'src/data/studios.json', cafe: 'src/data/cafes.json' };
+const files: Record<Kind, string> = {
+  studio: 'src/data/studios.json',
+  cafe: 'src/data/cafes.json',
+  fun: 'src/data/fun.json',
+};
 
 export class ConflictError extends Error {}
 
 export async function loadPlaces(token: string): Promise<Places> {
-  const [studio, cafe] = await Promise.all([readList<Studio>(token, files.studio), readList<Cafe>(token, files.cafe)]);
-  return { studio: studio.data, cafe: cafe.data };
+  const [studio, cafe, fun] = await Promise.all([
+    readList<Studio>(token, files.studio),
+    readList<Cafe>(token, files.cafe),
+    readList<Fun>(token, files.fun),
+  ]);
+  return { studio: studio.data, cafe: cafe.data, fun: fun.data };
 }
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);

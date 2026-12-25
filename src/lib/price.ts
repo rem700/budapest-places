@@ -1,4 +1,4 @@
-import type { Studio } from '@/data/types';
+import type { CostUnit, Fun, Studio } from '@/data/types';
 import type { Dict, Lang } from './i18n';
 
 const VAT = 1.27;
@@ -26,4 +26,20 @@ export function priceLabel(s: Pick<Studio, 'price' | 'minHours'>, d: Dict, lang:
   if (s.price.per === 'session30') return { big: `${d.from} ${ft(final, lang)}`, note: d.session };
   const vat = { net: d.withVat, gross: d.final, unknown: d.vatUnknown }[s.price.vat];
   return { big: ft(final, lang), note: [vat, minimumText(s.minHours, d)].filter(Boolean).join(', ') };
+}
+
+const units = {
+  visit: 'perVisit',
+  person: 'perPerson',
+  personHour: 'perPersonHour',
+  hour: 'perHour',
+  laneHour: 'perLane',
+  package: 'perPackage',
+  token: 'perToken',
+} as const satisfies Record<CostUnit, keyof Dict>;
+/** Entertainment venues charge for different things, so the unit is always named. */
+export function costLabel({ cost }: Pick<Fun, 'cost'>, d: Dict, lang: Lang) {
+  if (!cost) return { big: d.unknown, note: '' };
+  const amount = ft(cost.amount, lang);
+  return { big: cost.from ? `${d.from} ${amount}` : amount, note: d[units[cost.per]] };
 }

@@ -1,5 +1,5 @@
-/* Yellow is the tram line of the studios, green is Liberty Bridge and coffee.
-   Studios are square, coffee is round: buttons, pins and pictures keep to it. */
+/* Yellow is the tram line of the studios, green is Liberty Bridge and coffee, red is the dartboard and fun.
+   Studios are square, coffee is round, fun is a drop: buttons, pins and pictures keep to it. */
 :root {
   --ink: #12181a;
   --muted: #47524f;
@@ -10,6 +10,9 @@
   --yellow-soft: #fff5d6;
   --green: #0b4a39;
   --green-soft: #e6f0ea;
+  --red: #b92c46;
+  --red-soft: #fbecee;
+  --drop: 22px 22px 22px 4px;
   --sky: #e6f0fa;
   --blue: #1b4fd6;
   --cond: 'Sofia Sans Variable', system-ui, sans-serif;
@@ -106,6 +109,11 @@ picture {
   background: var(--green);
   color: #fff;
 }
+.band-r {
+  background: var(--red);
+  color: #fff;
+}
+.band-r :focus-visible,
 .band-g :focus-visible {
   outline-color: var(--yellow);
 }
@@ -127,6 +135,9 @@ picture {
 }
 .band-leaf {
   background: var(--green-soft);
+}
+.band-rose {
+  background: var(--red-soft);
 }
 
 /* Header */
@@ -218,6 +229,15 @@ picture {
   background: #fff;
   color: var(--green);
 }
+.btn.rose {
+  border-radius: var(--drop);
+  background: var(--red);
+  color: #fff;
+}
+.btn.rose:hover {
+  background: #fff;
+  color: var(--red);
+}
 .btn.blue {
   background: var(--blue);
   color: #fff;
@@ -265,6 +285,19 @@ picture {
   background: var(--green);
   color: #fff;
 }
+.red .chip,
+.chip.fu {
+  border-radius: var(--drop);
+  background: var(--red-soft);
+}
+.red .chip:hover {
+  background: #f3c9d0;
+}
+.red .chip[aria-pressed='true'],
+.chip.fu[aria-pressed='true'] {
+  background: var(--red);
+  color: #fff;
+}
 .chip.st[aria-pressed='true'] {
   background: var(--yellow);
   color: var(--ink);
@@ -310,6 +343,12 @@ picture {
 .green .sel select {
   background: var(--green-soft);
 }
+.red .sel select {
+  background: var(--red-soft);
+}
+.red .plate {
+  background: #f6d9de;
+}
 .pin {
   display: grid;
   flex: none;
@@ -328,6 +367,12 @@ picture {
   border-color: #fff;
   border-radius: 50%;
   background: var(--green);
+  color: #fff;
+}
+.pin.fun {
+  border-color: #fff;
+  border-radius: 50% 50% 50% 3px;
+  background: var(--red);
   color: #fff;
 }
 .pin.dot {
@@ -405,7 +450,7 @@ picture {
 }
 .station-lists {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin-block: 8px 20px;
 }
@@ -574,6 +619,55 @@ picture {
   font: 600 20px / 1.2 var(--cond);
 }
 
+/* Home: fun */
+.games {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: clamp(24px, 4vw, 64px);
+  padding-block: var(--gap);
+}
+.games p {
+  max-width: 56ch;
+  margin-top: 12px;
+}
+.games ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 24px;
+}
+.games a {
+  display: block;
+  height: 100%;
+  padding: 16px 18px 18px;
+  border-radius: var(--drop);
+  background: var(--red-soft);
+  text-decoration: none;
+  transition: background-color 0.18s;
+}
+.games a:hover {
+  background: #f6d9de;
+}
+.games b {
+  display: block;
+  margin-bottom: 3px;
+  font: 600 20px / 1.2 var(--cond);
+  letter-spacing: -0.02em;
+}
+.games a span {
+  display: block;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.games picture {
+  position: relative;
+  border-radius: var(--drop);
+}
+.games img {
+  position: absolute;
+  inset: 0;
+}
+
 /* Home: districts */
 .areas {
   background: none;
@@ -644,6 +738,12 @@ picture {
   color: #fff;
 }
 
+.tag.r {
+  border-radius: 14px 14px 14px 3px;
+  background: var(--red);
+  color: #fff;
+}
+
 /* Home: how we know */
 .how {
   display: grid;
@@ -704,6 +804,9 @@ picture {
   width: 74%;
   margin: 0 0 0 auto;
   border-radius: 50%;
+}
+.band-rose .list-head picture {
+  border-radius: 40px 40px 40px 6px;
 }
 .pad {
   padding-block: clamp(24px, 2.6vw, 36px) var(--gap);
@@ -1186,10 +1289,13 @@ tbody td {
   .prices,
   .around,
   .how,
+  .games,
+  .station-lists,
   .nearpage {
     grid-template-columns: 1fr;
   }
   .prices-photo,
+  .games picture,
   .how picture {
     height: 58vw;
     min-height: 0;
@@ -1224,7 +1330,7 @@ tbody td {
   .nav {
     order: 3;
     flex-basis: 100%;
-    gap: 0 22px;
+    gap: 0 clamp(10px, 4.4vw, 22px);
   }
   .hero-photo img {
     object-position: 60% 80%;
@@ -1232,7 +1338,7 @@ tbody td {
   .stops {
     grid-template-columns: 1fr 1fr;
   }
-  .station-lists,
+  .games ul,
   .guests,
   .foot-top,
   .place-key {
@@ -1305,6 +1411,15 @@ tbody td {
   }
 }
 
+@media (max-width: 350px) {
+  .nav {
+    gap: 0 10px;
+  }
+  .nav a {
+    font-size: 15px;
+  }
+}
+
 /* Motion. Everything is in place without it */
 @keyframes rise {
   from {
@@ -1347,6 +1462,7 @@ tbody td {
   .prices-body > p,
   .roasters li,
   .guests li,
+  .games li,
   .areas li,
   .how-text p {
     animation: rise linear both;

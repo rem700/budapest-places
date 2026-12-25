@@ -11,7 +11,7 @@ type Props = {
   kind: Kind;
   place: Place;
   errors: Record<string, string | undefined>;
-  onChange: (change: Partial<Pick<Place, 'address' | 'district' | 'lat' | 'lng'>>) => void;
+  onChange: (change: Partial<Pick<Place, 'address' | 'district' | 'town' | 'lat' | 'lng'>>) => void;
 };
 const districtOptions = [
   ['', 'Неизвестен'] as const,
@@ -20,7 +20,7 @@ const districtOptions = [
 const round = (n: number) => Number(n.toFixed(5));
 
 export function PointField({ kind, place, errors, onChange }: Props) {
-  const { address, district, lat, lng, name } = place;
+  const { address, district, town, lat, lng, name } = place;
   const [status, setStatus] = useState('');
   const [searching, setSearching] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -75,6 +75,13 @@ export function PointField({ kind, place, errors, onChange }: Props) {
           value={district ?? ''}
           options={districtOptions}
           onChange={(v) => onChange({ district: v || null })}
+        />
+        <Input
+          label="Город, если не Будапешт"
+          hint="Для мест сразу за городом, например: Budaörs"
+          error={errors.town}
+          value={town ?? ''}
+          onChange={(v) => onChange({ town: v })}
         />
       </div>
       <div className="line">

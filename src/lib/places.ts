@@ -1,11 +1,13 @@
 import { cafes } from '@/data/cafes';
+import { fun } from '@/data/fun';
 import { studios } from '@/data/studios';
-import type { Cafe, Studio } from '@/data/types';
+import type { AnyPlace, Cafe, Fun, Studio } from '@/data/types';
 import { isBuda } from './districts';
 import type { Point } from './geo';
 import type { Dict, Lang } from './i18n';
 import type { MapPlace } from './nearest';
-import { hourly, priceLabel } from './price';
+import { costLabel, hourly, priceLabel } from './price';
+import { kindOf, type Section } from './sections';
 
 // Turns the raw data into ready-made rows for one language.
 // Pages pass these rows to the interactive parts, so browsers never load the full data set.
@@ -25,6 +27,14 @@ export const cafeFilters: readonly Filter<Cafe>[] = [
   { key: 'wifi', label: 'fWifi', test: (c) => c.wifi === true },
   { key: 'dogs', label: 'fDogs', test: (c) => c.dogs === true },
   { key: 'buda', label: 'fBuda', test: (c) => isBuda(c.district) },
+];
+export const funFilters: readonly Filter<Fun>[] = [
+  { key: 'arcade', label: 'aArcade', test: (f) => f.activities.includes('arcade') },
+  { key: 'rage', label: 'aRage', test: (f) => f.activities.includes('rage') },
+  { key: 'archery', label: 'aArchery', test: (f) => f.activities.includes('archery') },
+  { key: 'axes', label: 'aAxes', test: (f) => f.activities.includes('axes') },
+  { key: 'knives', label: 'aKnives', test: (f) => f.activities.includes('knives') },
+  { key: 'darts', label: 'aDarts', test: (f) => f.activities.includes('darts') },
 ];
 const matching = <T>(filters: readonly Filter<T>[], place: T) => filters.filter((f) => f.test(place)).map((f) => f.key);
 export const filterLabels = <T>(filters: readonly Filter<T>[], d: Dict) =>
@@ -50,10 +60,14 @@ function extras(c: Cafe, d: Dict, lang: Lang) {
   ];
   return known.filter(Boolean).join(', ');
 }
-export const districtLabel = (district: string | null, d: Dict) => (district ? `${district}. ker.` : d.address);
+type Address = Pick<AnyPlace, 'district' | 'town' | 'address'>;
+export const districtLabel = ({ district, town }: Omit<Address, 'address'>, d: Dict) =>
+  town ?? (district ? `${district}. ker.` : d.address);
+const fullAddress = (p: Address, d: Dict) => `${districtLabel(p, d)}, ${p.address ?? d.unknown}`;
 
-export const routeUrl = (name: string, address: string) =>
-  'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(`${name}, ${address}, Budapest`);
+export const routeUrl = ({ name, address, town = 'Budapest' }: Pick<AnyPlace, 'name' | 'address' | 'town'>) =>
+  'https://www.google.com/maps/dir/?api=1&destination=' +
+  encodeURIComponent([name, address, town].filter(Boolean).join(', '));
 
 export function studioRows(d: Dict, lang: Lang) {
   return studios.map((s) => {
@@ -62,7 +76,7 @@ export function studioRows(d: Dict, lang: Lang) {
       href: `/${lang}/studios/${s.slug}/`,
       name: s.name,
       district: s.district,
-      districtLabel: districtLabel(s.district, d),
+      districtLabel: districtLabel(s, d),
       address: s.address ?? d.unknown,
       summary: s.short[lang],
       price: price.big,
@@ -81,7 +95,7 @@ export function cafeRows(d: Dict, lang: Lang) {
     href: `/${lang}/coffee/${c.slug}/`,
     name: c.name,
     district: c.district,
-    address: `${districtLabel(c.district, d)}, ${c.address ?? d.unknown}`,
+    address: fullAddress(c, d),
     beans: c.beans?.[lang] ?? '',
     brew: brewText(c, lang),
     extra: extras(c, d, lang) || c.note?.[lang] || '',
@@ -91,13 +105,40 @@ export function cafeRows(d: Dict, lang: Lang) {
 }
 export type CafeRow = ReturnType<typeof cafeRows>[number];
 
+/** "Archery, knife throwing" */
+export const activityText = (f: Fun, d: Dict) =>
+  funFilters
+    .filter((x) => x.test(f))
+    .map((x, i) => (i === 0 ? d[x.label] : d[x.label].toLowerCase()))
+    .join(', ');
+
+export function funRows(d: Dict, lang: Lang) {
+  return fun.map((f) => {
+    const cost = costLabel(f, d, lang);
+    return {
+      href: `/${lang}/fun/${f.slug}/`,
+      name: f.name,
+      district: f.district,
+      districtLabel: districtLabel(f, d),
+      address: f.address ?? d.unknown,
+      summary: f.short[lang],
+      price: cost.big,
+      priceNote: cost.note,
+      tags: matching(funFilters, f),
+      has: funFilters.filter((x) => x.test(f)).map((x) => d[x.label]),
+    };
+  });
+}
+export type FunRow = ReturnType<typeof funRows>[number];
+
 export function mapPlaces(d: Dict, lang: Lang): MapPlace[] {
-  const common = (p: Studio | Cafe, section: 'studios' | 'coffee') => ({
+  const common = (p: AnyPlace, section: Section) => ({
     key: `${section}/${p.slug}`,
+    kind: kindOf[section],
     name: p.name,
     href: `/${lang}/${section}/${p.slug}/`,
-    address: `${districtLabel(p.district, d)}, ${p.address ?? d.unknown}`,
-    route: routeUrl(p.name, p.address ?? ''),
+    address: fullAddress(p, d),
+    route: routeUrl(p),
     at: p.lat !== null && p.lng !== null ? ([p.lat, p.lng] satisfies Point) : null,
   });
   return [
@@ -105,14 +146,16 @@ export function mapPlaces(d: Dict, lang: Lang): MapPlace[] {
       const price = priceLabel(s, d, lang);
       return {
         ...common(s, 'studios'),
-        kind: 'studio' as const,
         info: [price.big, price.note].filter(Boolean).join(' '),
       };
     }),
     ...cafes.map((c) => ({
       ...common(c, 'coffee'),
-      kind: 'cafe' as const,
       info: c.beans?.[lang] || brewText(c, lang) || c.address || d.unknown,
+    })),
+    ...fun.map((f) => ({
+      ...common(f, 'fun'),
+      info: activityText(f, d),
     })),
   ];
 }

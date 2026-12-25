@@ -17,6 +17,8 @@ type Change = (next: (current: Filters) => Filters) => void;
 type ViewProps<T extends Row> = CatalogProps<T> & {
   listClass: string;
   renderRow: (row: T) => ReactNode;
+  /** Show rows that match any of the chosen filters, not all of them */
+  any?: boolean;
   order?: (rows: T[], desc: boolean) => T[];
   /** Extra controls after the filters, such as sorting */
   controls?: (selected: Filters, change: Change) => ReactNode;
@@ -51,13 +53,14 @@ function CatalogView<T extends Row>({
   texts,
   listClass,
   renderRow,
+  any,
   order,
   controls,
   selected,
   change,
   onShowAll,
 }: ViewProps<T> & { selected: Filters; change: Change; onShowAll?: () => void }) {
-  const found = applyFilters(rows, selected);
+  const found = applyFilters(rows, selected, any);
   const shown = order ? order(found, selected.desc) : found;
   const visible = onShowAll ? shown.slice(0, FIRST) : shown;
   const districts = districtOrder.filter((x) => rows.some((r) => r.district === x));

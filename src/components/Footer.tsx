@@ -1,5 +1,6 @@
 import { PageLink } from '@/components/PageLink';
 import { dict, langs, type Lang } from '@/lib/i18n';
+import { sections } from '@/lib/sections';
 import { site } from '@/lib/site';
 
 export function Footer({ lang }: { lang: Lang }) {
@@ -12,7 +13,7 @@ export function Footer({ lang }: { lang: Lang }) {
             {site.name}
           </p>
           <div className="foot-links">
-            {(['studios', 'coffee', 'map'] as const).map((k) => (
+            {([...sections, 'map'] as const).map((k) => (
               <PageLink key={k} href={`/${lang}/${k}/`}>
                 {d[k]}
               </PageLink>

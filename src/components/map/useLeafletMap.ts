@@ -2,10 +2,11 @@ import 'leaflet/dist/leaflet.css';
 import type * as Leaflet from 'leaflet';
 import { type RefObject, useEffect, useEffectEvent, useRef, useState } from 'react';
 import type { Point } from '@/lib/geo';
+import type { PlaceKind } from '@/lib/nearest';
 
 export type Marker = {
   key: string;
-  kind: 'studio' | 'cafe';
+  kind: PlaceKind;
   name: string;
   at: Point;
   label: string;

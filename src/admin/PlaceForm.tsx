@@ -1,9 +1,10 @@
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
-import type { Cafe, Studio } from '@/data/types';
+import type { Cafe, Fun, Studio } from '@/data/types';
 import { problemsOf } from '@/data/validate';
 import { CafeFields } from './CafeFields';
 import type { Change, Kind, Place } from './catalogues';
 import { Check, ConfirmButton, Input } from './fields';
+import { FunFields } from './FunFields';
 import { hostLabel, newPlace, slugify, tidy } from './place';
 import { PointField } from './PointField';
 import { StudioFields } from './StudioFields';
@@ -18,6 +19,11 @@ const hints: Record<string, string> = {
   phone: 'Похоже на ошибку в номере.',
   sources: 'Каждая ссылка должна начинаться с https://',
   price: 'Целое число больше нуля.',
+  cost: 'Целое число больше нуля.',
+  activities: 'Отметьте хотя бы одно.',
+  minAge: 'Целое число больше нуля.',
+  hours: 'Заполните на всех трёх языках или оставьте пустым.',
+  town: 'Город пишут, только если район «Неизвестен».',
   minHours: 'Число больше нуля.',
   short: 'Заполните на всех трёх языках.',
   details: 'Заполните на всех трёх языках или оставьте пустым.',
@@ -27,6 +33,7 @@ const hints: Record<string, string> = {
   note: 'Заполните на всех трёх языках или оставьте пустым.',
   rates: 'Нужны название зала на трёх языках и обе цены. Одна из дневных цен должна совпадать с основной.',
 };
+const titles = { studio: 'Новая фотостудия', cafe: 'Новая кофейня', fun: 'Новое развлечение' };
 const localDate = () => new Intl.DateTimeFormat('sv-SE').format(new Date());
 
 type Props = {
@@ -61,8 +68,9 @@ export function PlaceForm({ kind, before, taken, saving, problem, onSave, onClos
     return () => window.removeEventListener('beforeunload', warn);
   }, [dirty]);
 
-  // The place always keeps the shape of its kind, so a partial change never mixes studios with cafes
-  const change = (part: Partial<Studio> | Partial<Cafe>) => setPlace((p) => ({ ...p, ...part }) as Place);
+  // The place always keeps the shape of its kind, so a partial change never mixes two kinds
+  const change = (part: Partial<Studio> | Partial<Cafe> | Partial<Fun>) =>
+    setPlace((p) => ({ ...p, ...part }) as Place);
   const rename = (name: string) => change({ name, ...(!before && !ownSlug && { slug: slugify(name) }) });
   const setSource = (index: number, part: Partial<Place['sources'][number]>) =>
     change({ sources: place.sources.map((s, i) => (i === index ? { ...s, ...part } : s)) });
@@ -83,7 +91,7 @@ export function PlaceForm({ kind, before, taken, saving, problem, onSave, onClos
 
   return (
     <form ref={form} className="editor" noValidate onSubmit={submit}>
-      <h1>{before ? before.name : kind === 'studio' ? 'Новая фотостудия' : 'Новая кофейня'}</h1>
+      <h1>{before ? before.name : titles[kind]}</h1>
       <section>
         <h2>Основное</h2>
         <div className="cols">
@@ -120,6 +128,8 @@ export function PlaceForm({ kind, before, taken, saving, problem, onSave, onClos
       <PointField kind={kind} place={place} errors={errors} onChange={change} />
       {'price' in place ? (
         <StudioFields studio={place} errors={errors} onChange={change} />
+      ) : 'activities' in place ? (
+        <FunFields fun={place} errors={errors} onChange={change} />
       ) : (
         <CafeFields cafe={place} errors={errors} onChange={change} />
       )}

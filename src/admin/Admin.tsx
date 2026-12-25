@@ -9,7 +9,9 @@ import { forgetToken, savedToken, saveToken } from './token';
 const kinds = [
   ['studio', 'Фотостудии'],
   ['cafe', 'Кофейни'],
+  ['fun', 'Развлечения'],
 ] as const satisfies [Kind, string][];
+const addLabels = { studio: 'Добавить фотостудию', cafe: 'Добавить кофейню', fun: 'Добавить развлечение' };
 
 function explain(error: unknown) {
   if (error instanceof ConflictError)
@@ -25,7 +27,8 @@ function explain(error: unknown) {
   return 'Нет связи с GitHub. Проверьте интернет и попробуйте ещё раз.';
 }
 function missing(p: Place) {
-  const gaps = [p.lat === null && 'нет точки', 'price' in p && !p.price && 'нет цены', !p.website && 'нет сайта'];
+  const noPrice = ('price' in p && !p.price) || ('cost' in p && !p.cost);
+  const gaps = [p.lat === null && 'нет точки', noPrice && 'нет цены', !p.website && 'нет сайта'];
   return gaps.filter(Boolean).join(', ');
 }
 
@@ -162,7 +165,7 @@ export default function Admin({ autoDeploy }: { autoDeploy: boolean }) {
           </button>
         ))}
         <button className="btn blue" onClick={() => open({ kind })}>
-          {kind === 'studio' ? 'Добавить фотостудию' : 'Добавить кофейню'}
+          {addLabels[kind]}
         </button>
       </div>
       <ul className="places">
@@ -170,7 +173,10 @@ export default function Admin({ autoDeploy }: { autoDeploy: boolean }) {
           <li key={p.slug}>
             <button onClick={() => open({ kind, before: p })}>
               <b>{p.name}</b>
-              <span>{[p.district && `${p.district}. ker.`, p.address].filter(Boolean).join(', ') || 'Без адреса'}</span>
+              <span>
+                {[p.town ?? (p.district && `${p.district}. ker.`), p.address].filter(Boolean).join(', ') ||
+                  'Без адреса'}
+              </span>
               <small>{missing(p)}</small>
             </button>
           </li>

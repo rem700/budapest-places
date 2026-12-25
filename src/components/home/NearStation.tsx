@@ -5,10 +5,12 @@ import { centre, stations } from '@/components/map/stations';
 import { formatDistance } from '@/lib/geo';
 import type { Dict, Lang } from '@/lib/i18n';
 import { type MapPlace, nearest } from '@/lib/nearest';
+import { kindOf, sections } from '@/lib/sections';
 
-type Props = { places: MapPlace[]; texts: Pick<Dict, 'pick' | 'studios' | 'coffee' | 'm' | 'km'>; lang: Lang };
+const bands = { studios: 'band-y', coffee: 'band-g', fun: 'band-r' };
+type Props = { places: MapPlace[]; texts: Pick<Dict, 'pick' | 'studios' | 'coffee' | 'fun' | 'm' | 'km'>; lang: Lang };
 
-/** Pick a station, see the three nearest studios and the three nearest coffee shops. */
+/** Pick a station, see the three nearest places of every kind. */
 export function NearStation({ places, texts: d, lang }: Props) {
   const [station, setStation] = useState(centre);
   return (
@@ -21,11 +23,11 @@ export function NearStation({ places, texts: d, lang }: Props) {
         ))}
       </div>
       <div className="station-lists" aria-live="polite">
-        {(['studio', 'cafe'] as const).map((kind) => (
-          <div key={kind} className={kind === 'studio' ? 'band-y' : 'band-g'}>
-            <h3>{kind === 'studio' ? d.studios : d.coffee}</h3>
+        {sections.map((section) => (
+          <div key={section} className={bands[section]}>
+            <h3>{d[section]}</h3>
             <ol>
-              {nearest(places, station.at, kind, 3).map((p) => (
+              {nearest(places, station.at, kindOf[section], 3).map((p) => (
                 <li key={`${station.name} ${p.key}`}>
                   <PageLink href={p.href}>
                     <b>{p.name}</b>

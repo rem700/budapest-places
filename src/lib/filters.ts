@@ -17,8 +17,15 @@ export function filtersToQuery({ on, district, desc }: Filters): string {
 }
 export const toggle = (on: string[], key: string) => (on.includes(key) ? on.filter((k) => k !== key) : [...on, key]);
 
-export function applyFilters<T extends { tags: string[]; district: string | null }>(rows: T[], f: Filters): T[] {
-  return rows.filter((r) => f.on.every((k) => r.tags.includes(k)) && (!f.district || r.district === f.district));
+/** A row has to pass every chosen filter, or at least one of them with `any`. */
+export function applyFilters<T extends { tags: string[]; district: string | null }>(
+  rows: T[],
+  f: Filters,
+  any = false,
+): T[] {
+  const fits = (tags: string[]) =>
+    any && f.on.length > 0 ? f.on.some((k) => tags.includes(k)) : f.on.every((k) => tags.includes(k));
+  return rows.filter((r) => fits(r.tags) && (!f.district || r.district === f.district));
 }
 /** Cheapest or most expensive first. Rows without an hourly price always stay at the end. */
 export function byPrice(desc: boolean) {

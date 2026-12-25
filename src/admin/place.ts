@@ -1,4 +1,4 @@
-import type { Cafe, Studio, Text } from '@/data/types';
+import type { Cafe, Fun, Studio, Text } from '@/data/types';
 import { districtOrder } from '@/lib/districts';
 import { langs } from '@/lib/i18n/langs';
 import { parseUrl } from '@/lib/url';
@@ -22,6 +22,8 @@ export function newPlace(kind: Kind, today: string): Place {
   };
   if (kind === 'studio')
     return { ...base, price: null, minHours: null, daylight: null, pets: null, short: emptyText() } satisfies Studio;
+  if (kind === 'fun')
+    return { ...base, activities: [], cost: null, minAge: null, booking: null, short: emptyText() } satisfies Fun;
   return {
     ...base,
     beans: null,
@@ -59,6 +61,8 @@ export function tidy<T extends Place>(place: T): T {
   for (const key of ['address', 'website'] as const) p[key] = place[key]?.trim() || null;
   if (place.phone?.trim()) p.phone = place.phone.trim();
   else delete p.phone;
+  if (place.town?.trim()) p.town = place.town.trim();
+  else delete p.town;
   p.sources = place.sources
     .map((s) => ({ label: s.label.trim() || hostLabel(s.url.trim()), url: s.url.trim() }))
     .filter((s) => s.url || s.label);
@@ -75,6 +79,10 @@ export function tidy<T extends Place>(place: T): T {
     text('petsNote', undefined);
     if (place.rates?.length) p.rates = place.rates.map((r) => ({ ...r, room: trimText(r.room) }));
     else delete p.rates;
+  } else if ('activities' in place) {
+    p.short = trimText(place.short);
+    text('hours', undefined);
+    text('details', undefined);
   } else {
     text('beans', null);
     text('laptop', null);

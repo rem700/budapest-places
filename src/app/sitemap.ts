@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { cafes } from '@/data/cafes';
+import { fun } from '@/data/fun';
 import { studios } from '@/data/studios';
 import { langs } from '@/lib/i18n';
 import { languageAlternates } from '@/lib/meta';
@@ -13,9 +14,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '' },
     { path: 'studios/' },
     { path: 'coffee/' },
+    { path: 'fun/' },
     { path: 'map/' },
     ...studios.map((s) => ({ path: `studios/${s.slug}/`, lastModified: s.checked })),
     ...cafes.map((c) => ({ path: `coffee/${c.slug}/`, lastModified: c.checked })),
+    ...fun.map((f) => ({ path: `fun/${f.slug}/`, lastModified: f.checked })),
   ];
   return pages.flatMap(({ path, lastModified }) =>
     langs.map((lang) => ({
