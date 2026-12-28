@@ -10,6 +10,10 @@ export const en: Dict = {
   coffee: 'Coffee',
   fun: 'Fun',
   map: 'Map',
+  homeMeta:
+    'Budapest photo studios for rent, specialty coffee shops and unusual things to do in one place: prices with VAT, minimum hours and a map by district and station.',
+  funMeta:
+    'Unusual things to do in Budapest: rage rooms, axe and knife throwing, archery, darts, pinball and arcades. Prices, opening hours and booking.',
   heroText:
     'Price with VAT, minimum hours, whose beans, what it costs to throw an axe. What you would normally call to ask is written down here.',
   coffeeTitle: 'Specialty coffee',
@@ -82,7 +86,7 @@ export const en: Dict = {
   notVisited: 'We have not been here yet.',
   visited: 'We have been here.',
   noSource: 'We are still collecting data on this place.',
-  near: 'What is nearby',
+  near: 'Photo studios, coffee and fun nearby',
   nearFrom: 'Straight-line distance from:',
   locate: 'Locate me',
   locating: 'Finding you…',
@@ -154,11 +158,11 @@ export const en: Dict = {
   studiosTitle: 'Photo studio rental in Budapest: prices per hour',
   studiosMeta:
     'Photo studios for hire in Budapest with the price per hour including VAT, minimum booking, daylight and pet rules. By district and on a map.',
-  coffeeH1: 'Specialty coffee in Budapest',
+  coffeeH1: 'Specialty coffee shops in Budapest',
   coffeeMeta:
     'Specialty coffee shops in Budapest: whose beans they brew, V60, Chemex or espresso, whether there is Wi-Fi and if dogs are welcome. By district and on a map.',
-  funH1: 'Things to do in Budapest',
-  funSeo: 'Fun in Budapest: rage rooms, axe throwing, darts, pinball',
+  funH1: 'Unusual things to do in Budapest',
+  funSeo: 'Unusual things to do in Budapest: rage rooms, axes, darts',
   mapSeo: 'Map of Budapest photo studios, coffee shops and fun',
   mapMeta:
     'Pick a station or a point on the map to see the nearest photo studios, specialty coffee shops and things to do in Budapest.',

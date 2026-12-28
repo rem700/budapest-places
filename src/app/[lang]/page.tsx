@@ -19,7 +19,7 @@ type P = { params: Promise<{ lang: Lang }> };
 export async function generateMetadata({ params }: P) {
   const { lang } = await params;
   const d = dict[lang];
-  return meta(lang, '', d.title, d.heroText);
+  return meta(lang, '', d.title, d.homeMeta);
 }
 export default async function Home({ params }: P) {
   const { lang } = await params;

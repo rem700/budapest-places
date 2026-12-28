@@ -1,3 +1,4 @@
+import { Guide } from '@/components/Guide';
 import { Header } from '@/components/Header';
 import { FunCatalog } from '@/components/catalog/FunCatalog';
 import { JsonLd } from '@/components/JsonLd';
@@ -12,7 +13,7 @@ type P = { params: Promise<{ lang: Lang }> };
 export async function generateMetadata({ params }: P) {
   const { lang } = await params;
   const d = dict[lang];
-  return meta(lang, 'fun/', d.funSeo, d.funIntro);
+  return meta(lang, 'fun/', d.funSeo, d.funMeta);
 }
 export default async function Page({ params }: P) {
   const { lang } = await params;
@@ -39,6 +40,7 @@ export default async function Page({ params }: P) {
             texts={pick(d, 'found', 'of', 'empty', 'reset', 'district', 'anyDistrict', 'showAll')}
           />
         </div>
+        <Guide of="fun" lang={lang} />
         <TopicLinks topics={topicsOf('fun')} title={d.moreTopics} lang={lang} />
       </main>
     </>

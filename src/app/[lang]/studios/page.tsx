@@ -1,3 +1,4 @@
+import { Guide } from '@/components/Guide';
 import { Header } from '@/components/Header';
 import { StudioCatalog } from '@/components/catalog/StudioCatalog';
 import { JsonLd } from '@/components/JsonLd';
@@ -51,6 +52,7 @@ export default async function Page({ params }: P) {
             )}
           />
         </div>
+        <Guide of="studios" lang={lang} />
         <TopicLinks topics={topicsOf('studios')} title={d.moreTopics} lang={lang} />
       </main>
     </>

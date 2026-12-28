@@ -10,6 +10,10 @@ export const hu: Dict = {
   coffee: 'Kávézók',
   fun: 'Szórakozás',
   map: 'Térkép',
+  homeMeta:
+    'Budapesti fotóstúdiók bérlése, specialty kávézók és szokatlan programok egy helyen: bruttó árak, minimális foglalás, térkép. Kerület és megálló szerint.',
+  funMeta:
+    'Szokatlan programok Budapesten: dühöngő szoba, baltadobálás, késdobálás, íjászat, darts és játéktermek. Árak, nyitvatartás és foglalás.',
   heroText:
     'Bruttó ár, minimális foglalás, kinek a kávéja, mennyibe kerül a baltadobálás. Amit máskor telefonon kérdeznél meg, az itt le van írva.',
   coffeeTitle: 'Specialty kávézók',
@@ -82,7 +86,7 @@ export const hu: Dict = {
   notVisited: 'Személyesen még nem jártunk itt.',
   visited: 'Jártunk itt.',
   noSource: 'Erről a helyről még gyűjtjük az adatokat.',
-  near: 'Mi van a közelben?',
+  near: 'Fotóstúdiók, kávézók és programok a közelben',
   nearFrom: 'Távolság légvonalban innen:',
   locate: 'Hol vagyok?',
   locating: 'Keresem, hol vagy…',
@@ -157,8 +161,8 @@ export const hu: Dict = {
   coffeeH1: 'Specialty kávézók Budapesten',
   coffeeMeta:
     'Budapesti specialty kávézók: kinek a kávéját főzik, V60, Chemex vagy eszpresszó, van-e wifi, és jöhet-e kutya. Kerület szerint és térképen.',
-  funH1: 'Szórakozás Budapesten',
-  funSeo: 'Szórakozás Budapesten: dühöngő, baltadobálás, darts, flipper',
+  funH1: 'Szokatlan programok Budapesten',
+  funSeo: 'Programok Budapesten: dühöngő, baltadobálás, darts, flipper',
   mapSeo: 'Fotóstúdiók, kávézók és programok Budapest térképén',
   mapMeta:
     'Válassz megállót vagy pontot a térképen, és nézd meg a legközelebbi budapesti fotóstúdiókat, specialty kávézókat és programokat.',

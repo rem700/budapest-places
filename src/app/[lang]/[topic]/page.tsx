@@ -1,5 +1,6 @@
 import { CafeCard } from '@/components/catalog/CafeCard';
 import { PlaceRow } from '@/components/catalog/PlaceRow';
+import { Guide } from '@/components/Guide';
 import { Header } from '@/components/Header';
 import { JsonLd } from '@/components/JsonLd';
 import { PageLink } from '@/components/PageLink';
@@ -68,6 +69,7 @@ export default async function Page({ params }: P) {
           </ul>
         )}
       </div>
+      <Guide of={topic} lang={lang} slugs={t.slugs} />
       <TopicLinks topics={topicsOf(t.section).filter((x) => x !== t)} title={d.moreTopics} lang={lang} />
     </main>
   );

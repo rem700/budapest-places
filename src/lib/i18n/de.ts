@@ -10,6 +10,10 @@ export const de: Dict = {
   coffee: 'Cafés',
   fun: 'Freizeit',
   map: 'Karte',
+  homeMeta:
+    'Fotostudios zum Mieten, Specialty-Coffee-Cafés und ausgefallene Aktivitäten in Budapest: Preise mit MwSt., Mindestdauer und Karte nach Bezirk und Station.',
+  funMeta:
+    'Ausgefallene Aktivitäten in Budapest: Wuträume, Axt- und Messerwerfen, Bogenschießen, Darts, Flipper und Arcades. Preise, Öffnungszeiten und Buchung.',
   heroText:
     'Preis mit MwSt., Mindestdauer, wessen Bohnen, was ein Axtwurf kostet. Was man sonst am Telefon erfragt, steht hier gleich da.',
   coffeeTitle: 'Specialty Coffee',
@@ -82,7 +86,7 @@ export const de: Dict = {
   notVisited: 'Wir waren noch nicht hier.',
   visited: 'Wir waren hier.',
   noSource: 'Zu diesem Ort sammeln wir noch Daten.',
-  near: 'Was ist in der Nähe?',
+  near: 'Fotostudios, Cafés und Freizeit in der Nähe',
   nearFrom: 'Luftlinie ab:',
   locate: 'Wo bin ich?',
   locating: 'Standort wird gesucht…',
@@ -157,8 +161,8 @@ export const de: Dict = {
   coffeeH1: 'Specialty Coffee in Budapest',
   coffeeMeta:
     'Specialty-Coffee-Cafés in Budapest: wessen Bohnen, V60, Chemex oder Espresso, ob es WLAN gibt und Hunde willkommen sind. Nach Bezirken und auf der Karte.',
-  funH1: 'Freizeit in Budapest',
-  funSeo: 'Freizeit in Budapest: Wuträume, Axtwerfen, Darts, Flipper',
+  funH1: 'Ausgefallene Aktivitäten in Budapest',
+  funSeo: 'Aktivitäten in Budapest: Wuträume, Axtwerfen, Darts, Flipper',
   mapSeo: 'Karte: Fotostudios, Cafés und Freizeit in Budapest',
   mapMeta:
     'Wählen Sie eine Station oder einen Punkt auf der Karte und sehen Sie die nächsten Fotostudios, Cafés und Freizeitorte in Budapest.',

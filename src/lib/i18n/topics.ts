@@ -23,7 +23,7 @@ export const topicTexts = {
   },
   'rage-rooms': {
     hu: {
-      h1: 'Dühöngők Budapesten',
+      h1: 'Dühöngő szobák Budapesten',
       lead: 'Hol lehet edényeket és gépeket törni, mennyibe kerülnek a csomagok, és kell-e foglalni.',
     },
     en: {
@@ -129,7 +129,7 @@ export const topicTexts = {
       h1: 'Coffee shops that roast their own in Budapest',
       lead: 'Budapest coffee shops that roast the beans they serve.',
     },
-    de: { h1: 'Cafés mit eigener Röstung in Budapest', lead: 'Budapester Cafés, die ihre Bohnen selbst rösten.' },
+    de: { h1: 'Kaffeeröstereien mit Café in Budapest', lead: 'Budapester Cafés, die ihre Bohnen selbst rösten.' },
     ru: { h1: 'Кофейни со своей обжаркой в Будапеште', lead: 'Будапештские кофейни, которые сами обжаривают зерно.' },
   },
   'dog-friendly-coffee': {
@@ -165,39 +165,42 @@ export const topicTexts = {
 } as const satisfies Record<string, Record<Lang, TopicText>>;
 export type NamedTopic = keyof typeof topicTexts;
 
-/** {d} is the number of the district, {name} is its usual name. */
+/** {d} is the number of the district, {n} the same in digits, {name} its usual name, {a} the Hungarian article. */
 export const districtTexts = {
   studios: {
     hu: {
-      h1: 'Fotóstúdiók a {d}. kerületben',
-      lead: 'Bérelhető fotóstúdiók, {name}: bruttó óradíj, minimális foglalás, felszerelés.',
+      h1: 'Fotóstúdiók {a} {d}. kerületben',
+      lead: 'Bérelhető fotóstúdiók, Budapest {n}. kerület, {name}: bruttó óradíj, minimális foglalás, felszerelés.',
     },
     en: {
       h1: 'Photo studios in District {d}',
-      lead: 'Studios for hire in {name}: price per hour with VAT, minimum booking and equipment.',
+      lead: 'Studios for hire in Budapest’s District {n}, {name}: price per hour with VAT, minimum booking and equipment.',
     },
     de: {
       h1: 'Fotostudios im {d}. Bezirk',
-      lead: 'Mietstudios in {name}: Stundenpreis mit MwSt., Mindestdauer und Ausstattung.',
+      lead: 'Mietstudios im {n}. Bezirk von Budapest, {name}: Stundenpreis mit MwSt., Mindestdauer und Ausstattung.',
     },
     ru: {
       h1: 'Фотостудии в {d} районе',
-      lead: 'Студии в аренду, {name}: цена часа с НДС, минимум часов и оборудование.',
+      lead: 'Студии в аренду, {n} район Будапешта, {name}: цена часа с НДС, минимум часов и оборудование.',
     },
   },
   coffee: {
     hu: {
-      h1: 'Specialty kávézók a {d}. kerületben',
-      lead: '{name}: kinek a kávéját főzik, milyen módszerrel, és mit érdemes tudni.',
+      h1: 'Specialty kávézók {a} {d}. kerületben',
+      lead: 'Kávézók, Budapest {n}. kerület, {name}: kinek a kávéját főzik, milyen módszerrel, és mit érdemes tudni.',
     },
     en: {
       h1: 'Specialty coffee in District {d}',
-      lead: 'Coffee shops in {name}: whose beans they use, how they brew and what is good to know.',
+      lead: 'Coffee shops in Budapest’s District {n}, {name}: whose beans they use, how they brew and what is good to know.',
     },
     de: {
       h1: 'Specialty Coffee im {d}. Bezirk',
-      lead: 'Cafés in {name}: wessen Bohnen, welche Zubereitung und was gut zu wissen ist.',
+      lead: 'Cafés im {n}. Bezirk von Budapest, {name}: wessen Bohnen, welche Zubereitung und was gut zu wissen ist.',
     },
-    ru: { h1: 'Спешиал-кофейни в {d} районе', lead: '{name}: чью обжарку варят, каким способом и что стоит знать.' },
+    ru: {
+      h1: 'Спешиал-кофейни в {d} районе',
+      lead: 'Кофейни, {n} район Будапешта, {name}: чью обжарку варят, каким способом и что стоит знать.',
+    },
   },
 } as const satisfies Record<string, Record<Lang, TopicText>>;

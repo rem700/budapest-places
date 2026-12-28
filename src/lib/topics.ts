@@ -43,7 +43,14 @@ function byDistrict(section: 'studios' | 'coffee', places: readonly AnyPlace[]):
   return districtOrder.flatMap((district, i) => {
     const slugs = pickSlugs(places, (p) => p.district === district);
     if (slugs.size < MIN_IN_DISTRICT[section]) return [];
-    const fill = (s: string) => s.replace('{d}', district).replace('{name}', districtNames[district] ?? '');
+    // "Első" (I) and "ötödik" (V) start with a vowel
+    const article = district === 'I' || district === 'V' ? 'az' : 'a';
+    const fill = (s: string) =>
+      s
+        .replace('{a}', article)
+        .replace('{d}', district)
+        .replace('{n}', String(i + 1))
+        .replace('{name}', districtNames[district] ?? '');
     return {
       slug: `${section === 'studios' ? 'photo-studios' : 'coffee'}-district-${i + 1}`,
       section,
