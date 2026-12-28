@@ -12,7 +12,7 @@ import {
 } from '@/lib/analytics';
 import type { Dict, Lang } from '@/lib/i18n';
 
-type Texts = Pick<Dict, 'cookieText' | 'cookieYes' | 'cookieNo' | 'cookieMore'>;
+type Texts = Pick<Dict, 'cookieTitle' | 'cookieText' | 'cookieYes' | 'cookieNo' | 'cookieMore'>;
 
 /** Nothing is loaded from Google until the visitor agrees. Both answers take one click. */
 export function Analytics({ id, lang, texts }: { id: string; lang: Lang; texts: Texts }) {
@@ -40,15 +40,21 @@ export function Analytics({ id, lang, texts }: { id: string; lang: Lang; texts: 
     else forgetVisitor(id);
   };
   return (
-    <section className="consent" aria-label={texts.cookieMore}>
+    <section className="consent" aria-labelledby="consent-title">
+      <div className="line" aria-hidden>
+        <span className="pin" />
+        <span className="pin cafe" />
+        <span className="pin fun" />
+      </div>
+      <h2 id="consent-title">{texts.cookieTitle}</h2>
       <p>
         {texts.cookieText} <PageLink href={`/${lang}/privacy/`}>{texts.cookieMore}</PageLink>
       </p>
-      <div className="line">
-        <button className="btn" onClick={() => answer('no')}>
+      <div className="answers">
+        <button className="btn dark" onClick={() => answer('no')}>
           {texts.cookieNo}
         </button>
-        <button className="btn" onClick={() => answer('yes')}>
+        <button className="btn dark" onClick={() => answer('yes')}>
           {texts.cookieYes}
         </button>
       </div>

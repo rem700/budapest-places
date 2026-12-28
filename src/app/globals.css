@@ -1485,20 +1485,53 @@ tbody td {
   position: fixed;
   z-index: 1200;
   inset: auto 16px 16px auto;
-  width: min(420px, calc(100% - 32px));
-  padding: 18px 20px 20px;
+  width: min(400px, calc(100% - 32px));
+  padding: 22px 24px 24px;
+  border: 3px solid #fff;
   border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 8px 40px rgb(0 0 0 / 0.22);
+  background: var(--yellow);
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.45;
+  animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 .consent .line {
-  margin-top: 14px;
+  gap: 6px;
 }
-.consent .btn {
-  flex: 1;
-  justify-content: center;
+.consent .pin:first-child {
+  border-color: #fff;
+  background: var(--ink);
+}
+.consent h2 {
+  margin: 14px 0 8px;
+  font-size: 27px;
+}
+.consent p a {
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+/* Both answers look the same on purpose: saying no must be as easy as saying yes */
+.consent .answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 18px;
+}
+@media (max-width: 600px) {
+  .consent {
+    inset: auto 8px 8px;
+    width: auto;
+    padding: 16px 18px 18px;
+  }
+  .consent .line {
+    display: none;
+  }
+  .consent h2 {
+    margin-top: 0;
+    font-size: 23px;
+  }
+  .consent .answers {
+    margin-top: 14px;
+  }
 }
 
 /* Motion. Everything is in place without it */
