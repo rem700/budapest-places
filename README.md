@@ -35,12 +35,12 @@ npm run build   # static site in out/
 
 The build stops if the place data has a mistake, such as an unknown district or coordinates outside Budapest.
 
-| Variable             | What it does                                                               |
-| -------------------- | -------------------------------------------------------------------------- |
-| `SITE_URL`           | Public address, starts with `https://`. Required with `ALLOW_INDEXING`     |
-| `ALLOW_INDEXING=yes` | Lets search engines in. On in the deployment, off elsewhere                |
-| `GA_ID=G-XXXX`       | Google Analytics 4. Without it there is no statistics and no cookie banner |
-| `BASE_PATH=/folder`  | Needed when the site is served from a subfolder                            |
+| Variable             | What it does                                                                        |
+| -------------------- | ----------------------------------------------------------------------------------- |
+| `SITE_URL`           | Public address, starts with `https://`. Required with `ALLOW_INDEXING`              |
+| `ALLOW_INDEXING=yes` | Lets search engines in. On in the deployment, off elsewhere                         |
+| `GA_ID=G-XXXX`       | Another Google Analytics 4 number for a test. The usual one is in `src/lib/site.ts` |
+| `BASE_PATH=/folder`  | Needed when the site is served from a subfolder                                     |
 
 ```bash
 SITE_URL=https://budaspots.com ALLOW_INDEXING=yes npm run build

@@ -15,8 +15,9 @@ export const site = {
   name: 'Budaspots',
   url: siteUrl ?? 'https://example.com',
   contactEmail: 'dmitryzar.rem700@gmail.com', // shown on the home page and on the privacy page
-  // Google Analytics 4, looks like G-XXXXXXXXXX. While empty, there is no statistics and no cookie banner
-  analyticsId: process.env.GA_ID ?? '',
+  // Google Analytics 4. Only for the published site, so local copies do not add visits.
+  // Without a number there is no statistics and no cookie banner
+  analyticsId: process.env.GA_ID ?? (indexing ? 'G-744L9THM8M' : ''),
   indexing,
   repo: { owner: 'rem700', name: 'budapest-places', branch: 'main' }, // the admin page saves places here
 };

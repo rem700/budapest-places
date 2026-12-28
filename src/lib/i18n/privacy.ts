@@ -8,7 +8,10 @@ export const privacyTexts: Record<Lang, { title: string; updated: string; sectio
       title: 'Adatvédelem',
       updated: 'Frissítve',
       sections: [
-        ['Ki kezeli az adatokat?', 'A budaspots.com üzemeltetője. Kérdés vagy kérés esetén írj ide: {email}.'],
+        [
+          'Ki kezeli az adatokat?',
+          'Dmitry Zarutskyi, a budaspots.com üzemeltetője. Kérdés vagy kérés esetén írj ide: {email}.',
+        ],
         [
           'Tárhely',
           'Az oldalt a Fornex tárhelyszolgáltató szolgálja ki. A szerver a működéshez és a biztonsághoz naplózhatja a kérések idejét, a megnyitott címet, az IP-címet és a böngésző típusát. Ennek alapja a jogos érdekünk az oldal biztonságos működtetéséhez.',
@@ -35,7 +38,10 @@ export const privacyTexts: Record<Lang, { title: string; updated: string; sectio
       title: 'Privacy',
       updated: 'Updated',
       sections: [
-        ['Who is responsible', 'The operator of budaspots.com. For questions and requests, write to {email}.'],
+        [
+          'Who is responsible',
+          'Dmitry Zarutskyi, the operator of budaspots.com. For questions and requests, write to {email}.',
+        ],
         [
           'Hosting',
           'The site is served by the hosting company Fornex. To keep it running and secure, the server may log the time of a request, the address opened, the IP address and the browser type. The basis is our legitimate interest in running the site safely.',
@@ -64,7 +70,7 @@ export const privacyTexts: Record<Lang, { title: string; updated: string; sectio
       sections: [
         [
           'Wer ist verantwortlich?',
-          'Der Betreiber von budaspots.com. Fragen und Anträge richten Sie bitte an {email}.',
+          'Dmitry Zarutskyi, Betreiber von budaspots.com. Fragen und Anträge richten Sie bitte an {email}.',
         ],
         [
           'Hosting',
@@ -92,7 +98,10 @@ export const privacyTexts: Record<Lang, { title: string; updated: string; sectio
       title: 'Данные и cookie',
       updated: 'Обновлено',
       sections: [
-        ['Кто отвечает за данные', 'Владелец сайта budaspots.com. По вопросам и запросам пишите на {email}.'],
+        [
+          'Кто отвечает за данные',
+          'Dmitry Zarutskyi, владелец сайта budaspots.com. По вопросам и запросам пишите на {email}.',
+        ],
         [
           'Хостинг',
           'Сайт работает у хостинга Fornex. Для работы и безопасности сервер может записывать время запроса, открытый адрес, IP-адрес и тип браузера. Основание: наш законный интерес в безопасной работе сайта.',
