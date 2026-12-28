@@ -3,6 +3,9 @@ ErrorDocument 404 /404.html
 # Keeps the rules of a site in the parent folder, such as WordPress, away from this one
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # One address for every page: www leads to the address without it
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 </IfModule>
 
 # The list of uploaded files that the deployment keeps on the server

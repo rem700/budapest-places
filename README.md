@@ -35,11 +35,12 @@ npm run build   # static site in out/
 
 The build stops if the place data has a mistake, such as an unknown district or coordinates outside Budapest.
 
-| Variable             | What it does                                                           |
-| -------------------- | ---------------------------------------------------------------------- |
-| `SITE_URL`           | Public address, starts with `https://`. Required with `ALLOW_INDEXING` |
-| `ALLOW_INDEXING=yes` | Lets search engines in. Off by default until launch                    |
-| `BASE_PATH=/folder`  | Needed when the site is served from a subfolder                        |
+| Variable             | What it does                                                               |
+| -------------------- | -------------------------------------------------------------------------- |
+| `SITE_URL`           | Public address, starts with `https://`. Required with `ALLOW_INDEXING`     |
+| `ALLOW_INDEXING=yes` | Lets search engines in. On in the deployment, off elsewhere                |
+| `GA_ID=G-XXXX`       | Google Analytics 4. Without it there is no statistics and no cookie banner |
+| `BASE_PATH=/folder`  | Needed when the site is served from a subfolder                            |
 
 ```bash
 SITE_URL=https://budaspots.com ALLOW_INDEXING=yes npm run build
@@ -49,13 +50,12 @@ SITE_URL=https://budaspots.com ALLOW_INDEXING=yes npm run build
 
 GitHub checks every change in `main`, builds the site and uploads it over FTPS. The upload is off until these are set in **Settings → Secrets and variables → Actions**:
 
-| Name             | Kind     | Value                                                    |
-| ---------------- | -------- | -------------------------------------------------------- |
-| `FTP_SERVER`     | Secret   | FTP server name from the hosting panel, without `ftp://` |
-| `FTP_USERNAME`   | Secret   | An FTP account that opens only the folder of this site   |
-| `FTP_PASSWORD`   | Secret   | Its password                                             |
-| `SITE_URL`       | Variable | Address of the site. Turns the upload on, so add it last |
-| `ALLOW_INDEXING` | Variable | `yes` after launch                                       |
+| Name           | Kind     | Value                                                    |
+| -------------- | -------- | -------------------------------------------------------- |
+| `FTP_SERVER`   | Secret   | FTP server name from the hosting panel, without `ftp://` |
+| `FTP_USERNAME` | Secret   | An FTP account that opens only the folder of this site   |
+| `FTP_PASSWORD` | Secret   | Its password                                             |
+| `SITE_URL`     | Variable | Address of the site. Turns the upload on, so add it last |
 
 Only changed files are uploaded, and only files that came from here are ever deleted. The last step opens the site and checks that it shows the new version.
 
@@ -63,19 +63,21 @@ To publish by hand, run the build and upload the contents of `out/` to the root 
 
 ## Where things are
 
-| Path                      | Contents                                                   |
-| ------------------------- | ---------------------------------------------------------- |
-| `src/data/*.json`         | The places. Facts are stored once for all languages        |
-| `src/data/types.ts`       | Which fields a place has                                   |
-| `src/data/validate.ts`    | Checks of the place data                                   |
-| `src/admin/`              | The admin page                                             |
-| `src/lib/i18n/`           | Interface texts, one file per language                     |
-| `src/lib/places.ts`       | Filters and ready-made rows for the catalogues and the map |
-| `src/lib/sections.ts`     | The list of catalogues                                     |
-| `src/lib/site.ts`         | Site name and contact email                                |
-| `src/components/catalog/` | Catalogues and filters                                     |
-| `src/components/map/`     | The map and the list of nearest places                     |
-| `src/app/globals.css`     | Styles                                                     |
+| Path                      | Contents                                                         |
+| ------------------------- | ---------------------------------------------------------------- |
+| `src/data/*.json`         | The places. Facts are stored once for all languages              |
+| `src/data/types.ts`       | Which fields a place has                                         |
+| `src/data/validate.ts`    | Checks of the place data                                         |
+| `src/admin/`              | The admin page                                                   |
+| `src/lib/i18n/`           | Interface texts, one file per language                           |
+| `src/lib/places.ts`       | Filters and ready-made rows for the catalogues and the map       |
+| `src/lib/sections.ts`     | The list of catalogues                                           |
+| `src/lib/topics.ts`       | Pages for one kind of place or one district, built from the data |
+| `src/lib/analytics.ts`    | Google Analytics, loaded only after consent                      |
+| `src/lib/site.ts`         | Site name and contact email                                      |
+| `src/components/catalog/` | Catalogues and filters                                           |
+| `src/components/map/`     | The map and the list of nearest places                           |
+| `src/app/globals.css`     | Styles                                                           |
 
 ## Adding places
 

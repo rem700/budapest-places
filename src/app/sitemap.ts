@@ -5,6 +5,7 @@ import { studios } from '@/data/studios';
 import { langs } from '@/lib/i18n';
 import { languageAlternates } from '@/lib/meta';
 import { absoluteUrl, site } from '@/lib/site';
+import { topics } from '@/lib/topics';
 
 export const dynamic = 'force-static';
 
@@ -16,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: 'coffee/' },
     { path: 'fun/' },
     { path: 'map/' },
+    ...topics.map((t) => ({ path: `${t.slug}/` })),
     ...studios.map((s) => ({ path: `studios/${s.slug}/`, lastModified: s.checked })),
     ...cafes.map((c) => ({ path: `coffee/${c.slug}/`, lastModified: c.checked })),
     ...fun.map((f) => ({ path: `fun/${f.slug}/`, lastModified: f.checked })),

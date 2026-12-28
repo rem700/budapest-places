@@ -1,11 +1,13 @@
 import '@fontsource-variable/sofia-sans';
 import '../globals.css';
+import { Analytics } from '@/components/Analytics';
 import { Footer } from '@/components/Footer';
 import { cafes } from '@/data/cafes';
 import { fun } from '@/data/fun';
 import { studios } from '@/data/studios';
 import { assertValid } from '@/data/validate';
-import { langs, type Lang } from '@/lib/i18n';
+import { dict, langs, type Lang, pick } from '@/lib/i18n';
+import { site } from '@/lib/site';
 
 // Stops the build when a place has a typo in it
 assertValid(studios);
@@ -27,6 +29,13 @@ export default async function L({
       <body>
         {children}
         <Footer lang={lang as Lang} />
+        {site.analyticsId && (
+          <Analytics
+            id={site.analyticsId}
+            lang={lang as Lang}
+            texts={pick(dict[lang as Lang], 'cookieText', 'cookieYes', 'cookieNo', 'cookieMore')}
+          />
+        )}
       </body>
     </html>
   );

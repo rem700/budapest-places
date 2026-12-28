@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SITE_URL: ${{ vars.SITE_URL }}
-      ALLOW_INDEXING: ${{ vars.ALLOW_INDEXING }}
+      ALLOW_INDEXING: 'yes'
       AUTO_DEPLOY: 'yes'
     steps:
       - uses: actions/checkout@v7

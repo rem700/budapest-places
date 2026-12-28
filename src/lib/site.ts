@@ -14,7 +14,9 @@ if (siteUrl && !/^https:\/\/[^/]+/.test(siteUrl)) {
 export const site = {
   name: 'Budaspots',
   url: siteUrl ?? 'https://example.com',
-  contactEmail: '', // while empty, the "Is this your place?" section is hidden
+  contactEmail: 'dmitryzar.rem700@gmail.com', // shown on the home page and on the privacy page
+  // Google Analytics 4, looks like G-XXXXXXXXXX. While empty, there is no statistics and no cookie banner
+  analyticsId: process.env.GA_ID ?? '',
   indexing,
   repo: { owner: 'rem700', name: 'budapest-places', branch: 'main' }, // the admin page saves places here
 };

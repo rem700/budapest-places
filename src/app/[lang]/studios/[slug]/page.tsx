@@ -3,8 +3,11 @@ import { studios } from '@/data/studios';
 import { dict, langs, type Lang } from '@/lib/i18n';
 import { ft, gross, priceLabel } from '@/lib/price';
 import { JsonLd } from '@/components/JsonLd';
+import { TopicLinks } from '@/components/TopicLinks';
 import { breadcrumbJsonLd, placeJsonLd } from '@/lib/jsonld';
 import { meta } from '@/lib/meta';
+import { topicsWith } from '@/lib/topics';
+import { studioSnippet } from '@/lib/placeMeta';
 type P = { params: Promise<{ lang: Lang; slug: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => langs.flatMap((lang) => studios.map((s) => ({ lang, slug: s.slug })));
@@ -12,7 +15,8 @@ const get = (slug: string) => studios.find((s) => s.slug === slug)!;
 export async function generateMetadata({ params }: P) {
   const { lang, slug } = await params;
   const s = get(slug);
-  return meta(lang, `studios/${slug}/`, `${s.name}: ${dict[lang].studios.toLowerCase()}`, s.short[lang]);
+  const { title, description } = studioSnippet(s, dict[lang], lang);
+  return meta(lang, `studios/${slug}/`, title, description);
 }
 export default async function Page({ params }: P) {
   const { lang, slug } = await params;
@@ -27,7 +31,7 @@ export default async function Page({ params }: P) {
   ];
   return (
     <main id="main" className="place">
-      <JsonLd data={placeJsonLd(s, 'studios', lang)} />
+      <JsonLd data={placeJsonLd(s, 'studios', lang, s.price ? p.big : undefined)} />
       <JsonLd
         data={breadcrumbJsonLd(lang, [
           { name: d.studios, path: 'studios/' },
@@ -85,6 +89,7 @@ export default async function Page({ params }: P) {
         </section>
       )}
       <Neighbours p={s} d={d} lang={lang} section="studios" />
+      <TopicLinks topics={topicsWith('studios', slug)} title={d.moreTopics} lang={lang} />
       <div className="wrap">
         <Source p={s} d={d} lang={lang} />
       </div>

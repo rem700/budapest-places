@@ -1,3 +1,4 @@
+import { CookieSettings } from '@/components/Analytics';
 import { PageLink } from '@/components/PageLink';
 import { dict, langs, type Lang } from '@/lib/i18n';
 import { sections } from '@/lib/sections';
@@ -18,6 +19,8 @@ export function Footer({ lang }: { lang: Lang }) {
                 {d[k]}
               </PageLink>
             ))}
+            <PageLink href={`/${lang}/privacy/`}>{d.cookieMore}</PageLink>
+            {site.analyticsId && <CookieSettings label={d.cookieSettings} />}
           </div>
           <div className="foot-links">
             {langs.map((l) => (

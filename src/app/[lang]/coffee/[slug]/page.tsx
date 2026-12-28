@@ -3,8 +3,11 @@ import { cafes } from '@/data/cafes';
 import { dict, langs, type Lang } from '@/lib/i18n';
 import { brewText } from '@/lib/places';
 import { JsonLd } from '@/components/JsonLd';
+import { TopicLinks } from '@/components/TopicLinks';
 import { breadcrumbJsonLd, placeJsonLd } from '@/lib/jsonld';
 import { meta } from '@/lib/meta';
+import { topicsWith } from '@/lib/topics';
+import { cafeSnippet } from '@/lib/placeMeta';
 type P = { params: Promise<{ lang: Lang; slug: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => langs.flatMap((lang) => cafes.map((c) => ({ lang, slug: c.slug })));
@@ -13,12 +16,8 @@ export async function generateMetadata({ params }: P) {
   const { lang, slug } = await params;
   const c = get(slug);
   const d = dict[lang];
-  return meta(
-    lang,
-    `coffee/${slug}/`,
-    c.name,
-    `${d.coffeeTitle}, ${c.address}. ${d.beans}: ${c.beans?.[lang] ?? d.unknown}.`,
-  );
+  const { title, description } = cafeSnippet(c, d, lang);
+  return meta(lang, `coffee/${slug}/`, title, description);
 }
 export default async function Page({ params }: P) {
   const { lang, slug } = await params;
@@ -67,6 +66,7 @@ export default async function Page({ params }: P) {
         </div>
       </div>
       <Neighbours p={c} d={d} lang={lang} section="coffee" />
+      <TopicLinks topics={topicsWith('coffee', slug)} title={d.moreTopics} lang={lang} />
       <div className="wrap">
         <Source p={c} d={d} lang={lang} />
       </div>

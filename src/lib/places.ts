@@ -65,6 +65,11 @@ export const districtLabel = ({ district, town }: Omit<Address, 'address'>, d: D
   town ?? (district ? `${district}. ker.` : d.address);
 const fullAddress = (p: Address, d: Dict) => `${districtLabel(p, d)}, ${p.address ?? d.unknown}`;
 
+/** "Budapest, District VII", or the town for places outside the city */
+export const areaName = ({ district, town }: Omit<Address, 'address'>, d: Dict) =>
+  town ?? [d.city, district && d.inDistrict.replace('{d}', district)].filter(Boolean).join(', ');
+export const slugOf = (href: string) => href.split('/').at(-2) ?? '';
+
 export const routeUrl = ({ name, address, town = 'Budapest' }: Pick<AnyPlace, 'name' | 'address' | 'town'>) =>
   'https://www.google.com/maps/dir/?api=1&destination=' +
   encodeURIComponent([name, address, town].filter(Boolean).join(', '));

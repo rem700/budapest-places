@@ -36,7 +36,7 @@ export const hu: Dict = {
   ownerTitle: 'A te helyed?',
   ownerText: 'A megjelenés ingyenes. Az adatlapot megjelenés előtt megmutatjuk.',
   ownerCta: 'Írj nekünk',
-  studiosH1: 'Bérelhető fotóstúdiók',
+  studiosH1: 'Bérelhető fotóstúdiók Budapesten',
   studiosIntro: 'Minden ár egy órára szól. Ha a stúdió nettó árat ír, hozzáadtuk a 27% áfát.',
   coffeeIntro: 'Válassz a kávé, az elkészítés vagy aszerint, hogy lehet-e ott dolgozni.',
   sort: 'Rendezés',
@@ -145,4 +145,27 @@ export const hu: Dict = {
   ageFrom: '{n} éves kortól',
   altPinball: 'Kivilágított ütközők egy flippergépen',
   altDarts: 'Dartsnyilak a táblában, oldalról',
+  city: 'Budapest',
+  listed: 'Helyek a listában',
+  moreTopics: 'Nézd meg ezt is',
+  inDistrict: '{d}. kerület',
+  studioIn: '{name}: fotóstúdió, {area}',
+  cafeIn: '{name}: specialty kávézó, {area}',
+  studiosTitle: 'Fotóstúdió bérlés Budapesten: óradíjak',
+  studiosMeta:
+    'Bérelhető budapesti fotóstúdiók bruttó óradíjjal, minimális foglalással, természetes fénnyel és állatbarát feltételekkel. Kerület szerint és térképen.',
+  coffeeH1: 'Specialty kávézók Budapesten',
+  coffeeMeta:
+    'Budapesti specialty kávézók: kinek a kávéját főzik, V60, Chemex vagy eszpresszó, van-e wifi, és jöhet-e kutya. Kerület szerint és térképen.',
+  funH1: 'Szórakozás Budapesten',
+  funSeo: 'Szórakozás Budapesten: dühöngő, baltadobálás, darts, flipper',
+  mapSeo: 'Fotóstúdiók, kávézók és programok Budapest térképén',
+  mapMeta:
+    'Válassz megállót vagy pontot a térképen, és nézd meg a legközelebbi budapesti fotóstúdiókat, specialty kávézókat és programokat.',
+  cookieText:
+    'Mérhetjük a látogatásodat a Google Analyticsszel? Sütiket használ. Hozzájárulás nélkül nem kapcsoljuk be.',
+  cookieYes: 'Elfogadom',
+  cookieNo: 'Elutasítom',
+  cookieMore: 'Adatvédelem',
+  cookieSettings: 'Sütibeállítások',
 };

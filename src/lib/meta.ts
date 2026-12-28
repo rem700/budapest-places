@@ -7,10 +7,11 @@ export const languageAlternates = (path: string) => ({
   'x-default': absoluteUrl('en', path),
 });
 
+const MAX_TITLE = 52; // search results cut long titles, so the name of the site is added only when it fits
 export function meta(lang: Lang, path: string, title: string, description: string): Metadata {
   const url = absoluteUrl(lang, path);
   return {
-    title: `${title} | ${site.name}`,
+    title: title.length > MAX_TITLE ? title : `${title} | ${site.name}`,
     description,
     robots: site.indexing ? undefined : { index: false, follow: false },
     alternates: { canonical: url, languages: languageAlternates(path) },

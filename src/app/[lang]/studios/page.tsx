@@ -1,21 +1,27 @@
 import { Header } from '@/components/Header';
 import { StudioCatalog } from '@/components/catalog/StudioCatalog';
+import { JsonLd } from '@/components/JsonLd';
 import { Picture } from '@/components/Picture';
+import { TopicLinks } from '@/components/TopicLinks';
 import { dict, type Lang, pick } from '@/lib/i18n';
+import { listJsonLd } from '@/lib/jsonld';
 import { meta } from '@/lib/meta';
+import { topicsOf } from '@/lib/topics';
 import { filterLabels, studioFilters, studioRows } from '@/lib/places';
 type P = { params: Promise<{ lang: Lang }> };
 export async function generateMetadata({ params }: P) {
   const { lang } = await params;
   const d = dict[lang];
-  return meta(lang, 'studios/', d.studiosH1, d.studiosIntro);
+  return meta(lang, 'studios/', d.studiosTitle, d.studiosMeta);
 }
 export default async function Page({ params }: P) {
   const { lang } = await params;
   const d = dict[lang];
+  const rows = studioRows(d, lang);
   return (
     <>
       <main id="main">
+        <JsonLd data={listJsonLd(d.studiosH1, rows)} />
         <div className="band-soft list-top">
           <Header lang={lang} path="studios/" active="studios" />
           <div className="wrap list-head">
@@ -28,7 +34,7 @@ export default async function Page({ params }: P) {
         </div>
         <div className="wrap pad">
           <StudioCatalog
-            rows={studioRows(d, lang)}
+            rows={rows}
             filters={filterLabels(studioFilters, d)}
             texts={pick(
               d,
@@ -45,6 +51,7 @@ export default async function Page({ params }: P) {
             )}
           />
         </div>
+        <TopicLinks topics={topicsOf('studios')} title={d.moreTopics} lang={lang} />
       </main>
     </>
   );

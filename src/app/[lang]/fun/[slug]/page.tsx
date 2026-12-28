@@ -1,9 +1,12 @@
 import { Buttons, Neighbours, Source, Top } from '@/components/Detail';
 import { JsonLd } from '@/components/JsonLd';
+import { TopicLinks } from '@/components/TopicLinks';
 import { fun } from '@/data/fun';
 import { dict, langs, type Lang } from '@/lib/i18n';
 import { breadcrumbJsonLd, placeJsonLd } from '@/lib/jsonld';
 import { meta } from '@/lib/meta';
+import { topicsWith } from '@/lib/topics';
+import { funSnippet } from '@/lib/placeMeta';
 import { activityText } from '@/lib/places';
 import { costLabel } from '@/lib/price';
 type P = { params: Promise<{ lang: Lang; slug: string }> };
@@ -13,7 +16,8 @@ const get = (slug: string) => fun.find((f) => f.slug === slug)!;
 export async function generateMetadata({ params }: P) {
   const { lang, slug } = await params;
   const f = get(slug);
-  return meta(lang, `fun/${slug}/`, f.name, `${f.short[lang]} ${f.address ?? ''}`.trim());
+  const { title, description } = funSnippet(f, dict[lang], lang);
+  return meta(lang, `fun/${slug}/`, title, description);
 }
 export default async function Page({ params }: P) {
   const { lang, slug } = await params;
@@ -28,7 +32,7 @@ export default async function Page({ params }: P) {
   ] as const;
   return (
     <main id="main" className="place">
-      <JsonLd data={placeJsonLd(f, 'fun', lang)} />
+      <JsonLd data={placeJsonLd(f, 'fun', lang, f.cost ? cost.big : undefined)} />
       <JsonLd
         data={breadcrumbJsonLd(lang, [
           { name: d.funTitle, path: 'fun/' },
@@ -60,6 +64,7 @@ export default async function Page({ params }: P) {
         </div>
       </div>
       <Neighbours p={f} d={d} lang={lang} section="fun" />
+      <TopicLinks topics={topicsWith('fun', slug)} title={d.moreTopics} lang={lang} />
       <div className="wrap">
         <Source p={f} d={d} lang={lang} />
       </div>

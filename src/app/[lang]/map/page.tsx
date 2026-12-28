@@ -8,7 +8,7 @@ type P = { params: Promise<{ lang: Lang }> };
 export async function generateMetadata({ params }: P) {
   const { lang } = await params;
   const d = dict[lang];
-  return meta(lang, 'map/', d.near, d.title);
+  return meta(lang, 'map/', d.mapSeo, d.mapMeta);
 }
 export default async function Page({ params }: P) {
   const { lang } = await params;

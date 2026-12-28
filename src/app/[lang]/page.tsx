@@ -1,5 +1,6 @@
 import { Header } from '@/components/Header';
 import { NearStation } from '@/components/home/NearStation';
+import { JsonLd } from '@/components/JsonLd';
 import { PageLink } from '@/components/PageLink';
 import { Picture } from '@/components/Picture';
 import { cafes } from '@/data/cafes';
@@ -7,7 +8,9 @@ import { fun } from '@/data/fun';
 import { studios } from '@/data/studios';
 import { districtNames, districtOrder } from '@/lib/districts';
 import { dict, type Lang, pick } from '@/lib/i18n';
+import { siteJsonLd } from '@/lib/jsonld';
 import { meta } from '@/lib/meta';
+import { topicPath } from '@/lib/topics';
 import { funFilters, mapPlaces, studioRows } from '@/lib/places';
 import { ft } from '@/lib/price';
 import { site } from '@/lib/site';
@@ -45,6 +48,7 @@ export default async function Home({ params }: P) {
 
   return (
     <main id="main" className="home">
+      <JsonLd data={siteJsonLd(lang)} />
       <section className="hero">
         <Header lang={lang} />
         <div className="wrap hero-text">
@@ -140,7 +144,7 @@ export default async function Home({ params }: P) {
           <ul>
             {funFilters.map((f) => (
               <li key={f.key}>
-                <PageLink href={`/${lang}/fun/?f=${f.key}`}>
+                <PageLink href={`/${lang}/${topicPath('fun', { filter: f.key })}`}>
                   <b>{d[f.label]}</b>
                   <span>
                     {fun
@@ -167,12 +171,12 @@ export default async function Home({ params }: P) {
                   <span>{x.district}</span> {districtNames[x.district]}
                 </h3>
                 {x.studioCount > 0 && (
-                  <PageLink className="tag y" href={`/${lang}/studios/?d=${x.district}`}>
+                  <PageLink className="tag y" href={`/${lang}/${topicPath('studios', { district: x.district })}`}>
                     {d.nStudios}: {x.studioCount}
                   </PageLink>
                 )}
                 {x.cafeCount > 0 && (
-                  <PageLink className="tag g" href={`/${lang}/coffee/?d=${x.district}`}>
+                  <PageLink className="tag g" href={`/${lang}/${topicPath('coffee', { district: x.district })}`}>
                     {d.nCafes}: {x.cafeCount}
                   </PageLink>
                 )}
