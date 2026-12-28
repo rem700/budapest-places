@@ -162,9 +162,8 @@ export const de: Dict = {
   mapSeo: 'Karte: Fotostudios, Cafés und Freizeit in Budapest',
   mapMeta:
     'Wählen Sie eine Station oder einen Punkt auf der Karte und sehen Sie die nächsten Fotostudios, Cafés und Freizeitorte in Budapest.',
-  cookieTitle: 'Dürfen wir Ihren Besuch zählen?',
   cookieText:
-    'So sehen wir, welche Orte gesucht werden. Google Analytics setzt Cookies und bleibt ohne Einwilligung aus.',
+    'Wir verwenden Cookies, um die Zugriffe auf unsere Website zu analysieren. Mit einem Klick auf „Akzeptieren“ stimmen Sie der Verwendung von Google-Analytics-Cookies zu.',
   cookieYes: 'Akzeptieren',
   cookieNo: 'Ablehnen',
   cookieMore: 'Datenschutz',

@@ -162,9 +162,8 @@ export const hu: Dict = {
   mapSeo: 'Fotóstúdiók, kávézók és programok Budapest térképén',
   mapMeta:
     'Válassz megállót vagy pontot a térképen, és nézd meg a legközelebbi budapesti fotóstúdiókat, specialty kávézókat és programokat.',
-  cookieTitle: 'Megszámolhatjuk a látogatásod?',
   cookieText:
-    'Így látjuk, milyen helyeket keresnek. A Google Analytics sütiket használ, és a hozzájárulásod nélkül kikapcsolva marad.',
+    'Sütiket használunk az oldal látogatottságának elemzéséhez. Az „Elfogadom” gombra kattintva hozzájárulsz a Google Analytics sütijeinek használatához.',
   cookieYes: 'Elfogadom',
   cookieNo: 'Elutasítom',
   cookieMore: 'Adatvédelem',

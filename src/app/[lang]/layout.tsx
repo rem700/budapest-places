@@ -33,7 +33,7 @@ export default async function L({
           <Analytics
             id={site.analyticsId}
             lang={lang as Lang}
-            texts={pick(dict[lang as Lang], 'cookieTitle', 'cookieText', 'cookieYes', 'cookieNo', 'cookieMore')}
+            texts={pick(dict[lang as Lang], 'cookieText', 'cookieYes', 'cookieNo', 'cookieMore')}
           />
         )}
       </body>

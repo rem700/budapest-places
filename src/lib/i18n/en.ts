@@ -162,9 +162,8 @@ export const en: Dict = {
   mapSeo: 'Map of Budapest photo studios, coffee shops and fun',
   mapMeta:
     'Pick a station or a point on the map to see the nearest photo studios, specialty coffee shops and things to do in Budapest.',
-  cookieTitle: 'May we count your visit?',
   cookieText:
-    'It shows us which places people look for. Google Analytics sets cookies and stays off without your consent.',
+    'We use cookies to analyse traffic on this website. By clicking “Accept”, you agree to the use of Google Analytics cookies.',
   cookieYes: 'Accept',
   cookieNo: 'Decline',
   cookieMore: 'Privacy',
