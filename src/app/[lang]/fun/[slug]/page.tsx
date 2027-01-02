@@ -1,4 +1,5 @@
 import { Buttons, Neighbours, Source, Top } from '@/components/Detail';
+import { KnightAd } from '@/components/KnightAd';
 import { JsonLd } from '@/components/JsonLd';
 import { TopicLinks } from '@/components/TopicLinks';
 import { fun } from '@/data/fun';
@@ -64,6 +65,7 @@ export default async function Page({ params }: P) {
         </div>
       </div>
       <Neighbours p={f} d={d} lang={lang} section="fun" />
+      <KnightAd lang={lang} d={d} />
       <TopicLinks topics={topicsWith('fun', slug)} title={d.moreTopics} lang={lang} />
       <div className="wrap">
         <Source p={f} d={d} lang={lang} />

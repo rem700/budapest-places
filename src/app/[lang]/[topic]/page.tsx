@@ -2,6 +2,7 @@ import { CafeCard } from '@/components/catalog/CafeCard';
 import { PlaceRow } from '@/components/catalog/PlaceRow';
 import { Guide } from '@/components/Guide';
 import { Header } from '@/components/Header';
+import { KnightAd } from '@/components/KnightAd';
 import { JsonLd } from '@/components/JsonLd';
 import { PageLink } from '@/components/PageLink';
 import { TopicLinks } from '@/components/TopicLinks';
@@ -69,6 +70,7 @@ export default async function Page({ params }: P) {
           </ul>
         )}
       </div>
+      {t.section !== 'coffee' && <KnightAd lang={lang} d={d} />}
       <Guide of={topic} lang={lang} slugs={t.slugs} />
       <TopicLinks topics={topicsOf(t.section).filter((x) => x !== t)} title={d.moreTopics} lang={lang} />
     </main>

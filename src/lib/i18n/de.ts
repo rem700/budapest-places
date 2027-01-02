@@ -166,6 +166,10 @@ export const de: Dict = {
   mapSeo: 'Karte: Fotostudios, Cafés und Freizeit in Budapest',
   mapMeta:
     'Wählen Sie eine Station oder einen Punkt auf der Karte und sehen Sie die nächsten Fotostudios, Cafés und Freizeitorte in Budapest.',
+  adLabel: 'Anzeige',
+  knightTitle: 'Fotoshooting in Ritterrüstung',
+  knightText: 'Echter Stahl, Stück für Stück angelegt. Im Studio in Budapest, bei Ihnen oder draußen.',
+  altKnight: 'Ritter im geschlossenen Helm in weißem Rauch',
   cookieText:
     'Wir verwenden Cookies, um die Zugriffe auf unsere Website zu analysieren. Mit einem Klick auf „Akzeptieren“ stimmen Sie der Verwendung von Google-Analytics-Cookies zu.',
   cookieYes: 'Akzeptieren',

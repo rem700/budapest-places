@@ -166,6 +166,10 @@ export const hu: Dict = {
   mapSeo: 'Fotóstúdiók, kávézók és programok Budapest térképén',
   mapMeta:
     'Válassz megállót vagy pontot a térképen, és nézd meg a legközelebbi budapesti fotóstúdiókat, specialty kávézókat és programokat.',
+  adLabel: 'Hirdetés',
+  knightTitle: 'Fotózás lovagi páncélban',
+  knightText: 'Valódi acélpáncél, darabról darabra rád adjuk. Budapesti stúdióban, nálad vagy a szabadban.',
+  altKnight: 'Lovag zárt sisakban, fehér füstben',
   cookieText:
     'Sütiket használunk az oldal látogatottságának elemzéséhez. Az „Elfogadom” gombra kattintva hozzájárulsz a Google Analytics sütijeinek használatához.',
   cookieYes: 'Elfogadom',

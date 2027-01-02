@@ -1443,6 +1443,64 @@ tbody td {
   max-width: 60ch;
   margin-top: 12px;
 }
+.knight {
+  position: relative;
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  gap: 0 24px;
+  align-items: center;
+  margin-bottom: var(--gap);
+  padding-right: 24px;
+  border-radius: var(--r);
+  background: var(--bg);
+  overflow: hidden;
+}
+.knight picture {
+  height: 100%;
+  min-height: 132px;
+}
+.knight div {
+  padding-block: 16px;
+}
+.knight small {
+  font-size: 14px;
+}
+.knight h2 {
+  margin: 2px 0 4px;
+  font-size: var(--sub);
+}
+.knight p {
+  font-size: 16px;
+}
+.knight a {
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+.around + .wrap .knight {
+  margin-top: clamp(28px, 3vw, 48px);
+}
+/* The whole card is a link */
+.knight a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+@media (max-width: 700px) {
+  .knight {
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 0 16px;
+    padding-right: 16px;
+  }
+  .knight picture {
+    grid-row: 1 / 3;
+  }
+  .knight div {
+    padding-block: 14px 0;
+  }
+  .knight a {
+    padding: 8px 0 14px;
+  }
+}
 .guide {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));

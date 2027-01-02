@@ -1,6 +1,7 @@
 import { Guide } from '@/components/Guide';
 import { Header } from '@/components/Header';
 import { StudioCatalog } from '@/components/catalog/StudioCatalog';
+import { KnightAd } from '@/components/KnightAd';
 import { JsonLd } from '@/components/JsonLd';
 import { Picture } from '@/components/Picture';
 import { TopicLinks } from '@/components/TopicLinks';
@@ -52,6 +53,7 @@ export default async function Page({ params }: P) {
             )}
           />
         </div>
+        <KnightAd lang={lang} d={d} />
         <Guide of="studios" lang={lang} />
         <TopicLinks topics={topicsOf('studios')} title={d.moreTopics} lang={lang} />
       </main>

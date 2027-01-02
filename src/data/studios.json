@@ -769,23 +769,23 @@
   },
   {
     "slug": "ipar",
-    "name": "IPAR Photostudio",
+    "name": "IPAR Photo Studio",
     "district": "IX",
     "address": "Ipar u. 3",
     "lat": 47.47756,
     "lng": 19.06978,
-    "website": "https://iparphotostudioh8yq.setmore.com/",
+    "website": "https://iparstudio.com/",
     "phone": "+36 70 788 1646",
     "sources": [
       {
-        "label": "setmore.com",
-        "url": "https://iparphotostudioh8yq.setmore.com/"
+        "label": "iparstudio.com",
+        "url": "https://iparstudio.com/pricing/"
       }
     ],
-    "checked": "2026-12-25",
+    "checked": "2027-01-02",
     "visited": false,
     "price": {
-      "amount": 12000,
+      "amount": 15000,
       "vat": "unknown",
       "per": "hour"
     },
@@ -793,16 +793,16 @@
     "daylight": null,
     "pets": null,
     "short": {
-      "hu": "330 m², tíz berendezett helyszín és fehér körháttér.",
-      "en": "330 m², ten furnished sets and a white cyclorama.",
-      "de": "330 m², zehn eingerichtete Sets und eine weiße Hohlkehle.",
-      "ru": "330 м², десять интерьеров и белая циклорама."
+      "hu": "Sarokkörháttér 5×7 m, berendezett terem, vizes zóna és sminkhely.",
+      "en": "A 5×7 m corner cyclorama, a room with styled sets, a water zone and a make-up area.",
+      "de": "Eine Eckhohlkehle mit 5×7 m, ein Raum mit eingerichteten Sets, eine Wasserzone und ein Schminkbereich.",
+      "ru": "Угловая циклорама 5×7 м, зал с интерьерами, водная зона и место для макияжа."
     },
     "details": {
-      "hu": "Ruhát is lehet bérelni, 2000 Ft-tól.",
-      "en": "Dresses can be rented too, from 2,000 Ft.",
-      "de": "Auch Kleider kann man leihen, ab 2.000 Ft.",
-      "ru": "Можно взять напрокат платья, от 2000 Ft."
+      "hu": "Az ár a körháttérre szól, a berendezett terem és a vizes zóna óránként 20 000 Ft. A körháttér 5 órára 65 000 Ft, 10 órára 110 000 Ft. Felár jár 5 főtől és 19 óra után. Ruhát 3 000 Ft-tól lehet bérelni.",
+      "en": "The price is for the cyclorama. The room with sets and the water zone are 20,000 Ft an hour each. The cyclorama costs 65,000 Ft for 5 hours and 110,000 Ft for 10. There is a surcharge for groups of 5 or more and after 19:00. Outfits can be rented from 3,000 Ft.",
+      "de": "Der Preis gilt für die Hohlkehle. Der Raum mit Sets und die Wasserzone kosten je 20.000 Ft pro Stunde. Die Hohlkehle kostet für 5 Stunden 65.000 Ft, für 10 Stunden 110.000 Ft. Ab 5 Personen und nach 19 Uhr gibt es einen Aufpreis. Kleidung kann man ab 3.000 Ft leihen.",
+      "ru": "Цена за циклораму. Зал с интерьерами и водная зона стоят по 20 000 Ft в час. Циклорама на 5 часов 65 000 Ft, на 10 часов 110 000 Ft. Доплата от 5 человек и после 19:00. Одежду дают напрокат от 3 000 Ft."
     }
   },
   {

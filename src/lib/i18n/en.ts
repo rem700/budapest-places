@@ -166,6 +166,10 @@ export const en: Dict = {
   mapSeo: 'Map of Budapest photo studios, coffee shops and fun',
   mapMeta:
     'Pick a station or a point on the map to see the nearest photo studios, specialty coffee shops and things to do in Budapest.',
+  adLabel: 'Advertisement',
+  knightTitle: 'A photo shoot in knight armor',
+  knightText: 'Real steel, put on you piece by piece. In a Budapest studio, at yours or outdoors.',
+  altKnight: 'A knight in a closed helmet in white smoke',
   cookieText:
     'We use cookies to analyse traffic on this website. By clicking “Accept”, you agree to the use of Google Analytics cookies.',
   cookieYes: 'Accept',

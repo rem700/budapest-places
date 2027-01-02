@@ -1,6 +1,7 @@
 import { Guide } from '@/components/Guide';
 import { Header } from '@/components/Header';
 import { FunCatalog } from '@/components/catalog/FunCatalog';
+import { KnightAd } from '@/components/KnightAd';
 import { JsonLd } from '@/components/JsonLd';
 import { Picture } from '@/components/Picture';
 import { TopicLinks } from '@/components/TopicLinks';
@@ -40,6 +41,7 @@ export default async function Page({ params }: P) {
             texts={pick(d, 'found', 'of', 'empty', 'reset', 'district', 'anyDistrict', 'showAll')}
           />
         </div>
+        <KnightAd lang={lang} d={d} />
         <Guide of="fun" lang={lang} />
         <TopicLinks topics={topicsOf('fun')} title={d.moreTopics} lang={lang} />
       </main>

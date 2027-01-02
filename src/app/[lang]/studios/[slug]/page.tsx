@@ -2,6 +2,7 @@ import { Buttons, Neighbours, Source, Top } from '@/components/Detail';
 import { studios } from '@/data/studios';
 import { dict, langs, type Lang } from '@/lib/i18n';
 import { ft, gross, priceLabel } from '@/lib/price';
+import { KnightAd } from '@/components/KnightAd';
 import { JsonLd } from '@/components/JsonLd';
 import { TopicLinks } from '@/components/TopicLinks';
 import { breadcrumbJsonLd, placeJsonLd } from '@/lib/jsonld';
@@ -89,6 +90,7 @@ export default async function Page({ params }: P) {
         </section>
       )}
       <Neighbours p={s} d={d} lang={lang} section="studios" />
+      <KnightAd lang={lang} d={d} />
       <TopicLinks topics={topicsWith('studios', slug)} title={d.moreTopics} lang={lang} />
       <div className="wrap">
         <Source p={s} d={d} lang={lang} />

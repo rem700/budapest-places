@@ -12,6 +12,7 @@ export const photos = {
   coffee: { width: 800, height: 800, alt: 'altCoffee' },
   latte: { width: 700, height: 700, alt: 'altLatte' },
   pinball: { width: 1330, height: 883, alt: 'altPinball' },
+  knight: { width: 460, height: 440, alt: 'altKnight' }, // from budapestknight.eu, for the advertisement
   darts: { width: 800, height: 875, alt: 'altDarts' },
 } as const satisfies Record<string, Photo>;
 export type PhotoName = keyof typeof photos;
