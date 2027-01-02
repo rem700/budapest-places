@@ -1,5 +1,6 @@
 import { Header } from '@/components/Header';
 import { NearStation } from '@/components/home/NearStation';
+import { KnightAd } from '@/components/KnightAd';
 import { JsonLd } from '@/components/JsonLd';
 import { PageLink } from '@/components/PageLink';
 import { Picture } from '@/components/Picture';
@@ -106,6 +107,8 @@ export default async function Home({ params }: P) {
           </ol>
         </div>
       </section>
+
+      <KnightAd lang={lang} d={d} />
 
       <section className="roast band-g">
         <div className="wrap">
