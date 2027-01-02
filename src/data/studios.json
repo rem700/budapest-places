@@ -789,9 +789,9 @@
       "vat": "unknown",
       "per": "hour"
     },
-    "minHours": null,
+    "minHours": 1,
     "daylight": null,
-    "pets": null,
+    "pets": true,
     "short": {
       "hu": "Sarokkörháttér 5×7 m, berendezett terem, vizes zóna és sminkhely.",
       "en": "A 5×7 m corner cyclorama, a room with styled sets, a water zone and a make-up area.",
